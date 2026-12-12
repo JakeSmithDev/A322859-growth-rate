@@ -2,7 +2,9 @@
 
 **Nothing in this folder has been verified, except where stated below. Do not cite it as established.**
 
-This folder is a snapshot, taken on 12 December 2026 at about 08:27 EST, of the raw output of an AI system (OpenAI ChatGPT) that was left running overnight on questions around OEIS A322859. It is published as it stands, to put a date on the claims. It is not a paper.
+This folder is a snapshot of the raw output of an AI system (OpenAI ChatGPT) that was left running overnight on questions around OEIS A322859. It is published as it stands, to put a date on the claims. It is not a paper.
+
+Two snapshots have been taken, both on 12 December 2026. The first, at about 08:27 EST, is the state archived in releases v1.0.0 and v1.1.0. The second, at about 09:27 EST, replaced it here with the system's complete current files (release v1.2.0): five new notes, new programs and outputs, small changes to three earlier notes, and the system's own `job-README.md`, `COMMANDS.md` and `paper/` typesetting files, which the first snapshot left out. The system was still running at that time.
 
 ## How to read it
 
@@ -22,9 +24,12 @@ This folder is a snapshot, taken on 12 December 2026 at about 08:27 EST, of the 
 - A sharper asymptotic formula for A322859, of the form a(n) = (C + o(1)) n! rho^n with C about 1.58227, and an expansion in powers of 1/n whose coefficients depend on n modulo small numbers (notes `07` to `12`, `14` to `36`).
 - Exact values of a(n) for A322859 beyond n = 22 (tables in `data/`; the largest reaches n = 36). Only a(0) to a(22) have been independently recomputed.
 - Statistics of permutations with a prescribed number of repeated scores, and an interpolation between the restricted and unrestricted counts (notes `37` to `41`).
+- Added in the second snapshot: an exact counting algorithm that needs only polynomial working space (note `12c`), a faster count of the full distribution of repeated scores (note `39h`), and a comparison of the claimed leading constants across scoring rules u p(i) - v i (notes `42`, `42b`, `42c`).
 
 ## Contents
 
 - `research/`: the notes.
 - `code/`: the programs the system wrote (Python, C, CUDA).
 - `data/`: outputs of those programs, including rational certificates.
+- `job-README.md`, `COMMANDS.md`: the system's own overview and reproduction guide. They describe PDF and single-file versions under `output/`, which did not exist yet when the snapshot was taken, and they repeat the system's own PROVED labels.
+- `paper/`: the system's reading guide and typesetting files.

@@ -1,0 +1,2 @@
+u v mode sign solve precision 1 1 all 1 159 32
+residual product >= 0.0000000001841804605959333 required <= 0.0000000000010000000000000

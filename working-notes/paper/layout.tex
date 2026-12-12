@@ -1,0 +1,79 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=.92in,bottom=.9in,left=.96in,right=.96in,
+  headheight=24pt,headsep=14pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tabularx,longtable,calc,
+  fancyhdr,xcolor,fontspec,unicode-math,needspace,titlesec,enumitem,hyperref}
+\setmainfont[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,
+             ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]{LibertinusSerif}
+\setsansfont[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Semibold,
+             ItalicFont=*-Regular,BoldItalicFont=*-Semibold]{SourceSansPro}
+\setmathfont{LibertinusMath-Regular.otf}
+\setmonofont[Scale=.92]{lmmono10-regular.otf}
+\definecolor{ink}{HTML}{142E40}
+\definecolor{body}{HTML}{14242D}
+\definecolor{teal}{HTML}{00696C}
+\definecolor{rust}{HTML}{A3461F}
+\definecolor{blue}{HTML}{314F82}
+\definecolor{plum}{HTML}{744368}
+\definecolor{minor}{HTML}{465F6F}
+\definecolor{hair}{HTML}{B8CBCE}
+\definecolor{wash}{HTML}{EDF5F4}
+\definecolor{PROVED}{HTML}{00696C}
+\definecolor{NUMERICAL}{HTML}{A3461F}
+\definecolor{CITED}{HTML}{314F82}
+\definecolor{HEURISTIC}{HTML}{744368}
+\hypersetup{unicode=true,colorlinks=true,linkcolor=teal,urlcolor=teal,
+  pdftitle={Distinct scores in a permutation | A322859},
+  pdfauthor={AI-assisted research note},pdfsubject={Asymptotic enumeration},
+  bookmarksopen=true,bookmarksopenlevel=1,pdfdisplaydoctitle=true}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.3pt plus .6pt minus .5pt}
+\setlength{\emergencystretch}{4em}
+\tolerance=1500
+\renewcommand{\baselinestretch}{1.026}
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{7pt}
+\setlist[enumerate]{leftmargin=1.7em,topsep=3pt,itemsep=3pt,parsep=4pt}
+\setlist[itemize]{leftmargin=1.35em,topsep=3pt,itemsep=1pt,parsep=2pt,label=\textcolor{teal}{\small\textbullet}}
+\providecommand{\tightlist}{\setlength{\itemsep}{1.5pt}\setlength{\parskip}{1.5pt}}
+\setcounter{secnumdepth}{-1}
+\setcounter{tocdepth}{2}
+\raggedbottom
+\widowpenalty=7500
+\clubpenalty=7500
+\predisplaypenalty=9000
+\postdisplaypenalty=3000
+\makeatletter
+\def\tagform@#1{\maketag@@@{\sffamily\fontsize{9.6}{10.5}\selectfont\color{minor}(\ignorespaces#1\unskip\@@italiccorr)}}
+\makeatother
+\newcommand{\labeltext}[2]{{\sffamily\bfseries\fontsize{8.5}{10.4}\selectfont\addfontfeatures{LetterSpace=6}\color{#1}#2}}
+\newcommand{\badge}[1]{\mbox{\labeltext{#1}{#1}}}
+\newcommand{\claim}[2]{\par\Needspace{3.2\baselineskip}\noindent\badge{#1}\nobreak\hspace{.55em}{\sffamily\bfseries\color{ink}#2}\nobreak\hspace{.31em}\ignorespaces}
+\newcommand{\plainclaim}[1]{\par\Needspace{2.8\baselineskip}\noindent\badge{#1}\nobreak\hspace{.55em}\ignorespaces}
+\newcommand{\parttitle}{The exponential rate}
+\newcommand{\nextpart}[1]{\clearpage\renewcommand{\parttitle}{#1}}
+\newcommand{\pagetop}[1]{\pdfbookmark[1]{#1}{top-#1}}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{.45pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{hair}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\labeltext{teal}{A322859}\hspace{.95em}{\sffamily\small\color{minor}Distinct scores in a permutation}}
+\fancyhead[R]{{\sffamily\small\color{minor}\parttitle}}
+\fancyfoot[L]{{\sffamily\fontsize{9}{11}\selectfont\color{minor}\hyperlink{contents}{Contents}\enspace \textperiodcentered\enspace Research draft for independent review}}
+\fancyfoot[R]{{\sffamily\bfseries\fontsize{10}{12}\selectfont\color{ink}\thepage}}
+\titleformat{\section}[block]{\sffamily\bfseries\fontsize{18.1}{21.7}\selectfont\color{ink}}{}{0em}{}
+\titleformat{\subsection}[block]{\sffamily\bfseries\fontsize{13.2}{15.5}\selectfont\color{teal}}{}{0em}{}
+\titlespacing*{\section}{0pt}{16pt plus 3pt minus 2pt}{6.5pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 1pt}{4pt}
+\newcommand{\tocentry}[3]{\par\noindent\hyperlink{sec-#1}{\makebox[2.05em][l]{\sffamily\bfseries\color{teal}#1}\textcolor{ink}{#2}\hspace{.5em}\textcolor{hair}{\leaders\hbox{\,.\,}\hfill}\hspace{.5em}\makebox[1.7em][r]{\sffamily\bfseries\color{minor}\pageref*{#3}}}\par}
+\newcommand{\tocgroup}[1]{\par\vspace{6.5pt}\noindent\labeltext{minor}{#1}\par\vspace{1pt}}
+\newcommand{\bighead}[1]{{\sffamily\bfseries\fontsize{27}{31}\selectfont\color{ink}#1\par}}
+\newcommand{\captext}[1]{\par{\sffamily\fontsize{9.5}{11.7}\selectfont\color{minor}#1\par}}
+\newcommand{\tighttable}{\fontsize{10.25}{12}\selectfont\renewcommand{\arraystretch}{1.1}\setlength{\tabcolsep}{6pt}}
+\newcommand{\NumCaption}[1]{\captext{\badge{NUMERICAL}\hspace{.6em}#1}}
+\begin{document}
+\setlength{\abovedisplayskip}{5.2pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{5.2pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{3pt plus 2pt minus 1pt}
+\setlength{\belowdisplayshortskip}{4pt plus 2pt minus 1pt}
+\color{body}

@@ -1,0 +1,85 @@
+\thispagestyle{empty}
+\pdfbookmark[0]{Distinct scores in a permutation}{start}
+\noindent \labeltext{teal}{ASYMPTOTIC ENUMERATION}\hfill\labeltext{minor}{OEIS A322859}
+\par\vspace{3pt}
+{\color{teal}\hrule height 1.15pt}
+\vspace{13pt}
+\bighead{Distinct scores in a permutation}
+\vspace{1pt}
+{\sffamily\fontsize{14.3}{17.4}\selectfont\color{minor}The probability that all \(2\pi(i)-i\) are different\par}
+\vspace{10pt}
+\claim{PROVED}{The limit exists.} For a uniform permutation of \(1,\ldots,n\), let \(P_n\) be the probability in the title. Its exponential rate is
+\[
+ \rho=\lim_{n\to\infty}P_n^{1/n}=\exp\!\left(\sup_g\Phi(g)\right).
+\]
+Here \(g\) is a density on the unit square with uniform marginals, the score density \(f\) is bounded by 1, and
+\[
+ f(s)=\frac12\int_0^1 g(x,(s+x)/2)\,dx,\qquad
+ \Phi(g)=-\iint g\log g -1-\int_{-1}^2(1-f)\log(1-f)\,ds .
+\]
+Extend \(g\) by zero off the board. Sections 2 and 5 prove the two inequalities separately.
+\vspace{4pt}
+\par\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+\badge{NUMERICAL}\hfill{\sffamily\small\color{minor}Rational enclosures rounded to 18 decimal places}\par
+\vspace{2pt}
+\centering{\fontsize{14.2}{17}\selectfont\color{ink}
+\(\displaystyle \rho\approx 0.784690054561067458\qquad
+   \log\rho\approx-0.242466474121626914\)}
+\end{minipage}}
+\vspace{8pt}
+\par\noindent\includegraphics[width=\linewidth]{profile.pdf}
+\NumCaption{The left panel shows the density from the numerical optimization with position \(x\) and value \(y\). The right panel compares the induced occupancy to the trapezoid from a uniform board. The sampled maximum is \(0.4805091\). See Section 6 and the source files for the calculation.}
+\vspace{5pt}
+\ifFull
+\claim{PROVED}{Beyond the rate.} There is one leading constant \(C>0\) for both parities. The ratio correction has alternating sign and a positive amplitude \(\Delta_*\).
+\[
+ P_n\sim C\rho^n,\qquad
+ \frac{P_n}{\rho P_{n-1}}=1+\frac{(-1)^n\Delta_*}{n}+O(n^{-2}).
+\]
+\plainclaim{NUMERICAL} \(C\approx1.582273095318855\) and \(\Delta_*\approx0.181717951635427\). The exact counts through \(n=\LastIndex\) appear in Section 12.
+\else
+\claim{PROVED}{Route to the proof.} Give every unoccupied score a temporary owner to obtain the entropy upper bound. For the lower bound sample a weighted partial placement, control its conditional probabilities, and complete it by replacing one chosen point with two at a time.
+\fi
+\vfill
+{\color{hair}\hrule height .5pt}
+\vspace{3pt}
+{\sffamily\fontsize{9.4}{11.5}\selectfont\color{minor}
+Research draft for independent review\hfill\ifFull Full study\else Core proof\fi\enspace \textperiodcentered\enspace \hyperlink{contents}{Contents}\par}
+\clearpage
+\hypertarget{contents}{}
+\pdfbookmark[0]{Contents}{list}
+\thispagestyle{empty}
+\bighead{Contents}
+\par\vspace{1pt}
+\ifFull
+{\sffamily\fontsize{11}{13.2}\selectfont\color{minor}Sections 1 to 6 prove the limit and certify its value. Section 12 gives the exact counts.\par}
+\else
+{\sffamily\fontsize{11}{13.2}\selectfont\color{minor}This extract contains the proof of the exponential rate and the independent computation. The companion study treats the leading constant, parity and general scores.\par}
+\fi
+\vspace{2pt}
+\begingroup
+\ifFull
+\setlength{\parskip}{0pt}
+\renewcommand{\tocgroup}[1]{\par\vspace{3.0pt}\noindent\labeltext{minor}{#1}\par\vspace{.2pt}}
+\fontsize{10.2}{10.32}\selectfont
+\else
+\setlength{\parskip}{1.15pt}
+\fontsize{10.85}{12.25}\selectfont
+\fi
+\input{tocentries.tex}
+\endgroup
+\ifFull\else
+\vspace{9pt}
+\section*{Two points to check in the proof}
+\claim{PROVED}{Every score needs an owner.} A real row claims one column and one score. Increasing the list of rows by \(2n\) temporary ones lets us assign every vacant score to its own owner. When a real row considers a different choice, the column and score must now have two different owners. In the random order, with a fraction \(u\) of time remaining, both are still unseen with probability \(u^2\). The entropy cost of the temporary rows produces the vacancy term in the formula.
+\claim{PROVED}{A free row and column may be incompatible.} In the example below the only free pair is \((2,0)\). Its score \(-2\) has already been used at \((4,1)\). Replacing the entry at \((0,3)\) by two entries introduces the distinct unused scores 0 and 4. Section 5 proves that enough replacements exist for all remaining pairs simultaneously.
+\par\vspace{4pt}\noindent\includegraphics[width=\linewidth]{switch.pdf}
+\vspace{4pt}
+\claim{PROVED}{A tempting shortcut.} Dividing \(a(m+n)\ge a(m)a(n)\) by \((m+n)!\) costs a factor \(1/\binom{m+n}{m}\). When \(n=m\) the log cost per point tends to \(\log 2\) by the factorial estimate in Section 1. The product inequality alone therefore gives no superadditivity of \(\log P_n\).
+\fi
+\vfill
+{\color{hair}\hrule height .5pt}
+\vspace{5pt}
+\captext{\badge{PROVED}\enspace Deduction\hfill\badge{CITED}\enspace Numbered source\hfill\badge{NUMERICAL}\enspace Computation\hfill\badge{HEURISTIC}\enspace Model or fit}
+\clearpage

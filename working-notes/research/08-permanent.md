@@ -16,7 +16,7 @@ $$
            \frac{\operatorname{tr}((B^\top B)^m)}{m}\right)+o(1)
 \tag{28}
 $$
-uniformly. The exponential fixes the branch of $\det(I-B^\top B)^{-1/2}$. The series is bounded in modulus by a constant since $|\operatorname{tr}((B^\top B)^m)|\le M^2 b^{2m-2}$.
+uniformly. The series is bounded in modulus by a constant since $|\operatorname{tr}((B^\top B)^m)|\le M^2 b^{2m-2}$. The exponential fixes the branch of $\det(I-B^\top B)^{-1/2}$. To check this for a complex matrix $T=B^\top B$, take $0\le t\le1$. The geometric inverse series converges since $\|T\|\le b^2<1$. Factoring $I-tT$ out of $I-(t+h)T$ and using $\det(I+hL)=1+h\operatorname{tr}L+O(h^2)$ from the permutation expansion gives $(\det(I-tT))'/\det(I-tT)=-\sum_{j\ge0}t^j\operatorname{tr}T^{j+1}$. The product of this determinant and $\exp(\sum_{m\ge1}t^m\operatorname{tr}(T^m)/m)$ has zero derivative and value 1 at zero, proving the branch assertion.
 
 ### 8.1. A polynomial and its tails
 

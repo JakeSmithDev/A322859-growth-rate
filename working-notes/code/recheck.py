@@ -95,6 +95,7 @@ def arithmetic(n):
     test('extreme-check','extreme_check',echo=('All 29 rows',))  # Largest products and least products
     test('minima-check','minima_check',echo=('Checked all',))
     test('diagonal-edge','diagonal_edge',echo=('2sigma rounded',))
+    test('prefactor-check','prefactor_check',echo=('All 32 finite pairs',))
     test('outer-check','outer_check',echo=('N 256 ',))
     test('odd-check','odd_check',echo=('N 256 ',))
     for name in ['check_diagonal','contour','rate_check','range_check','shape_check',
@@ -121,6 +122,8 @@ def series():
 def kernels():
     test('series-both','series_disk','--engine','both',echo=('Every factor coefficient',))
     test('fredholm-deep','fredholm','--deep',echo=('C [',))
+    test('prefactor-pilot','prefactor','--pilot')
+    test('prefactor','prefactor','--workers',4,echo=('All prefactor',))
     test('green-check','green_check',echo=('max residual',))
     test('runner-up','runner_up',echo=('2D(0)',))
     test('collision-constants','collision_constants',echo=('kappa_2 ','log C_X derivative '))

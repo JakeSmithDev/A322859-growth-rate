@@ -70,7 +70,7 @@ Choose $\epsilon C_0<1$ and move the last term to the left. This proves that $H$
 
 ### 7.3. The finite optimum
 
-**PROVED.** Give weight $1/n$ to each coordinate point and each score index, $1/n^2$ to each cell. Use $x_i=(i+1/2)/n$, $y_j=(j+1/2)/n$, $s_k=(k+1/2)/n$, so $2y_j-x_i=s_{2j-i}$. Define $T_n G(k)=n^{-1}\sum_{2j-i=k}G_{ij}$. Equations (19), (20), (22), (23) hold with these sums and $T_n$ because they use only the pushforward identity and Cauchy–Schwarz within sections. In this subsection the vector norms use the weights just specified.
+**PROVED.** Give weight $1/n$ to each coordinate point and each score index $k\in S_n=\{-n,\ldots,2n-1\}$, and $1/n^2$ to each cell. Use $x_i=(i+1/2)/n$, $y_j=(j+1/2)/n$, $s_k=(k+1/2)/n$, so $2y_j-x_i=s_{2j-i}$. Define $T_n G(k)=n^{-1}\sum_{2j-i=k}G_{ij}$. Equations (19), (20), (22), (23) hold with these sums and $T_n$ because they use only the pushforward identity and Cauchy–Schwarz within sections. In this subsection the vector norms use the weights just specified.
 
 Sample $\log A,\log B$ at the coordinate midpoints. The grid section sums of $A B$ differ from $T(AB)(s_k)$ by $O(1/n)$ uniformly, by the mesh calculation of (6) because the points satisfy $y_j=(s_k+x_i)/2$ in the required parity class and the mesh is still $2/n$. Hence the grid $H$, $G$ and their marginals at this center have uniform errors $O(1/n)$. In particular the gradient $F$ of the reduced grid dual at the center has norm $O(1/n)$.
 

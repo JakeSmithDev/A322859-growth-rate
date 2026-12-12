@@ -10,7 +10,7 @@ import json
 from certify import add,rev,product,require,show,decimal
 from edge import powers,bound_abs,log_near_one
 
-def check(t):
+def check(t,*,return_gap=False):
     u,v,S=map(t.get,['u','v','den'])
     require(all(type(x) is int for x in (u,v,S)) and u>=v>=1 and S>0,'parameters')
     d=len(t['A'][0])-1
@@ -78,6 +78,7 @@ def check(t):
     if abs((w-1)/(w+1))<Q(1,4):
         a,b=log_near_one(w,48)
         show('V',(a-rad,b+rad),44)
+    if return_gap:return gap
     return lo,hi
 
 def main():

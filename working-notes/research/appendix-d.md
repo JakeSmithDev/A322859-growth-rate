@@ -57,3 +57,22 @@ $$
 **PROVED · A limitation of the finite list.** The polynomial test in Section 35.8 cannot rule out every finite-order recurrence from eight distinct frequencies alone. For example the product of the eight factors $x-\rho\lambda$ from the table there is a nonzero degree-eight polynomial satisfying exactly the eight required root conditions. Satisfying the root conditions alone gives no recurrence.
 
 **HEURISTIC · Why a longer cycle is insufficient.** One possible route to excluding all finite orders would be to prove that infinitely many different frequencies have nonzero coefficients. An alternating cycle like (226) of length $2m$ suggests a denominator $m$. But a denominator allowed in a summation bound need not occur after the signed terms are added. At higher orders the remaining equations after removing private coordinates may contain overlapping cycles. An argument treating the cycles as disjoint misses the integer relations at vertices they share and gives no exhaustion like (225). I obtained no sign or noncancellation argument for that approach beyond the proved cases. Section 35.8 leaves existence of a polynomial recurrence open.
+
+**PROVED · An obstruction to bounding all intersection denominators.** In (221) take $m$ four-cell systems. In system $i$, $1\le i\le m$, the cells in stretched row and column coordinates are
+$$
+             (c_i,Y_i),\quad(c_{i-1},Y_i),\quad
+             (c_i,Y'_i),\quad(h_i,Y'_i).
+$$
+Pair the scores of the first and last cells, and pair the other two scores. Use different column and score variables in every system, sharing just the indicated row variables. All edges are random edges of Section 35.2. Every column and score block is repeated and $h=0$ in (220). After assigning its two scores, the remaining equations for system $i$ are equivalent to
+$$
+   Y'_i-Y_i=h_i-c_i=c_i-c_{i-1},
+               \qquad c_i=(c_{i-1}+h_i)/2 .
+$$
+Indeed the two scores are $Y_i-c_i$ and $Y_i-c_{i-1}$. Thus $c_0,h_1,\ldots,h_m,Y_1,\ldots,Y_m$ are free real variables. In (222) at $\ell=0$ the outside order is $4m-(2m+1)=2m-1$. Pinning $c_0,h_1,\ldots,h_m$ imposes $m+1$ independent tests at total cost $3m$ in (223).
+
+On the integer lattice with even columns, all the pins must be congruent modulo 2 by the difference equations. Write $c_0=r+2q_0$, $h_i=r+2q_i$. Then $c_i=r+2d_i$ with $d_0=q_0$, $2d_i=d_{i-1}+q_i$. Integral solutions exist exactly when
+$$
+                  q_0+\sum_{i=1}^m 2^{i-1}q_i
+                           \equiv0\pmod{2^m}.
+$$
+Necessity follows by iterating the recurrence. Sufficiency follows by reducing the congruence modulo each $2^i$, giving an integral value at every stage, then choosing any even $Y_i$ and using the differences to obtain the other columns. Thus for the face velocities $c_0=n$, $h_i=0$ a simultaneous translation needs step divisible by $2^{m+1}$ even on this lattice. The corresponding closed limiting faces meet the real region, since $c_i=n/2^i$ and $Y_i=n$ give columns in $[0,2n]$. The unbounded denominators are therefore a feature of the tests. They are necessary divisors of steps for the **translation method** at these faces. The argument gives no lower bound on the period of a sum after cancellation.

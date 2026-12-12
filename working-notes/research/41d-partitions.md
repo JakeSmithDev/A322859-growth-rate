@@ -69,3 +69,20 @@ Splitting the product inside the section and using the upper bound 3 gives $\|H-
 Now $\int_0^1 H'\le1$ and $H'\ge0$ there. Replacing the two $A$ factors in (381) costs at most $6\cdot513030\epsilon$. Integrate $\int U(H'-L')$ by parts, justified by the increment formula in Section 41.3 or by first using the dyadic interpolants. The two endpoint terms and the derivative term give a bound $(6+10)18001\epsilon$ on this last integral. Multiplying by $U(0)\le3$ proves the first inequality of (397).
 
 To verify the second, $A$ has continuous first derivative by Section 41.3. On $0\le s\le1$, $1/H(s)-1$ equals $\int_0^{1-s} A(x)A(x+s)\,dx$. It has continuous one-sided derivative by taking difference quotients, giving $-A(1-s)A(1)+\int_0^{1-s}A(x)A'(x+s)\,dx$ by uniform continuity of $A'$. Thus the integration by parts of Section 6.6 applies with $s=y-x$, interval $[-1,1]$, and with $-2$ replacing $-3$ both in the boundary expression and the full dual. Homogeneity still gives $x\partial_x s+y\partial_y s=s$. The residuals vanish, so $e^{V_{1,1}}=1/A(1)^2=1/A(0)^2$. The derivative of $x^{-2}$ has modulus at most 2 for $x\ge1$, proving (397).
+
+**NUMERICAL · Computation.** The candidate in `data/diagonal-edge.json` has degree 160. The generator `code/diagonal_refine.py` started from the two columns of Section 14.1 and multiplied $U$ by $(3-R)/2$, then $L$ by $2-S$ with the updated $U$. It projected and rounded as in Section 6.6 to denominator $10^{145}$ after each update, then corrected the constant term of $L$ for the endpoint. See `data/diagonal-refine.txt`. The verifier `code/diagonal_edge.py` needs only the final integer coefficients. It uses (397), the shifted cosine bounds and factorial correlations of Section 6.6 on $R,S$, and integration of the polynomial in $s_0$ in ordinary powers. Its range for $U$ lies in $[1.17,1.90]$, the derivative bound is below $3.78$ and the row and score errors are below $2.567\cdot10^{-93}$ and $5.516\cdot10^{-93}$. The resulting rounded values in `data/diagonal-edge.txt` begin as follows, here rounded to 30 places.
+$$
+ \begin{aligned}
+ e^{V_{1,1}}&\simeq0.655453185868347409139322609174,\\
+ \sigma&\simeq1.473664666197132787492830465482,\\
+ 2\sigma&\simeq2.947329332394265574985660930964 .
+ \end{aligned}
+$$
+
+**NUMERICAL · Exact finite comparisons.** The scan `code/minima.py` with `code/minima.c` compares the lowest two distinct individual factors and products using the same stored tables as Section 38. For $8\le n\le36$ every minimum and second minimum had exactly the value, smallest witness mask and multiplicity prescribed by the consecutive and one-shift choices. The scan rechecks each winning mask and total sum, with full two-factor enumeration directly by permutations at $8\le n\le10$. See `data/minima.txt`. The additional `code/minima_check.py` checks all 72 result rows including direct cases through 11, and gives the two individual counts at each block size in `data/minima-check.txt`. At $n=36$ we obtain
+$$
+ m_1=5006620130753^2,\quad m_2=5391824268054^2,\quad
+           18\log(m_2/m_1)\simeq2.668417884274 .
+$$
+
+**PROVED · Scope.** Neither the finite comparisons nor the eventual proof gives an explicit starting size after which the conclusion is guaranteed at every size. For example the lower gap in (395) follows from controlling differences of errors on nearby lists. Merely estimating the leading rates on smooth profiles would miss it.
