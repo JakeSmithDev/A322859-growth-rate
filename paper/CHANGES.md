@@ -2030,3 +2030,9 @@ I found nothing in the notes that I believe to be mathematically wrong. This was
 10. How large $n$ must be. Fable finding 4 notes that with the constants as written the lower-bound argument only starts to apply for astronomically large $n$, and that in simulations up to $n=6000$ the stopping rule of Section 5.1 would fire. This does not contradict the proof. The Scope paragraph (Section 1.3) says that every $o(n)$ is ineffective; nothing in the proof was changed.
 11. The second OEIS conjecture. As the brief specifies, the paper mentions only the counterexample at $n=4$ to the upper bound. From the values in Appendix B the lower bound $(n-2)a(n-1)\le a(n)$ also fails, at $n=9$ and for $11\le n\le22$; I re-checked this arithmetic. If the conjecture is read for all $n\ge1$, the upper bound also fails at $n=1$ and $n=2$. None of this was added to the paper.
 12. Rendering. The paper was not viewed on GitHub (Section 1). If a formula renders wrongly there, the cause is most likely in the Markdown layer and not in the LaTeX, which is the notes' LaTeX apart from G4.
+
+## Addendum after publication (12 Dec 2026)
+
+- G5: each `\tag{N}` (N = 1, ..., 21) was replaced by `\qquad (N)` at the end of the same displayed formula, because GitHub's math renderer laid out tagged formulas incorrectly. The equation numbers are unchanged.
+- Section 1.4 was revised after the two pull requests it cites were read directly: the statement about jatin6's pull request now gives its bound, the n = 4 counterexample is credited to both pull requests, the lower-inequality failures (n = 9 and 11 <= n <= 22) are stated, and references [9] and [10] were added. The sentence about Perarnau and Serra now says the reduction has not been checked in detail.
+- The acknowledgments now state which parts of the Lean formalization compile at the time of writing.
