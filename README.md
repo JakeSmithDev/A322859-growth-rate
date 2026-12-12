@@ -14,6 +14,8 @@ The paper is [paper/A322859-growth-rate.md](paper/A322859-growth-rate.md).
 
 **Extension (12 December 2026).** The same theorem is claimed for every scoring rule u p(i) - v i, including p(i) - i ([OEIS A099152](https://oeis.org/A099152), semi-queens on an ordinary board), where the rate is 0.655453185868347409... Two AI referees found no error in this extension, but it is not machine-checked and has a weaker status than the main result. See [slopes/](slopes/README.md).
 
+**Archived copies.** Each tagged release of this repository is archived at Zenodo. All versions: [doi:10.5281/zenodo.25126322](https://doi.org/10.5281/zenodo.25126322). Release v1.0.0 (12 December 2026): [doi:10.5281/zenodo.25126323](https://doi.org/10.5281/zenodo.25126323).
+
 ## Status: read this first
 
 - **The proof and the computations were produced with AI systems** (OpenAI ChatGPT and Anthropic Claude), working for Jacob Oakwood.
