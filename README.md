@@ -18,7 +18,7 @@ The paper is [paper/A322859-growth-rate.md](paper/A322859-growth-rate.md).
 - **No human specialist has refereed the argument yet.** Treat it as an unrefereed preprint.
 - Two independent AI referee passes, each instructed to look for errors, found no fatal error. Their reports are in [reviews/](reviews/). The clarifications they asked for are incorporated in the paper.
 - The numerical certificate was re-run independently and reproduced the recorded output exactly.
-- A Lean 4 / Mathlib formalization is in progress. At the time of writing the statement and the upper bound compile without `sorry`; the lower bound is not finished. It will be added here when there is something complete to show.
+- **The main theorem (existence and identification of the limit) is formalized in Lean 4 with Mathlib**, in [lean/](lean/). `main_theorem` compiles with no `sorry` and depends only on the three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The formalization was also written by AI systems. What Lean does not settle: whether the Lean statement says what the paper says (a human should compare them; [lean/STATEMENT.md](lean/STATEMENT.md) is written for that), and the numerical value, which is formalized only as far as -1/4 <= V <= -0.2376.
 - Corrections are welcome: please open an issue.
 
 ## What is and is not claimed
@@ -45,6 +45,7 @@ Not claimed:
 | `certificate/data/rerun-output.txt` | Output of an independent re-run of the verifier. |
 | `certificate/data/spectral.txt` | Output of the floating-point solver. |
 | `reviews/` | The two AI referee reports. |
+| `lean/` | The Lean 4 formalization of the main theorem (about 15,000 lines). Start with `lean/STATEMENT.md`. Build with `lake build` inside `lean/` (Lean 4.36.0, Mathlib v4.36.0). |
 | `counts/recount.js` | An independently written program that recomputes a(0), ..., a(22) (Node.js). |
 
 ## Checking the certificate yourself
