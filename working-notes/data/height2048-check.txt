@@ -1,0 +1,20 @@
+rate interval from double1280-check.txt width 1 units of 10^-2056
+measure power 3 degree 42 bits 6803 weight bound floor log2 124 integer floor 30034269999327862410859209294396029716
+measure power 6 degree 42 bits 6803 weight bound floor log2 124 integer floor 29766122754664494520030027258284980105
+measure power 8 degree 42 bits 6803 weight bound floor log2 124 integer floor 31882096932519174413345830953016967170
+measure power 12 degree 42 bits 6803 weight bound floor log2 124 integer floor 24622843001676118459274279249247307731
+measure power 24 degree 42 bits 6803 weight bound floor log2 124 integer floor 21273810075800597160133651269942495027
+measure power 4 degree 63 bits 6803 weight bound floor log2 54 integer floor 24629000351703408
+measure power 1 degree 85 bits 6803 weight bound floor log2 9 integer floor 858
+measure power 2 degree 85 bits 6803 weight bound floor log2 9 integer floor 981
+coefficient power 1 degree 96 bits 6803 weight bound floor log2 55 integer floor 65555168271450943
+case 1023 1 12 85 log2 lower 111
+case 1023 2 12 85 log2 lower 54
+case 1023 3 24 42 log2 lower 990
+case 1023 4 16 63 log2 lower 212
+case 1023 6 24 42 log2 lower 492
+case 1023 8 24 42 log2 lower 368
+case 1023 12 24 42 log2 lower 243
+case 1023 24 24 42 log2 lower 119
+Recurrence order through 1023 height at least 2^54 integer lower 27913484076232490
+Checked 9 full-rank integer witnesses for all requested cases.

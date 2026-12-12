@@ -1,6 +1,6 @@
 ## 34. Computing a rate in time polynomial in the input length
 
-**PROVED · Theorem.** Given coprime positive integers $u,v$ and $p\ge1$, one can compute rational endpoints enclosing $\exp V_{u,v}$ of distance at most $10^{-p}$ in a number of bit operations polynomial in
+**PROVED · Theorem.** Given coprime positive integers $u,v$ and an integer precision $p\ge1$, one can compute rational endpoints enclosing $\exp V_{u,v}$ of distance at most $10^{-p}$ in a number of bit operations polynomial in
 $$
  p+\log(1+u)+\log(1+v).
 \tag{212}

@@ -177,7 +177,7 @@ In fact the coefficients of $\log C_n$ in all orders have period dividing 4 by S
 
 **PROVED · Certifying a finite determinant.** Take $2\le n\le512$. Suppose trial factors with denominator $10^{50}$ give a trial board $G$ in $[1/2,2]$, vacancies at least $9/20$, and absolute errors in all marginal and vacancy equations at most $\epsilon=10^{-43}$. The following bound applies whenever these rational checks pass, without any hypothesis on the generation of the factors.
 
-Use natural logs and the full set of equations, with a constant gauge shift made for analysis only. On the Euclidean ball of radius $1/10$ at these logs the board and vacancy are at least $1/3$. Indeed the three-log change is at most $3/10$ and $e^{-3/10}\ge1-3/10$. At any point there the second derivative of the full unnormalized dual on coordinate increments $p\perp z$ and score increments $q$ is at least
+Use natural logs and the full set of equations, with a constant gauge shift made for analysis only. On the Euclidean ball of radius $1/10$ at these logs the board and vacancy are at least $1/3$. Indeed each cell product changes in log by at most $3/10$ and each vacancy by at most $1/10$. The lower bounds are $(1-3/10)/2$ and $(1-1/10)9/20$ respectively by $e^{-t}\ge1-t$. At any point there the second derivative of the full unnormalized dual on coordinate increments $p\perp z$ and score increments $q$ is at least
 $$
  \begin{aligned}
  \frac13\left(\frac1n\sum_{ij}(p_i+p_{n+j}+q_{2j-i})^2+\sum_s q_s^2\right)

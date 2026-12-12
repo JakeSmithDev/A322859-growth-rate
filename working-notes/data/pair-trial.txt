@@ -1,0 +1,19 @@
+step 1 max change bits 296
+step 40 max change bits 279
+step 80 max change bits 263
+step 120 max change bits 247
+step 160 max change bits 231
+step 200 max change bits 215
+step 240 max change bits 199
+step 280 max change bits 183
+step 320 max change bits 167
+step 360 max change bits 151
+step 400 max change bits 135
+step 440 max change bits 119
+step 480 max change bits 103
+step 520 max change bits 87
+step 560 max change bits 71
+step 600 max change bits 55
+step 640 max change bits 39
+step 680 max change bits 23
+degree 96 scale digits 90 sweeps 712 last change 888

@@ -18,8 +18,8 @@ def cmul(a,b):
 def mean(a):
     return sum(F(a[i],1-i*i) for i in range(0,len(a),2))
 
-def main():
-    source=json.loads(Path('data/edge.json').read_text(encoding='ascii'))
+def log_trial():
+    source=json.loads((Path(__file__).resolve().parents[1]/'data/edge.json').read_text(encoding='ascii'))
     b=source['B']
     assert len(b)==161 and b[0]>0 and all(type(x) is int for x in b)
     x=[0]+b[1:]
@@ -42,6 +42,10 @@ def main():
     assert sum(map(abs,s))<D//2 and err<F(1,10**70)
     # Section 21.1 applied to the edge residual <=2e-134.
     err+=2*208036*F(2,10**134)
+    return s,D,err,N
+
+def main():
+    s,D,err,N=log_trial()
     mu=mean(s)/D
     m2=mean(cmul(s,s))/(2*D*D)
     center=(m2-mu**2)/2

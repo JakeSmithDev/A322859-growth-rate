@@ -1,0 +1,5 @@
+Q 10 width 20 middle blocks 5 coefficient parts 64 common masks 131709
+Loaded through 0 entries 54333
+Compared through 31 entries 78200
+Compared through 63 entries 131709
+Every common residue modulo 2^64 agrees.

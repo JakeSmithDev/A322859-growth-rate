@@ -1,0 +1,8 @@
+power 1 step 1 max change bits 265
+power 1 step 40 max change bits 227
+power 1 step 80 max change bits 187
+power 1 step 120 max change bits 147
+power 1 step 160 max change bits 107
+power 1 step 200 max change bits 67
+power 1 step 240 max change bits 27
+power 1 degree 64 digits 80 cycles 257 last change 601

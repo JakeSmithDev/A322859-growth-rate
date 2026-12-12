@@ -14,6 +14,8 @@ The paper is [paper/A322859-growth-rate.pdf](paper/A322859-growth-rate.pdf) (PDF
 
 **Extension (12 December 2026).** The same theorem is claimed for every scoring rule u p(i) - v i, including p(i) - i ([OEIS A099152](https://oeis.org/A099152), semi-queens on an ordinary board), where the rate is 0.655453185868347409... Two AI referees found no error in this extension. The case p(i) - i is also formalized in Lean (`main_theorem11`); the statement for general u, v is not machine-checked. See [slopes/](slopes/README.md).
 
+**Also on certXiv.** The paper is posted as [certXiv:2612.00062](https://certxiv.org/abs/certxiv:2612.00062), and a separate paper on the semi-queens case p(i) - i as [certXiv:2612.00063](https://certxiv.org/abs/certxiv:2612.00063). Neither has been refereed by a human specialist.
+
 **Archived copies.** Each tagged release of this repository is archived at Zenodo. All versions: [doi:10.5281/zenodo.25126322](https://doi.org/10.5281/zenodo.25126322). Release v1.0.0 (12 December 2026): [doi:10.5281/zenodo.25126323](https://doi.org/10.5281/zenodo.25126323).
 
 ## Status: read this first

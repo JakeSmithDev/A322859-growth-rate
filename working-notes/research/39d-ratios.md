@@ -50,3 +50,14 @@ $$
  >\frac23\lambda\ge 2\kappa_3.
 $$
 For the last inequality use $B_3(c)=cB_2(c)/3$. The strict sign thus requires no numerical curvature estimate.
+
+**PROVED · Counting repeated labels.** For $L$ put
+$$
+ D_L(c)=\frac{e^c-1-c}{1+c},\qquad q_L=(1+c)D_L'(c).
+$$
+Here $U=(1+c)(1+wD_L(c))$. The second derivative of its log at fixed logs is $-D_L^2$ at zero and the mixed derivative pairs a log direction with $\mathcal E q_L$, by the same substitution $T(\nu(u+v))$ as in (346). Thus the log derivative of the two factors is $-M^{-1}\mathcal E q_L$ and
+$$
+ -V_L''(0)=\int D_L^2+\langle\mathcal E q_L,M^{-1}\mathcal E q_L\rangle>0.
+\tag{346a}
+$$
+Indeed $c>0$ on the interior of the score interval, so the first integral is positive. The second term is nonnegative by applying (329) to $M^{-1}\mathcal E q_L$.

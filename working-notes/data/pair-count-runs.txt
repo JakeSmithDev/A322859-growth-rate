@@ -1,0 +1,6 @@
+k 4 seconds 0.0315
+k 5 seconds 0.0117
+k 8 seconds 0.0146
+k 9 seconds 0.0169
+k 12 seconds 0.0677
+k 13 seconds 0.1578

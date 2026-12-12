@@ -1,0 +1,8 @@
+Through n 18 active ordered pairs with u>=v 969 primitive 593
+Strict coordinate increments 1632
+Fixed-sum unit transfers 680 primitive at both ends 220
+Nonstrict transfers (n,u,v,start,end) [(4, 2, 2, 18, 18)]
+Checked distributions 165 Bernstein comparisons 324
+Negative cumulative comparisons 10
+Among primitive endpoints [(9, 5, 3, 5, 4, 3, -48)]
+All directional checks passed.

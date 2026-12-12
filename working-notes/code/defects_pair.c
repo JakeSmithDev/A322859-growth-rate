@@ -1,5 +1,5 @@
 /* Outer products of profiles of the complementary parity classes.
-   The worst sum is at most binom(26,13)*(13!)^2 = 26!, below 2^89. */
+   The worst sum is at most binom(30,15)*(15!)^2 = 30!, below 2^108. */
 #include <stdint.h>
 #include <stddef.h>
 #include <stdlib.h>
@@ -14,7 +14,7 @@ typedef unsigned __int128 Wide;
 
 API int defects_pair(const U *a,const U *b,const Index *ia,const Index *ib,
                      unsigned n,unsigned p,unsigned q,U *out) {
-    if(!p || p>101 || !q || q>101 || n>10400600)return 1;
+    if(!p || p>176 || !q || q>176 || n>155117520)return 1;
     Wide *mat=calloc(p*q,sizeof(Wide));
     if(!mat)return 2;
     for(unsigned i=0;i<n;i++){

@@ -23,11 +23,14 @@ groups={
     "24":("Varying the slope","SLOPES THAT VARY WITH SIZE"),
     "26":("Higher orders","HIGHER ORDERS"),
     "33":("A rational series for the rate","RATIONAL SERIES AND FURTHER CONSEQUENCES"),
-    "35":("Periods three and six",None), "36":("A finite-size bound",None),
+    "35":("Periods three, six and eight",None), "36":("A finite-size bound",None),
     "37":("Conditioning on a half-set",None),
     "38":("The largest summand",None), "39":("Score collisions",None), "40":("Collision weights",None),
     "41":("The smallest summand",None),
     "42":("Prefactors across slopes",None),
+    "43":("Growing a valid permutation",None),
+    "44":("Columns and occupied scores",None),
+    "45":("Exact obstruction to extension",None),
     "A":("Rational witness","APPENDICES"),
     "B":("Local and global statistics",None),
     "C":("Certifying the corrections",None),
@@ -82,7 +85,7 @@ def prepare(tex,full):
                 tag=m[1]
                 if tag not in tags:return m[0]
                 return r'\hyperref[eq:'+tag+']{('+tag+')}'
-            chunks[i]=re.sub(r'(?<![\w])\((\d+[a-z]?|[A-Z]\.\d+)\)',ref,chunk)
+            chunks[i]=re.sub(r'(?<![\w])\((\d+[a-z]*|[A-Z]\.\d+)\)',ref,chunk)
     tex=''.join(chunks)
     toc=[]
     def section(m):

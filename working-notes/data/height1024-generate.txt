@@ -1,0 +1,56 @@
+measure 3 21 L 3401 binary exponent 137 seconds 0.093
+measure 6 21 L 3401 binary exponent 137 seconds 0.094
+measure 8 21 L 3401 binary exponent 137 seconds 0.094
+measure 12 21 L 3401 binary exponent 137 seconds 0.094
+measure 24 21 L 3401 binary exponent 137 seconds 0.14
+measure 3 23 L 3401 binary exponent 123 seconds 0.11
+measure 6 23 L 3401 binary exponent 123 seconds 0.125
+measure 8 23 L 3401 binary exponent 122 seconds 0.109
+measure 12 23 L 3401 binary exponent 123 seconds 0.125
+measure 24 23 L 3401 binary exponent 122 seconds 0.156
+measure 4 31 L 3401 binary exponent 81 seconds 0.234
+measure 4 35 L 3401 binary exponent 66 seconds 0.407
+measure 1 42 L 3401 binary exponent 45 seconds 0.656
+measure 2 42 L 3401 binary exponent 44 seconds 0.64
+measure 1 47 L 3401 binary exponent 32 seconds 0.875
+measure 2 47 L 3401 binary exponent 32 seconds 0.86
+coefficient 1 64 L 3401 binary exponent 43 seconds 1.532
+coefficient 1 80 L 3401 binary exponent 32 seconds 3.109
+rate interval from edge1280-check.txt width 1 units of 10^-1032
+measure power 3 degree 21 bits 3401 weight bound floor log2 137 integer floor 263905570849277624182779749623025397384250
+measure power 6 degree 21 bits 3401 weight bound floor log2 137 integer floor 204813874669447983860651101045424745390328
+measure power 8 degree 21 bits 3401 weight bound floor log2 137 integer floor 331249899953375074039985961399238512575564
+measure power 12 degree 21 bits 3401 weight bound floor log2 137 integer floor 219417084089709857807297036644187628353020
+measure power 24 degree 21 bits 3401 weight bound floor log2 137 integer floor 258954868673307963469245662366361404846649
+measure power 3 degree 23 bits 3401 weight bound floor log2 123 integer floor 14503549044074852052088832369012156742
+measure power 6 degree 23 bits 3401 weight bound floor log2 123 integer floor 13975826590522472254407837378826180642
+measure power 8 degree 23 bits 3401 weight bound floor log2 122 integer floor 10150380772277554130022900776184073459
+measure power 12 degree 23 bits 3401 weight bound floor log2 123 integer floor 12324943920732172292284977175927495974
+measure power 24 degree 23 bits 3401 weight bound floor log2 122 integer floor 9691829169560839625160935089950767520
+measure power 4 degree 31 bits 3401 weight bound floor log2 81 integer floor 3248582428982227580854012
+measure power 4 degree 35 bits 3401 weight bound floor log2 66 integer floor 96260354193048288618
+measure power 1 degree 42 bits 3401 weight bound floor log2 45 integer floor 49255285419068
+measure power 2 degree 42 bits 3401 weight bound floor log2 44 integer floor 35041522659332
+measure power 1 degree 47 bits 3401 weight bound floor log2 32 integer floor 4956923149
+measure power 2 degree 47 bits 3401 weight bound floor log2 32 integer floor 6594113049
+coefficient power 1 degree 64 bits 3401 weight bound floor log2 43 integer floor 12320092499103
+coefficient power 1 degree 80 bits 3401 weight bound floor log2 32 integer floor 7651012489
+case 511 1 12 42 log2 lower 541
+case 511 2 12 42 log2 lower 265
+case 511 3 24 21 log2 lower 1096
+case 511 4 16 31 log2 lower 321
+case 511 6 24 21 log2 lower 544
+case 511 8 24 21 log2 lower 409
+case 511 12 24 21 log2 lower 270
+case 511 24 24 21 log2 lower 133
+Recurrence order through 511 height at least 2^133 integer lower 11444296478760495272059703589753623148175
+case 575 1 12 47 log2 lower 381
+case 575 2 12 47 log2 lower 191
+case 575 3 24 23 log2 lower 982
+case 575 4 16 35 log2 lower 260
+case 575 6 24 23 log2 lower 488
+case 575 8 24 23 log2 lower 364
+case 575 12 24 23 log2 lower 241
+case 575 24 24 23 log2 lower 118
+Recurrence order through 575 height at least 2^118 integer lower 403826215398368317715038962081281980
+Checked 18 full-rank integer witnesses for all requested cases.

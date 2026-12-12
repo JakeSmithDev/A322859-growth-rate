@@ -38,7 +38,7 @@ def digest(arr):
     return hashlib.sha256(memoryview(arr).cast('B')).hexdigest()
 
 def examine(arr,k,count):
-    pats,codes=hist_info(k)
+    pats=list(parts(k))
     assert arr.shape==(count,len(pats)) and arr.dtype==hist_dtype(k)
     assert arr[:,0].min()>=1 and (arr.sum(axis=1,dtype=np.uint64)==math.factorial(k)).all()
 

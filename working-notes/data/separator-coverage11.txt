@@ -1,0 +1,2 @@
+Q 10 width 20 middle blocks 5 coefficient parts 64 common masks 131709
+Log coverage agrees. No payload comparison requested.

@@ -1,0 +1,9 @@
+degree 1280 decimal scale 1100 batch 32
+step 1 max change bits 1880 elapsed seconds 1.531 cycle seconds 1.516
+step 33 max change bits 1558 elapsed seconds 79.422 cycle seconds 2.438
+step 65 max change bits 1239 elapsed seconds 159.359 cycle seconds 2.516
+step 97 max change bits 922 elapsed seconds 239.218 cycle seconds 2.468
+step 129 max change bits 602 elapsed seconds 318.297 cycle seconds 2.438
+step 161 max change bits 284 elapsed seconds 397.406 cycle seconds 2.531
+step 193 max change bits 3 elapsed seconds 477.5 cycle seconds 2.469
+converged 193 max change bits 3 seconds 477.5

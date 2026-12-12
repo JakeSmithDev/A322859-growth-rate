@@ -1,0 +1,2 @@
+degree 5056 decimal scale 4210 batch 40
+step 1 max change bits 6894 elapsed seconds 40.172 cycle seconds 39.953

@@ -1,0 +1,92 @@
+6 [(0, 350), (1, 192), (2, 288), (3, 156)]
+7 minimal 4 (2, 3) (2, 2, 3) (2, 2, 3) pins 2 0 02.135-46 | 034.25.16- | 23.14.056-
+7 minimal 4 (2, 3) (2, 2, 3) (2, 2, 3) pins 2 0 135.46-02 | 034.25.16- | 23.14.056-
+7 minimal 4 (2, 2) (2, 2, 3) (2, 2, 3) pins 3 0 01.35-246 | 034.25.16- | 23.14.056-
+7 [(0, 336), (1, 2400), (2, 1176), (3, 96), (4, 144)]
+Case 7 02.135-46 | 034.25.16- | 23.14.056-
+  forced coincidence
+Case 7 135.46-02 | 034.25.16- | 23.14.056-
+  coefficients of the pins followed by free variables
+   A 135 1/2 1/2 0
+   A 46 3/4 1/4 0
+   B 034 1 0 1
+   B 25 1/2 1/2 1
+   B 16 3/4 1/4 1
+   C 23 1/2 -1/2 1
+   C 14 1/4 -1/4 1
+   C 056 0 0 1
+   A 0 1 0 0
+   A 2 0 1 0
+  valid None den 4 partitions 0.2.135.46- | 034.25.16- | 23.14.056-
+   Aut,AutBC,wt 1 1 -8
+Case 7 01.35-246 | 034.25.16- | 23.14.056-
+  coefficients of the pins followed by free variables
+   A 01 0 1/2 1/2 0
+   A 35 1/2 1/4 1/4 0
+   B 034 0 1/2 1/2 1
+   B 25 1/2 1/4 1/4 1
+   B 16 0 0 1 1
+   C 23 -1/2 1/4 1/4 1
+   C 14 0 -1/2 1/2 1
+   C 056 0 0 0 1
+   A 2 1 0 0 0
+   A 4 0 1 0 0
+   A 6 0 0 1 0
+  valid None den 4 partitions 01.2.4.35.6- | 034.25.16- | 23.14.056-
+   Aut,AutBC,wt 1 1 4
+  valid (0, 1) den 4 partitions 01.24.35.6- | 034.25.16- | 23.14.056-
+   Aut,AutBC,wt 1 0 -4
+  valid (0, 2) den 4 partitions 01.4.35.26- | 034.25.16- | 23.14.056-
+   Aut,AutBC,wt 1 0 -4
+8 minimal 4 (2, 2, 2) (2, 2, 2, 2) (2, 3, 3) pins 2 0 01.24.36-57 | 34.05.26.17- | 23.145.067-
+8 minimal 4 (2, 2, 2) (2, 2, 2, 2) (2, 3, 3) pins 2 0 01.24.57-36 | 34.05.26.17- | 23.145.067-
+8 minimal 4 (3, 3) (2, 2, 2, 2) (2, 2, 2, 2) pins 2 0 123.045-67 | 24.35.06.17- | 34.25.16.07-
+8 minimal 4 (2, 3) (2, 2, 2, 2) (2, 2, 2, 2) pins 3 0 23.014-567 | 24.35.06.17- | 34.25.16.07-
+8 [(0, 9596), (1, 59568), (2, 52320), (3, 3192), (4, 432)]
+Case 8 01.24.36-57 | 34.05.26.17- | 23.145.067-
+  coefficients of the pins followed by free variables
+   A 01 1/2 1/2 0 0
+   A 24 1/4 -1/4 1 -1
+   A 36 0 0 1 -1
+   B 34 -1/4 1/4 1 0
+   B 05 1/2 1/2 0 1
+   B 26 0 0 1 0
+   B 17 0 1 0 1
+   C 23 -1/4 1/4 0 1
+   C 145 -1/2 1/2 0 1
+   C 067 0 0 0 1
+   A 5 1 0 0 0
+   A 7 0 1 0 0
+  valid None den 4 partitions 01.24.5.36.7- | 34.05.26.17- | 23.145.067-
+   Aut,AutBC,wt 2 0 2
+Case 8 01.24.57-36 | 34.05.26.17- | 23.145.067-
+  forced coincidence
+Case 8 123.045-67 | 24.35.06.17- | 34.25.16.07-
+  forced coincidence
+Case 8 23.014-567 | 24.35.06.17- | 34.25.16.07-
+  coefficients of the pins followed by free variables
+   A 23 1/2 1/4 1/4 0 0
+   A 014 0 1/2 1/2 0 0
+   B 24 1/2 1/4 1/4 1 0
+   B 35 1 0 0 1 0
+   B 06 0 1/2 1/2 0 1
+   B 17 0 0 1 0 1
+   C 34 1/2 -1/4 -1/4 1 0
+   C 25 0 0 0 1 0
+   C 16 0 -1/2 1/2 0 1
+   C 07 0 0 0 0 1
+   A 5 1 0 0 0 0
+   A 6 0 1 0 0 0
+   A 7 0 0 1 0 0
+  valid None den 4 partitions 23.014.5.6.7- | 24.35.06.17- | 34.25.16.07-
+   Aut,AutBC,wt 2 2 -1
+  valid (0, 1) den 4 partitions 23.014.56.7- | 24.35.06.17- | 34.25.16.07-
+   Aut,AutBC,wt 1 1 2
+  valid (0, 2) den 4 partitions 23.014.6.57- | 24.35.06.17- | 34.25.16.07-
+   Aut,AutBC,wt 1 1 2
+edges 7 weight -8 count 1
+edges 7 weight -4 count 2
+edges 7 weight 4 count 1
+edges 8 weight -1 count 1
+edges 8 weight 2 count 3
+All eight colored types and weights match.

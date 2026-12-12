@@ -4,7 +4,7 @@
 
 This folder is a snapshot of the raw output of an AI system (OpenAI ChatGPT) that was left running overnight on questions around OEIS A322859. It is published as it stands, to put a date on the claims. It is not a paper.
 
-Two snapshots have been taken, both on 12 December 2026. The first, at about 08:27 EST, is the state archived in releases v1.0.0 and v1.1.0. The second, at about 09:27 EST, replaced it here with the system's complete current files (release v1.2.0): five new notes, new programs and outputs, small changes to three earlier notes, and the system's own `job-README.md`, `COMMANDS.md` and `paper/` typesetting files, which the first snapshot left out. The system was still running at that time.
+Three snapshots have been taken, all on 12 December 2026. The first, at about 08:27 EST, is the state archived in releases v1.0.0 and v1.1.0. The second, at about 09:27 EST, replaced it here with the system's complete files at that time (releases v1.2.0 and v1.3.0): five new notes, new programs and outputs, small changes to three earlier notes, and the system's own `job-README.md`, `COMMANDS.md` and `paper/` typesetting files, which the first snapshot left out. The third, at about 17:05 EST, was taken after the system finished its run at about 16:50 EST and is what this folder now holds (release v1.4.0): 132 notes, about 54 of them new since the second snapshot, with the programs and outputs that go with them.
 
 ## How to read it
 
@@ -25,6 +25,7 @@ Two snapshots have been taken, both on 12 December 2026. The first, at about 08:
 - Exact values of a(n) for A322859 beyond n = 22 (tables in `data/`; the largest reaches n = 36). Only a(0) to a(22) have been independently recomputed.
 - Statistics of permutations with a prescribed number of repeated scores, and an interpolation between the restricted and unrestricted counts (notes `37` to `41`).
 - Added in the second snapshot: an exact counting algorithm that needs only polynomial working space (note `12c`), a faster count of the full distribution of repeated scores (note `39h`), and a comparison of the claimed leading constants across scoring rules u p(i) - v i (notes `42`, `42b`, `42c`).
+- Added in the third snapshot: further notes on general scoring rules (`13d` to `13h`), on the periodic corrections (`35c` to `35g`), on the two parity classes and how many choices they leave (`37b` to `37k`, `38e` to `38g`), on building valid permutations by insertion and deletion (`43` to `43h`), on prescribed local patterns (`44` to `44k`), and on the rate at which a parity class is left with no legal choice (`45` to `45f`). The system's own summary of all of this is `job-README.md`. None of it has been reviewed.
 
 ## Contents
 

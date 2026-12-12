@@ -1,0 +1,7 @@
+Entries in the full reference comparisons 2814924
+Full interval single-factor checks in complete runs 25
+Common low words in comparison log 10 131709
+All smaller cached blocks match their uncached digests and totals.
+Dense pilot matches 1664 Q19(full) 15256313341403261033943816704
+Matching test blocks on both devices 2 reference checks per device 1920
+All score-cut log tests passed.

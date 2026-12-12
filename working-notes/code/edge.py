@@ -8,7 +8,7 @@ from math import factorial,comb
 from pathlib import Path
 import json
 import argparse
-from certify import add,scale,product,rev,require,show,decimal
+from certify import add,scale,product,rev,require,show,decimal,integral
 
 def powers(a):
     # c[0]=1 and c[1]=2t-1. Build the ordinary power coefficients.
@@ -42,7 +42,7 @@ def log_near_one(x,places):
     err=2*abs(t)**(p+1)/((p+1)*(1-abs(t)))
     return z-err,z+err
 
-def verify(source,places=120):
+def verify(source,places=120,corrected=False):
     raw=json.loads(source.read_text(encoding='ascii'))
     S=raw['den']
     require(type(S) is int and S>0,'denominator')
@@ -70,10 +70,11 @@ def verify(source,places=120):
         w=product(pw,qw)
         return rev([0]+[a*(F//fact[h+1]) for h,a in enumerate(w)])
     both=lambda p:add(p,rev(p))
-    R=product(A,both(add(rev(corr(B,L)),corr(M,B))))
-    C=scale(product(B,add(rev(corr(A,rev(M))),corr(rev(L),A))),2)
-    D=product(L,add([2*F*S*S],rev(corr(B,A))))
-    E=product(M,add([2*F*S*S],both(corr(A,B))))
+    U=both(add(rev(corr(B,L)),corr(M,B)))
+    V=scale(add(rev(corr(A,rev(M))),corr(rev(L),A)),2)
+    W=add([2*F*S*S],rev(corr(B,A)))
+    Z=add([2*F*S*S],both(corr(A,B)))
+    R,C,D,E=[product(p,q) for p,q in zip((A,B,L,M),(U,V,W,Z))]
     den=2*F*S**3
     eps=Rat(0)
     for name,p in zip(('row','column','left','middle'),(R,C,D,E)):
@@ -82,11 +83,29 @@ def verify(source,places=120):
         print(name,'residual <=',decimal(v,places+23,True))
     require(eps<Rat(1,100),'large residual')
     w=Rat(S*S,sum(A)*B[0])
-    rlo,rhi=w-22*eps,w+22*eps
-    print('22 times largest residual <=',decimal(22*eps,places+23,True))
-    show('rho',(rlo,rhi),places+4)
     a,b=log_near_one(w,places)
-    vlo,vhi=a-11*eps,b+11*eps
+    if corrected:
+        require(integral(R)==integral(C),'mass check')
+        v=(sum(R)+C[0]-den-integral(C))/den
+        def derivative(p):
+            return [j*p[j] for j in range(1,len(p))]
+        def term(p,y,u,weight):
+            z=product(product(derivative(p),add(u,[-den])),y)
+            return integral(product(weight,z))/den**2
+        v-=term(A,U,R,[0,1])
+        v-=term(B,V,C,[-1,1])
+        v-=term(L,W,D,[-3,2])
+        v-=term(M,Z,E,[0,1])
+        require(abs(v)<11*eps,'correction size')
+        rlo,rhi=w*(1+v)-160*eps**2,w*(1+v)+160*eps**2
+        vlo,vhi=a+v-67*eps**2,b+v+7*eps**2
+        print('correction rounded down',decimal(v,places+23))
+        print('160 times squared residual <=',decimal(160*eps**2,places+23,True))
+    else:
+        rlo,rhi=w-22*eps,w+22*eps
+        vlo,vhi=a-11*eps,b+11*eps
+        print('22 times largest residual <=',decimal(22*eps,places+23,True))
+    show('rho',(rlo,rhi),places+4)
     show('log rho',(vlo,vhi),places+4)
     for label,lo,hi in [('rho',rlo,rhi),('log rho',vlo,vhi)]:
         u,v=round(lo,places),round(hi,places)
@@ -99,7 +118,8 @@ def main():
     p.add_argument('path',nargs='?',type=Path,
                    default=Path(__file__).resolve().parents[1]/'data/edge.json')
     p.add_argument('--places',type=int,default=120)
+    p.add_argument('--corrected',action='store_true')
     a=p.parse_args()
-    verify(a.path,a.places)
+    verify(a.path,a.places,a.corrected)
 
 if __name__=='__main__':main()

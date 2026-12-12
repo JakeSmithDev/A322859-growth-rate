@@ -1,0 +1,10 @@
+k 1 total 2 direct 1 seconds 0.001
+k 2 total 9 direct 1 seconds 0.001
+k 3 total 72 direct 1 seconds 0.003
+k 4 total 799 direct 1 seconds 0.004
+k 5 total 11296 direct 1 seconds 0.005
+k 6 total 195651 direct 1 seconds 0.006
+k 7 total 4003880 direct 1 seconds 0.013
+k 8 total 94536905 direct 1 seconds 0.1
+k 9 total 2529388456 direct 1 seconds 2.576
+k 10 total 75630588601 direct 0 seconds 24.457

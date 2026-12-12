@@ -52,7 +52,7 @@ def pair_checks(n,f):
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('path',nargs='?',type=Path,default=root/'data/defects26.txt')
+    p.add_argument('path',nargs='?',type=Path,default=root/'data/defects30.txt')
     o=p.parse_args()
     lines=(root/'data/counts.txt').read_text(encoding='ascii').splitlines()
     a={int(i):int(v) for i,v in (line.split() for line in lines)}

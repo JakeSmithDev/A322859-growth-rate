@@ -8,7 +8,7 @@ import sys
 
 ROOT=Path(__file__).resolve().parents[1]
 EXT='.dll' if os.name=='nt' else '.dylib' if sys.platform=='darwin' else '.so'
-NAMES=['combine_fast','block_stats','extrema','orbits','spot','moments','slope_count','correction','quadrature_int','defects_pair','minima','coefficient_join']
+NAMES=['combine_fast','block_stats','extrema','orbits','spot','moments','slope_count','correction','quadrature_int','defects_pair','minima','coefficient_join','separator_sum','label_hist','label_marks','group_sums','group_extend','insert','reduction','pair_count']
 
 def build(compiler,out,names,native=True):
     out.mkdir(parents=True,exist_ok=True)

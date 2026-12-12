@@ -1,0 +1,15 @@
+1 valid 1 seconds 0.001
+2 valid 2 seconds 0.0
+3 valid 4 seconds 0.0
+4 valid 14 seconds 0.0
+5 valid 52 seconds 0.0
+6 valid 256 seconds 0.0
+7 valid 1396 seconds 0.0
+8 valid 9064 seconds 0.001
+9 valid 62420 seconds 0.003
+10 valid 500000 seconds 0.008
+11 valid 4250180 seconds 0.046
+12 valid 40738880 seconds 0.413
+13 valid 410140060 seconds 4.081
+14 valid 4572668112 seconds 42.29
+15 valid 53214384548 seconds 499.676

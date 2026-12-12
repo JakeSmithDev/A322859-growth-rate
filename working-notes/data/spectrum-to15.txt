@@ -1,0 +1,5 @@
+classes k width sets orbits patterns 15 30 134235827 38781096 176
+sums pairs 2199319789568 seconds 1494.237
+recovered group moments 176 38781096 seconds 1600.023
+profile 15 30 38781096 176 ffcc36278e778e28dae40b23a764f23442c149ebe3e6f2d46c0ffa4077bf4aad seconds 1934.916
+created 15 0 38781096 ffcc36278e778e28dae40b23a764f23442c149ebe3e6f2d46c0ffa4077bf4aad

@@ -1,0 +1,23 @@
+Polynomial-space check 2 1 through 14
+Polynomial-space check 3 2 through 14
+Polynomial-space check 1 1 through 10
+Coefficient batch 1 through width 3 masks 1 parts 1
+Coefficient batch 2 through width 5 masks 5 parts 1
+Coefficient batch 3 through width 7 masks 16 parts 1
+Coefficient batch 4 through width 9 masks 59 parts 1
+Coefficient batch 5 through width 11 masks 216 parts 1
+Coefficient batch 6 through width 13 masks 845 parts 1
+Coefficient batch 7 through width 15 masks 3333 parts 1
+Coefficient batch 8 through width 17 masks 13375 parts 1
+Coefficient batch 9 through width 19 masks 53764 parts 1
+Coefficient batch 10 through width 21 masks 216785 parts 1
+Coefficient batch 11 through width 23 masks 873753 parts 1
+Coefficient batch 12 through width 25 masks 3521567 parts 1
+Coefficient batch 13 through width 27 masks 14183209 parts 2
+Coefficient batch 14 through width 29 masks 57092859 parts 8
+Coefficient batch 15 through width 31 masks 229680651 parts 32
+Slot summands 4297120517123
+Split and unsplit tables have matching hashes at k=13 and k=14.
+Matching anchored counts for k=4..15 195892544
+All a(n) match for n=0..30.
+All requested array shapes and payload hashes agree.

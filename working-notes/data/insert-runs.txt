@@ -1,0 +1,15 @@
+1 valid 1 extremes 2 2 seconds 0.001
+2 valid 2 extremes 2 2 seconds 0.0
+3 valid 4 extremes 2 3 seconds 0.0
+4 valid 14 extremes 2 3 seconds 0.0
+5 valid 52 extremes 3 4 seconds 0.0
+6 valid 256 extremes 3 5 seconds 0.001
+7 valid 1396 extremes 3 6 seconds 0.0
+8 valid 9064 extremes 3 7 seconds 0.001
+9 valid 62420 extremes 3 8 seconds 0.002
+10 valid 500000 extremes 3 8 seconds 0.004
+11 valid 4250180 extremes 4 9 seconds 0.013
+12 valid 40738880 extremes 4 10 seconds 0.098
+13 valid 410140060 extremes 4 11 seconds 0.986
+14 valid 4572668112 extremes 4 11 seconds 10.746
+15 valid 53214384548 extremes 4 12 seconds 124.775

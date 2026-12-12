@@ -1,0 +1,8 @@
+lists (0, 2, 4, 8) (1, 3, 5, 7) counts 16 14 product 224
+lists (0, 2, 4, 7) (1, 3, 5, 8) counts 14 14 product 196
+working decimal places 125 inner nodes 66 outer nodes 100
+power 1 log rate by quadrature -0.24011386579554579492159920141051027120407082658894086779827185160365995078999839
+difference from printed lower endpoint 6.0600682e-79
+power 2 log rate by quadrature -0.47627828625847860544154781774796780527152258619260263878267614632583834191054828
+difference from printed lower endpoint 7.2062148e-79
+Both direct quadrature comparisons passed.

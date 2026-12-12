@@ -1,4 +1,4 @@
-## 35. Oscillations of periods three and six
+## 35. Oscillations of periods three, six and eight
 
 **PROVED · Theorem.** For A322859 the least joint periods of the coefficients in (129) through orders one, two, three, four and five, respectively, are
 $$
@@ -14,7 +14,7 @@ $$
  \end{aligned}
 \tag{217}
 $$
-All four named amplitudes are strictly positive. They are given by the integrals in Section 35.7. In particular any nonzero linear recurrence with polynomial coefficients for $a(n)$ must have order at least eight.
+All four named amplitudes are strictly positive. They are given by the integrals in Section 35.7. In particular any nonzero linear recurrence with polynomial coefficients for $a(n)$ must have order at least eight. Sections 35.14–35.17 raise the bound to twelve by finding the next four frequencies at order six.
 
 We give a way to check short periods without listing the expressions for the coefficients. A parameter reduces this question to sums of products of cell weights. Three partitions of the cells specify equalities of rows, columns and scores. After eliminating variables that can be solved for over the integers, only very small incidence systems can contribute a new period at the orders in question. For the factor of three, all contributing systems use six cells. The weights of the partitions matter, including their signs.
 

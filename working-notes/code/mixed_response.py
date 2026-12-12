@@ -83,9 +83,9 @@ def apply(g,t):
     v=proj(A,B,multiply(H,D))
     return [X+h[0]+v[0]+gauge]+[t[i]+f[i]+v[i]-gauge for i in (1,2)]+[t[i]+f[i]+h[i] for i in (3,4,5)]
 
-def generate(d,places,g,rhs):
+def generate(d,places,g,rhs,op=apply):
     S=10**places
-    n=max(3*26+2*32+1,3*26+d+1)
+    n=max(3*26+2*32+1,3*26+d+1,max(p.degree() for p in rhs))
     matrix=Mat([[(comb(2*j,i+j)<<(2*(n-j)+int(i>0))) if i<=j else 0
                  for j in range(n+1)] for i in range(d+1)])
     basis=[PZ([1]),PZ([-1,2])]
@@ -100,7 +100,7 @@ def generate(d,places,g,rhs):
     t=[P([])]*6
     prev=[[0]*(d+1)]*6
     for it in range(1,801):
-        rows=[rounded(z+(y-x)/2) for z,y,x in zip(t,rhs,apply(g,t))]
+        rows=[rounded(z+(y-x)/2) for z,y,x in zip(t,rhs,op(g,t))]
         diff=max(abs(x-y) for f,r in zip(prev,rows) for x,y in zip(f,r))
         if it==1 or it%100==0:print('cycle',it,'change',diff,flush=True)
         if diff<=10:break

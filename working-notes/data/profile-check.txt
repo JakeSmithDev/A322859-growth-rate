@@ -1,0 +1,8 @@
+Direct permutations and moments, k=1..12, sets 1686607
+Direct permutations and moments, k=13, width=26, sets 975232 of 2600612
+F tests 64021923 single-label moment tests 862270904
+Counts through 22 nonempty bins at last n 760
+Counts through 24 nonempty bins at last n 1273
+Counts through 26 nonempty bins at last n 1948
+Counts through 30 nonempty bins at last n 4682
+All profile logs and overlapping distributions agree.

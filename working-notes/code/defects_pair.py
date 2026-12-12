@@ -9,7 +9,7 @@ import ctypes as ct
 from math import factorial,comb
 from pathlib import Path
 import numpy as np
-from defects import hist_info,hist_dtype,parts,digest,examine,masks,name
+from defects import hist_dtype,parts,digest,examine,masks,name
 from direct import canonical,sets
 
 root=Path(__file__).resolve().parents[1]
@@ -20,7 +20,7 @@ class Profile:
         self.k=k
         w=min(o.end,2*k+1)
         self.words=masks(w,k)
-        self.pats=hist_info(k)[0]
+        self.pats=list(parts(k))
         path=o.out/name(w,k)
         if path.exists():
             rows=np.load(path,allow_pickle=False)
@@ -83,7 +83,7 @@ def main():
     p.add_argument('--threads',type=int,default=12)
     p.add_argument('--split',type=int,default=16,help="number of pieces if a file is split")
     o=p.parse_args()
-    assert 2<=o.last<=o.end<=26
+    assert 2<=o.last<=o.end<=30
     lib=ct.CDLL(str(o.lib.resolve()))
     func=lib.defects_pair
     func.argtypes=[ct.c_void_p]*4+[ct.c_uint]*3+[ct.c_void_p]

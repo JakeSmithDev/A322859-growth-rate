@@ -1,0 +1,11 @@
+degree 640 decimal scale 560 batch 20
+step 1 max change bits 1416 elapsed seconds 0.218 cycle seconds 0.218
+step 21 max change bits 1244 elapsed seconds 10.265 cycle seconds 0.515
+step 41 max change bits 1069 elapsed seconds 20.39 cycle seconds 0.5
+step 61 max change bits 897 elapsed seconds 30.5 cycle seconds 0.516
+step 81 max change bits 724 elapsed seconds 40.609 cycle seconds 0.5
+step 101 max change bits 553 elapsed seconds 50.609 cycle seconds 0.5
+step 121 max change bits 381 elapsed seconds 60.703 cycle seconds 0.5
+step 141 max change bits 209 elapsed seconds 70.718 cycle seconds 0.515
+step 161 max change bits 37 elapsed seconds 80.75 cycle seconds 0.485
+converged 170 max change bits 25 seconds 85.234

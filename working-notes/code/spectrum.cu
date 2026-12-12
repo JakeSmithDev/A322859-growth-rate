@@ -15,7 +15,7 @@ extern "C" __global__ void sums(const U *sets,U first,U n,U pitch,W *out){
     constexpr U END=1u<<(K-1);
     U th=blockDim.x*blockIdx.x+threadIdx.x;
     U y=th/END;
-    // The caller pads sets and rows to full thread blocks.
+    // In the last partial block x=0 contributes zero to every moment.
     U u=2*(th%END)+1;
     U x=y<n?sets[first+y]:0;
     W wt=K+1-(32-__clz(u));

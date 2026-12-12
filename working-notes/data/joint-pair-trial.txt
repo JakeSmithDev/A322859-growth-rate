@@ -1,0 +1,12 @@
+sweep 1 max change bits 303
+sweep 21 max change bits 287
+sweep 41 max change bits 260
+sweep 61 max change bits 229
+sweep 81 max change bits 181
+sweep 101 max change bits 138
+sweep 121 max change bits 96
+sweep 141 max change bits 54
+sweep 161 max change bits 30
+sweep 181 max change bits 14
+sweep 201 max change bits 6
+converged degree 128 digits 92 batch 20 sweeps 201 last change 40

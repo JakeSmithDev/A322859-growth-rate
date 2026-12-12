@@ -12,7 +12,7 @@ $$
       \frac{e^{nW(x)}}{x^\ell\sqrt{2\pi n\sigma^2(x)}} .
 \tag{348}
 $$
-For fixed $\ell\ge0$ the ratio is asymptotic to $(na)^\ell/\ell!$. For $N=X,Y$ there is a sharp range of this last approximation. Along any sequence with $0\le\ell\le t_0 n$, the relative error tends to zero exactly when $\ell=o(\sqrt n)$. More precisely, as $\ell/\sqrt n\to b\in[0,\infty)$ the ratio of the true answer to $(na)^\ell/\ell!$ tends to
+For fixed $\ell\ge0$ the ratio is asymptotic to $(na)^\ell/\ell!$. All three statistics have the same sharp range for this last approximation. Along any sequence with $0\le\ell\le t_0 n$, the relative error tends to zero exactly when $\ell=o(\sqrt n)$. More precisely, as $\ell/\sqrt n\to b\in[0,\infty)$ the ratio of the true answer to $(na)^\ell/\ell!$ tends to
 $$
  \exp\!\left(\frac{V_N''(0)}{2a^2}b^2\right).
 \tag{349}
@@ -43,7 +43,7 @@ $$
 $$
 Now $t=ax+V_N''(0)x^2+O(x^3)$ gives
 $\Psi(t)=V_N''(0)t^2/(2a^2)+O(t^3)$
-by expanding the log at 1. The prefactor tends to 1 as $t\to0$ and remains bounded over the stated range. By (346) decrease $t_0$ if needed for $\Psi(t)\le-c t^2$ for $X,Y$. This proves (349) and the assertion for $\ell/\sqrt n\to\infty$. Bounded values of $\ell$ are covered by the fixed-coefficient argument. For necessity, if $\ell/\sqrt n$ fails to tend to zero, pass to a subsequence bounded below by a positive number, then one tending to infinity or a finite positive limit. In both cases the ratio fails to tend to 1.
+by expanding the log at 1. The prefactor tends to 1 as $t\to0$ and remains bounded over the stated range. By (346) and (346a) decrease $t_0$ if needed so that $\Psi(t)\le-c t^2$ for all three. This proves (349) and the assertion for $\ell/\sqrt n\to\infty$. Bounded values of $\ell$ are covered by the fixed-coefficient argument. For necessity, if $\ell/\sqrt n$ fails to tend to zero, pass to a subsequence bounded below by a positive number, then one tending to infinity or a finite positive limit. In both cases the ratio fails to tend to 1.
 
 ### 39.8. When higher multiplicities first occur
 
@@ -71,3 +71,17 @@ This coefficient ratio is the conditional probability generating function of the
 For $n x^{d_j}\to\infty$ fix $v=1/2$ and mark just $j$. Bound the marked integral in modulus using (350) for its own exponent (its linear coefficient stays $\lambda$). The Gaussian majorant argument bounds it by a constant times $x^{-\ell} e^{nV_v(x)}/\sqrt{n x}$. Divide by the unmarked asymptotic from (348). This gives at most a constant times $e^{-c n x^{d_j}}$ by (353) and $\kappa_j>0$, hence tends to zero. For every fixed $h$ the probability of at most $h$ such scores is at most $2^h$ times this generating function, proving divergence in probability.
 
 **PROVED · Stress test.** A fixed-coefficient expansion does not imply (349) or (352). For example the second-order term in the exponent stays of constant size at $\ell\asymp\sqrt n$. Inequality (350) controls the entire integration circle with no appeal to independent defects. In (352) the radius is the same for the marked and unmarked integrals, so the two saddle exponents, which can each have large higher-order terms, cancel before taking the small-mark limit.
+
+**PROVED · Multiplicities given $L$.** Put $a=\sum_{j\ge2}\kappa_j$ and $\pi_j=\kappa_j/a$. For fixed $\ell$, given $L=\ell$ the joint law of $(R_j)_{j\ge2}$ converges in total variation to the histogram of $\ell$ independent draws with probabilities $(\pi_j)_{j\ge2}$. Indeed each fixed histogram has probability tending to $\ell!\prod \pi_j^{r_j}/r_j!$ by (345) and the fixed-$\ell$ estimate of Section 39.7. These masses sum to 1 since they count all ordered lists of draws, sorted by histogram. For each $\epsilon>0$ a finite set of histograms has limiting mass at least $1-\epsilon$. On it the absolute differences sum to $o(1)$ and off it they sum to at most $2\epsilon+o(1)$.
+
+For $\ell\to\infty$, $\ell=o(n)$ the empirical frequencies $R_j/\ell$ converge to $\pi_j$ in total variation in conditional probability. More precisely, for every fixed bounded sequence $v_j\ge0$ with at least one positive entry,
+$$
+ \frac{1}{\ell}\log\mathbb E\left[\prod_{j\ge2}v_j^{R_j}\mid L=\ell\right]
+       \longrightarrow \log\sum_{j\ge2}v_j\pi_j .
+\tag{353a}
+$$
+Use $0^0=1$ and the weights $\omega_j=v_j w$ for $j\ge2$. The linear coefficient of the exponent is $a_v=\sum v_j\kappa_j>0$ by (328) and the direct derivative in Section 39.5. The proof of (348) through (351) uses only (327), real power series coefficients and positivity of this linear term. At the marked radius $x_v=t/a_v+O(t^2)$ the amplitude and variance quotient in (351) tend to 1, and $n\Psi_v(t)=O(\ell^2/n)$ by expansion at zero. Thus the log of the marked coefficient divided by the unmarked one is $\ell\log(a_v/a)+O(\ell^2/n)+o(1)$. Division by $\ell$ proves (353a).
+
+For any fixed set $J$ of multiplicities take $v_j=e^h$ on $J$ and 1 elsewhere. With $p=\sum_{j\in J}\pi_j$, the limit in (353a) is $ph+O(h^2)$ for small real $h$. On $\sum_{j\in J}R_j/\ell\ge p+\epsilon$ the marked product is at least $e^{\ell h(p+\epsilon)}$ for $h>0$. Choosing $h$ sufficiently small makes this event have exponentially small probability in $\ell$ by (353a). Use $h<0$ and $p-\epsilon$ for the other side. Apply these bounds to each singleton through a fixed cutoff and to the entire tail above the cutoff. The sum of absolute differences on that tail is bounded by its empirical mass plus its limiting mass, which can be made arbitrarily small in probability by increasing the cutoff. This proves the claimed convergence.
+
+**PROVED · Distinction of scales.** For example (353a) with $v_2=1$ and $v_j=0$ for $j>2$ gives probability $\exp(\ell\log(\lambda/a)+o(\ell))$ of doubles only, given $L=\ell\to\infty$, $\ell=o(n)$. Here $\lambda<a$ since $\kappa_3>0$. In (352) for $X,Y$, doubles only still have probability tending to 1 throughout the ranges below the respective triple thresholds. The strict increase of $d_j$ used in (353) is essential there.

@@ -38,8 +38,8 @@ def kernel(trial,which,sign):
         require(N==d,'wrong kernel size')
     return d,W,V
 
-def powers(trial,d,K):
-    N=d*(1+trial.m)
+def powers(m,d,K):
+    N=d*(1+m)
     out=[[0]*N for _ in range(N)]
     for (i,j),p in K.items():
         for (a,b),k in p.items():out[a*d+i][b*d+j]=k
@@ -55,11 +55,14 @@ def ident(n,S=1):
 
 def lift(trial,which,sign,degree,prec):
     d,W,V=kernel(trial,which,sign)
-    m=trial.m
+    return lift_polynomial(d,W,V,weights(which),trial.m,trial.norm,degree,prec)
+
+def lift_polynomial(d,W,V,w,m,norm,degree,prec):
+    """Trial inverse minus identity above the diagonal, with type weights w."""
     N=d*(m+1)
     require(degree>=m,'low initial degree')
     S=10**prec
-    A,T=transfer(lags(V,d),d,trial.norm,degree,degree)
+    A,T=transfer(lags(V,d),d,norm,degree,degree)
     Y=fmpz_mat(forward(A,d,N,T,degree,S))
     L=lcm(*range(1,degree+m+2))
     integral=[[0]*(d*(degree+1)) for _ in range(N)]
@@ -67,8 +70,8 @@ def lift(trial,which,sign,degree,prec):
         for j in range(degree+1):
             integral[i][d*j+i%d]=L//(i//d+j+1)
     C=rounded(fmpz_mat(integral)*Y,L)
-    B0=rounded(powers(trial,d,W)*S,trial.norm)
-    V0=rounded(powers(trial,d,V)*S,trial.norm)
+    B0=rounded(powers(m,d,W)*S,norm)
+    V0=rounded(powers(m,d,V)*S,norm)
     mm=lambda M,N:rounded(M*N,S)
     I=ident(N,S)
     D=I+mm(B0,C)
@@ -82,7 +85,6 @@ def lift(trial,which,sign,degree,prec):
     require(max(abs(int(x)) for r in err.tolist() for x in r)<S//10**(prec//2),
             'initial inverse inaccurate')
     tmp=mm(mm(Inv,B0),mm(C,V0)-I)
-    w=weights(which)
     Ystar=fmpz_mat([[(int(c)*w[j%d]//w[i%d]) for j,c in enumerate(row)]
                     for i,row in enumerate(Y.transpose().tolist())])
     projection=mm(mm(Y,tmp),Ystar)
