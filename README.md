@@ -12,6 +12,8 @@ exists, a description of rho as the value of an explicit optimisation problem, a
 
 The paper is [paper/A322859-growth-rate.md](paper/A322859-growth-rate.md).
 
+**Extension (12 December 2026).** The same theorem is claimed for every scoring rule u p(i) - v i, including p(i) - i ([OEIS A099152](https://oeis.org/A099152), semi-queens on an ordinary board), where the rate is 0.655453185868347409... Two AI referees found no error in this extension, but it is not machine-checked and has a weaker status than the main result. See [slopes/](slopes/README.md).
+
 ## Status: read this first
 
 - **The proof and the computations were produced with AI systems** (OpenAI ChatGPT and Anthropic Claude), working for Jacob Oakwood.
@@ -47,6 +49,8 @@ Not claimed:
 | `reviews/` | The two AI referee reports. |
 | `lean/` | The Lean 4 formalization of the main theorem (about 15,000 lines). Start with `lean/STATEMENT.md`. Build with `lake build` inside `lean/` (Lean 4.36.0, Mathlib v4.36.0). |
 | `counts/recount.js` | An independently written program that recomputes a(0), ..., a(22) (Node.js). |
+| `slopes/` | Extension to general scoring rules u p(i) - v i, including OEIS A099152: statement, proof notes, certificate and two AI referee reports. Not machine-checked. Start with `slopes/README.md`. |
+| `working-notes/` | Dated snapshot of raw, unverified AI output with further claims. See the last section below. |
 
 ## Checking the certificate yourself
 
@@ -74,4 +78,4 @@ The referee reports call the original notes `proof-snapshot/`; that folder is `n
 
 ## Unchecked working notes
 
-The folder `working-notes/` is a dated snapshot of the raw, unverified output of the AI system that produced the original notes, including further claims (a unified growth-rate theorem for all scoring rules u p(i) - v i, a sharper asymptotic formula, and more exact values). It is published to record when those claims were made. None of it should be treated as established; see `working-notes/README.md` for what has and has not been checked.
+The folder `working-notes/` is a dated snapshot of the raw, unverified output of the AI system that produced the original notes, including further claims (a unified growth-rate theorem for all scoring rules u p(i) - v i, a sharper asymptotic formula, and more exact values). It is published to record when those claims were made. Apart from the growth-rate theorem for general scoring rules, whose reviewed version is in `slopes/`, none of it should be treated as established; see `working-notes/README.md` for what has and has not been checked.

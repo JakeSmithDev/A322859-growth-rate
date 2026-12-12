@@ -1,0 +1,4 @@
+max |T g0(s) - (5/6-|s|/2-|s|^3/3)| on 401 points: 1.9984014443252818e-15
+row marginals of g0 at x=0,.3,1: [0.9999999999999999, 1.0, 1.0]  range of g0: 1.5 0.5
+Phi(g0) = -0.430372   (int phi(g0)=0.014109, vacancy integral=-0.583737)
+Phi(1)  = -0.500000   (exact -1/2)

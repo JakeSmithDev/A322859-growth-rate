@@ -1,0 +1,11 @@
+n>=10, 1 inverse powers: V=-0.422705 exp(V)=0.655272
+n>=10, 2 inverse powers: V=-0.420026 exp(V)=0.657030
+n>=10, 3 inverse powers: V=-0.432758 exp(V)=0.648717
+n>=12, 1 inverse powers: V=-0.422089 exp(V)=0.655675
+n>=12, 2 inverse powers: V=-0.423921 exp(V)=0.654476
+n>=12, 3 inverse powers: V=-0.418989 exp(V)=0.657711
+n>=14, 1 inverse powers: V=-0.422661 exp(V)=0.655300
+n>=14, 2 inverse powers: V=-0.420437 exp(V)=0.656760
+n>=14, 3 inverse powers: V=-0.432992 exp(V)=0.648566
+V fixed, n>=12: C=exp(c)=1.5973 d1=-0.419 d2=1.607 max|resid|=5.89e-04
+V fixed, n>=14: C=exp(c)=1.5821 d1=-0.076 d2=-1.408 max|resid|=1.87e-04
