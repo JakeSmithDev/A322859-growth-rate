@@ -1,0 +1,15 @@
+(a) g = 1 + 0.5 cos(2 pi x) cos(2 pi y):  int phi(g) = 0.0320392689   int phi(1-Tg) = -0.7440673667
+    n=50: n*max_s|lambda_s - Tg(s/n)| = 0.7492   (1/n)sum w log(nw) - int phi(g) = -8.65e-5   (1/n)sum phi(h_s) - int phi(1-Tg) = 9.76e-5
+    n=100: n*max_s|lambda_s - Tg(s/n)| = 0.7498   (1/n)sum w log(nw) - int phi(g) = -2.16e-5   (1/n)sum phi(h_s) - int phi(1-Tg) = 2.44e-5
+    n=200: n*max_s|lambda_s - Tg(s/n)| = 0.7499   (1/n)sum w log(nw) - int phi(g) = -5.41e-6   (1/n)sum phi(h_s) - int phi(1-Tg) = 6.09e-6
+    n=400: n*max_s|lambda_s - Tg(s/n)| = 0.7500   (1/n)sum w log(nw) - int phi(g) = -1.35e-6   (1/n)sum phi(h_s) - int phi(1-Tg) = 1.52e-6
+    n=800: n*max_s|lambda_s - Tg(s/n)| = 0.7500   (1/n)sum w log(nw) - int phi(g) = -3.38e-7   (1/n)sum phi(h_s) - int phi(1-Tg) = 3.81e-7
+(b) identity (19): D - Phi(g) = 0.140375699865   int d(g,G) + int d(1-Tg,H) = 0.140375699865   difference 4.44e-16
+(c) max|sum_k K(z-k) - 1| over 1000 random z = 0.00e+0;  max|T1 - K| = 0.00e+0
+(d) spiky step density: max g=85.38, max Tg=0.677 (rescaled by mixing if >1)
+    after delta-mixing (delta=0.1): min g=0.482 (>= delta), max Tg=0.6593 (<= 1-delta/2 = 0.95)
+    truncation M=5: d=0.48005  marginal error=6.9e-15  u in [0.9624, 5.480] (claimed [delta/2, M+2] once d<=delta/2)  ||g-u||_1=0.95210 <= 4d=1.92021  max Tu=0.50941 <= max Tg + 3d/2 = 1.37937
+    truncation M=10: d=0.43838  marginal error=4.0e-15  u in [0.9207, 10.438] (claimed [delta/2, M+2] once d<=delta/2)  ||g-u||_1=0.86946 <= 4d=1.75354  max Tu=0.51983 <= max Tg + 3d/2 = 1.31687
+    smoothing eps=0.0167: marginal error=1.6e-15  max|Tv - fbar|=0.01912 <= 3 B eps=0.5219  max Tv=0.51456  int phi(v)=0.02744 <= int phi(u)=0.12858
+    smoothing eps=0.0500: marginal error=3.2e-15  max|Tv - fbar|=0.02867 <= 3 B eps=1.5658  max Tv=0.50781  int phi(v)=0.00975 <= int phi(u)=0.12858
+    truncation M=20: d=0.35505  marginal error=1.2e-14  u in [0.8374, 20.355] (claimed [delta/2, M+2] once d<=delta/2)  ||g-u||_1=0.70419 <= 4d=1.42021  max Tu=0.54066 <= max Tg + 3d/2 = 1.19187

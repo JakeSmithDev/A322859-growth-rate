@@ -1,0 +1,24 @@
+n=1 a(n)=1  sum h=2.000000000 (2n=2)  LHS=0.693147 RHS_exact=0.772589 slack=0.079442 OK
+      (1/n)logP_n=0.000000  -D_n-1-(1/n)sum phi(h)=-1.000000  Phi(g_n)=-0.250000  D_n=0.000000 min(1-Tg_n)=0.500000  Jensen 2.3: int phi(1-Tg_n)=-0.750000 <= (1/n)sum phi(h)=0.000000 OK
+n=2 a(n)=2  sum h=4.000000000 (2n=4)  LHS=3.871201 RHS_exact=4.977681 slack=1.106480 OK
+      (1/n)logP_n=0.000000  -D_n-1-(1/n)sum phi(h)=-0.306853  Phi(g_n)=-0.250000  D_n=0.000000 min(1-Tg_n)=0.500000  Jensen 2.3: int phi(1-Tg_n)=-0.750000 <= (1/n)sum phi(h)=-0.693147 OK
+n=3 a(n)=4  sum h=6.000000000 (2n=6)  LHS=7.965546 RHS_exact=9.931154 slack=1.965608 OK
+      (1/n)logP_n=-0.135155  -D_n-1-(1/n)sum phi(h)=-0.337428  Phi(g_n)=-0.285535  D_n=0.058892 min(1-Tg_n)=0.500000  Jensen 2.3: int phi(1-Tg_n)=-0.773356 <= (1/n)sum phi(h)=-0.721464 OK
+n=4 a(n)=14  sum h=8.000000000 (2n=8)  LHS=13.243660 RHS_exact=15.861337 slack=2.617676 OK
+      (1/n)logP_n=-0.134749  -D_n-1-(1/n)sum phi(h)=-0.263438  Phi(g_n)=-0.248320  D_n=0.010239 min(1-Tg_n)=0.500209  Jensen 2.3: int phi(1-Tg_n)=-0.761919 <= (1/n)sum phi(h)=-0.746801 OK
+n=5 a(n)=52  sum h=10.000000000 (2n=10)  LHS=19.055656 RHS_exact=22.340521 slack=3.284864 OK
+      (1/n)logP_n=-0.167250  -D_n-1-(1/n)sum phi(h)=-0.261368  Phi(g_n)=-0.245314  D_n=0.013360 min(1-Tg_n)=0.519231  Jensen 2.3: int phi(1-Tg_n)=-0.768046 <= (1/n)sum phi(h)=-0.751991 OK
+n=6 a(n)=256  sum h=12.000000000 (2n=12)  LHS=25.532392 RHS_exact=29.377430 slack=3.845038 OK
+      (1/n)logP_n=-0.172346  -D_n-1-(1/n)sum phi(h)=-0.249594  Phi(g_n)=-0.244209  D_n=0.008889 min(1-Tg_n)=0.515625  Jensen 2.3: int phi(1-Tg_n)=-0.764680 <= (1/n)sum phi(h)=-0.759295 OK
+n=7 a(n)=1396  sum h=14.000000000 (2n=14)  LHS=32.432587 RHS_exact=36.804152 slack=4.371565 OK
+      (1/n)logP_n=-0.183399  -D_n-1-(1/n)sum phi(h)=-0.251152  Phi(g_n)=-0.243293  D_n=0.008479 min(1-Tg_n)=0.521490  Jensen 2.3: int phi(1-Tg_n)=-0.765186 <= (1/n)sum phi(h)=-0.757327 OK
+n=8 a(n)=9064  sum h=16.000000000 (2n=16)  LHS=39.783926 RHS_exact=44.649888 slack=4.865962 OK
+      (1/n)logP_n=-0.186567  -D_n-1-(1/n)sum phi(h)=-0.246103  Phi(g_n)=-0.243058  D_n=0.007061 min(1-Tg_n)=0.518553  Jensen 2.3: int phi(1-Tg_n)=-0.764003 <= (1/n)sum phi(h)=-0.760958 OK
+n=9 a(n)=62420  sum h=18.000000000 (2n=18)  LHS=47.437086 RHS_exact=52.795351 slack=5.358264 OK
+      (1/n)logP_n=-0.195576  -D_n-1-(1/n)sum phi(h)=-0.247636  Phi(g_n)=-0.242909  D_n=0.007857 min(1-Tg_n)=0.521403  Jensen 2.3: int phi(1-Tg_n)=-0.764948 <= (1/n)sum phi(h)=-0.760221 OK
+n=10 a(n)=500000  sum h=20.000000000 (2n=20)  LHS=55.457980 RHS_exact=61.271265 slack=5.813285 OK
+      (1/n)logP_n=-0.198205  -D_n-1-(1/n)sum phi(h)=-0.244817  Phi(g_n)=-0.242879  D_n=0.007173 min(1-Tg_n)=0.520876  Jensen 2.3: int phi(1-Tg_n)=-0.764295 <= (1/n)sum phi(h)=-0.762357 OK
+n=11 a(n)=4250180  sum h=22.000000000 (2n=22)  LHS=63.733653 RHS_exact=69.989294 slack=6.255641 OK
+      (1/n)logP_n=-0.203621  -D_n-1-(1/n)sum phi(h)=-0.245907  Phi(g_n)=-0.242732  D_n=0.007391 min(1-Tg_n)=0.521369  Jensen 2.3: int phi(1-Tg_n)=-0.764658 <= (1/n)sum phi(h)=-0.761484 OK
+n=12 a(n)=40738880  sum h=24.000000000 (2n=24)  LHS=72.307423 RHS_exact=78.981730 slack=6.674307 OK
+      (1/n)logP_n=-0.205377  -D_n-1-(1/n)sum phi(h)=-0.244086  Phi(g_n)=-0.242740  D_n=0.006934 min(1-Tg_n)=0.519879  Jensen 2.3: int phi(1-Tg_n)=-0.764194 <= (1/n)sum phi(h)=-0.762849 OK

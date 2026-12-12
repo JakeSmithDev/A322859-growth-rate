@@ -1,0 +1,72 @@
+# The exponential growth rate of OEIS A322859
+
+[OEIS A322859](https://oeis.org/A322859) counts the permutations p of {1, ..., n} for which the numbers 2p(i) - i are all different. Call that count a(n).
+
+This repository contains a proof that the limit
+
+    rho = lim (a(n)/n!)^(1/n)
+
+exists, a description of rho as the value of an explicit optimisation problem, and a computer-assisted evaluation:
+
+    rho = 0.784690054561067457641304...
+
+The paper is [paper/A322859-growth-rate.md](paper/A322859-growth-rate.md).
+
+## Status: read this first
+
+- **The proof and the computations were produced with AI systems** (OpenAI ChatGPT and Anthropic Claude), working for Jacob Oakwood.
+- **No human specialist has refereed the argument yet.** Treat it as an unrefereed preprint.
+- Two independent AI referee passes, each instructed to look for errors, found no fatal error. Their reports are in [reviews/](reviews/). The clarifications they asked for are incorporated in the paper.
+- The numerical certificate was re-run independently and reproduced the recorded output exactly.
+- A Lean 4 / Mathlib formalization is in progress. At the time of writing the statement and the upper bound compile without `sorry`; the lower bound is not finished. It will be added here when there is something complete to show.
+- Corrections are welcome: please open an issue.
+
+## What is and is not claimed
+
+Claimed: the limit rho exists, it equals exp(V) where V is the supremum of a concave functional over densities on the unit square (Theorem 1.1 of the paper), and V and rho lie in the intervals stated in Theorem 1.2.
+
+Not claimed:
+
+- Any formula of the form a(n) ~ c * n! * rho^n, any polynomial factor, or any bound for a particular n. The error terms in the proof are ineffective.
+- The first disproof of the OEIS entry's conjecture n! ~ n^(1+o(1)) a(n). Exponential decay of a(n)/n! was shown earlier by others; see Section 1.4 of the paper for credit.
+- A new method. The argument follows the scheme Simkin used for the n-queens problem, with Luria's entropy bound; it is simpler here because fewer than half of the score lines are occupied.
+
+## Contents
+
+| Path | What it is |
+|---|---|
+| `paper/A322859-growth-rate.md` | The paper. |
+| `paper/CHANGES.md` | Every edit made when the six original proof notes were consolidated into the paper. |
+| `notes/` | The six original proof notes, unedited, as the referees read them. |
+| `certificate/code/certify.py` | Exact rational-arithmetic verifier for the value of V (Python standard library only). |
+| `certificate/code/spectral.py` | Floating-point solver that proposed the witness (uses NumPy). |
+| `certificate/data/witness.json` | The rational witness the verifier checks. |
+| `certificate/data/certify.txt` | Output recorded by the author of the certificate. |
+| `certificate/data/rerun-output.txt` | Output of an independent re-run of the verifier. |
+| `certificate/data/spectral.txt` | Output of the floating-point solver. |
+| `reviews/` | The two AI referee reports. |
+| `counts/recount.js` | An independently written program that recomputes a(0), ..., a(22) (Node.js). |
+
+## Checking the certificate yourself
+
+With Python 3.9 or newer:
+
+    python certificate/code/certify.py certificate/data/witness.json
+
+It takes a few seconds and should print the same lines as `certificate/data/certify.txt`, ending with the enclosures of V and rho.
+
+## Recomputing the counts
+
+With Node.js:
+
+    node counts/recount.js 16 11
+
+recomputes a(0), ..., a(16) in under a second and compares them with a direct enumeration up to n = 11. Replacing 16 by 22 reproduces all values in Appendix B of the paper; that takes a few minutes on a many-core machine.
+
+## Author
+
+Jacob Oakwood. See "Acknowledgments and AI disclosure" in the paper.
+
+## Notes on the referee material
+
+The referee reports call the original notes `proof-snapshot/`; that folder is `notes/` here. The scripts the referees wrote for their own checks are in `reviews/review-fable-checks/` and `reviews/review-opus-scripts/`; a few of them expect to be run from a folder that also contains `counts/checks.js`.

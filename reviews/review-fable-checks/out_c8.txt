@@ -1,0 +1,4 @@
+n=8: completed 118920/200000 runs;  estimate of a(n) = 9077 +- 21   exact a(n) = 9064   (deviation 0.63 standard errors)
+n=10: completed 108687/200000 runs;  estimate of a(n) = 499972 +- 1327   exact a(n) = 500000   (deviation -0.02 standard errors)
+n=12: completed 102054/200000 runs;  estimate of a(n) = 40870750 +- 121690   exact a(n) = 40738880   (deviation 1.08 standard errors)
+n=14: completed 96782/200000 runs;  estimate of a(n) = 4591470237 +- 14998560   exact a(n) = 4572668112   (deviation 1.25 standard errors)

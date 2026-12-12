@@ -1,0 +1,12 @@
+n=2: 2 valid permutations
+n=3: 4 valid permutations
+n=4: 14 valid permutations
+n=5: 52 valid permutations
+n=6: 256 valid permutations
+n=7: 1396 valid permutations
+n=8: 9064 valid permutations
+n=9: 62420 valid permutations
+(row, alternative column) pairs checked: 5069372; violations of "two distinct other owners": 0
+t=0.2: P(alternative cell of a real row available) = 0.6406 vs (1-t)^2 = 0.6400;  P(alternative label of an auxiliary row available) = 0.8005 vs 1-t = 0.8000
+t=0.5: P(alternative cell of a real row available) = 0.2496 vs (1-t)^2 = 0.2500;  P(alternative label of an auxiliary row available) = 0.5004 vs 1-t = 0.5000
+t=0.8: P(alternative cell of a real row available) = 0.0393 vs (1-t)^2 = 0.0400;  P(alternative label of an auxiliary row available) = 0.1998 vs 1-t = 0.2000

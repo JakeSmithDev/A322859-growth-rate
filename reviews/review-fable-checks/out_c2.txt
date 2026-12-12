@@ -1,0 +1,16 @@
+degree d, nodes q, dual value D, exp(D), Newton iterations, final |grad|
+d=0 q=16  D=-0.237692311106658  exp=0.788445249621891  its=4 grad=7.9e-17
+d=1 q=16  D=-0.241773271730902  exp=0.785234192159820  its=4 grad=2.4e-16
+d=2 q=16  D=-0.242465940693921  exp=0.784690473136594  its=4 grad=1.2e-16
+d=3 q=16  D=-0.242466345805162  exp=0.784690155249728  its=4 grad=1.2e-16
+d=4 q=20  D=-0.242466474096912  exp=0.784690054580461  its=4 grad=1.6e-16
+d=6 q=24  D=-0.242466474121622  exp=0.784690054561071  its=4 grad=1.3e-16
+d=8 q=32  D=-0.242466474121627  exp=0.784690054561068  its=4 grad=1.2e-16
+d=12 q=40  D=-0.242466474121626  exp=0.784690054561068  its=4 grad=2.7e-16
+d=16 q=48  D=-0.242466474121629  exp=0.784690054561066  its=4 grad=2.6e-16
+d=20 q=56  D=-0.242466474121628  exp=0.784690054561067  its=4 grad=9.5e-17
+symmetry found without imposing it: max|odd coeff of a|=1.72e-16  max|bL_k-(-1)^k bR_k|=7.13e-16
+sampled sup residuals: rows 7.22e-15, columns 7.22e-15 (score residual is 0 by construction)
+sampled: max score density 0.480509135823 at s=0.500;  G range [0.687745643846, 1.274388523453];  min H=0.519491
+gauge int a=0: A range [0.9389, 1.0330], B range [1.3573, 1.9000], H range [0.5195, 1]
+(21) with eps=7.22e-15: gap <= (9/g0+75/(4 h0)) eps^2 = 2.56e-27  (double-precision evaluation of D itself is only good to ~1e-15)

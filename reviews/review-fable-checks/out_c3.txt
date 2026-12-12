@@ -1,0 +1,83 @@
+n=500 seed=1  r=13 m=487  max lambda=0.5000
+  k=0  E_k=0.0000  Z(k)/n=1.0000
+  k=40  E_k=0.0317  Z(k)/n=1.0029
+  k=80  E_k=0.0385  Z(k)/n=1.0019
+  k=120  E_k=0.0436  Z(k)/n=0.9988
+  k=160  E_k=0.0709  Z(k)/n=0.9977
+  k=200  E_k=0.0944  Z(k)/n=0.9948
+  k=240  E_k=0.1201  Z(k)/n=0.9929
+  k=280  E_k=0.1715  Z(k)/n=0.9926
+  k=320  E_k=0.2308  Z(k)/n=0.9947
+  k=360  E_k=0.3163  Z(k)/n=0.9975
+  k=400  E_k=0.5000  Z(k)/n=1.0042
+  k=440  E_k=0.8889  Z(k)/n=1.0246
+  k=480  E_k=4.5000  Z(k)/n=1.0462
+  k=486  E_k=7.2791  Z(k)/n=1.1163
+  k=487  E_k=8.5017  Z(k)/n=-
+  max_k |Z(k)/n - 1| = 0.1163   (n^(-1/4) = 0.2115)
+  log(path prob)=-5059.73  m-step prediction=-5059.93  diff=0.20 (n^(2/3)=63.0)   asymptotic B_n=-5089.61, (logpi-B_n)/n=0.0597 [expected O(r log n / n)=0.162]
+  min over the 13x13 free pairs of N_ij(m) = 125  (n=500; need > 5r = 65)
+  after 13 switches: full permutation with all 2p(i)-i distinct? true
+  undoing the switches from (full matching, list of 13 pairs) recovers the partial matching? true
+n=1500 seed=2  r=29 m=1471  max lambda=0.5000
+  k=0  E_k=0.0000  Z(k)/n=1.0000
+  k=122  E_k=0.0150  Z(k)/n=1.0013
+  k=244  E_k=0.0183  Z(k)/n=1.0003
+  k=366  E_k=0.0276  Z(k)/n=1.0009
+  k=488  E_k=0.0419  Z(k)/n=1.0015
+  k=610  E_k=0.0611  Z(k)/n=1.0030
+  k=732  E_k=0.0763  Z(k)/n=1.0055
+  k=854  E_k=0.1033  Z(k)/n=1.0028
+  k=976  E_k=0.1285  Z(k)/n=1.0036
+  k=1098  E_k=0.1937  Z(k)/n=1.0041
+  k=1220  E_k=0.3076  Z(k)/n=1.0039
+  k=1342  E_k=0.7658  Z(k)/n=1.0029
+  k=1464  E_k=4.1683  Z(k)/n=0.9704
+  k=1470  E_k=4.5853  Z(k)/n=0.9686
+  k=1471  E_k=4.9361  Z(k)/n=-
+  max_k |Z(k)/n - 1| = 0.0335   (n^(-1/4) = 0.1607)
+  log(path prob)=-18449.39  m-step prediction=-18447.50  diff=-1.89 (n^(2/3)=131.0)   asymptotic B_n=-18564.66, (logpi-B_n)/n=0.0768 [expected O(r log n / n)=0.141]
+  min over the 29x29 free pairs of N_ij(m) = 416  (n=1500; need > 5r = 145)
+  after 29 switches: full permutation with all 2p(i)-i distinct? true
+  undoing the switches from (full matching, list of 29 pairs) recovers the partial matching? true
+n=3000 seed=3  r=47 m=2953  max lambda=0.5000
+  k=0  E_k=0.0000  Z(k)/n=1.0000
+  k=246  E_k=0.0100  Z(k)/n=0.9997
+  k=492  E_k=0.0216  Z(k)/n=0.9995
+  k=738  E_k=0.0273  Z(k)/n=0.9987
+  k=984  E_k=0.0342  Z(k)/n=0.9999
+  k=1230  E_k=0.0499  Z(k)/n=0.9991
+  k=1476  E_k=0.0712  Z(k)/n=0.9979
+  k=1722  E_k=0.0849  Z(k)/n=0.9986
+  k=1968  E_k=0.0972  Z(k)/n=0.9985
+  k=2214  E_k=0.1666  Z(k)/n=0.9984
+  k=2460  E_k=0.2325  Z(k)/n=0.9989
+  k=2706  E_k=0.4989  Z(k)/n=0.9986
+  k=2952  E_k=3.6016  Z(k)/n=0.9984
+  k=2953  E_k=3.7696  Z(k)/n=-
+  max_k |Z(k)/n - 1| = 0.0126   (n^(-1/4) = 0.1351)
+  log(path prob)=-41051.04  m-step prediction=-41050.61  diff=-0.43 (n^(2/3)=208.0)   asymptotic B_n=-41288.21, (logpi-B_n)/n=0.0791 [expected O(r log n / n)=0.125]
+  min over the 47x47 free pairs of N_ij(m) = 819  (n=3000; need > 5r = 235)
+  after 47 switches: full permutation with all 2p(i)-i distinct? true
+  undoing the switches from (full matching, list of 47 pairs) recovers the partial matching? true
+n=6000 seed=4  r=80 m=5920  max lambda=0.5000
+  k=0  E_k=0.0000  Z(k)/n=1.0000
+  k=493  E_k=0.0087  Z(k)/n=1.0000
+  k=986  E_k=0.0172  Z(k)/n=1.0005
+  k=1479  E_k=0.0212  Z(k)/n=1.0002
+  k=1972  E_k=0.0283  Z(k)/n=0.9996
+  k=2465  E_k=0.0380  Z(k)/n=0.9998
+  k=2958  E_k=0.0435  Z(k)/n=1.0000
+  k=3451  E_k=0.0568  Z(k)/n=1.0003
+  k=3944  E_k=0.0663  Z(k)/n=0.9996
+  k=4437  E_k=0.1095  Z(k)/n=0.9990
+  k=4930  E_k=0.1751  Z(k)/n=0.9987
+  k=5423  E_k=0.4011  Z(k)/n=0.9978
+  k=5916  E_k=3.7517  Z(k)/n=0.9781
+  k=5919  E_k=4.0725  Z(k)/n=0.9766
+  k=5920  E_k=4.1875  Z(k)/n=-
+  max_k |Z(k)/n - 1| = 0.0255   (n^(-1/4) = 0.1136)
+  log(path prob)=-90402.63  m-step prediction=-90401.78  diff=-0.85 (n^(2/3)=330.2)   asymptotic B_n=-90894.18, (logpi-B_n)/n=0.0819 [expected O(r log n / n)=0.116]
+  min over the 80x80 free pairs of N_ij(m) = 1650  (n=6000; need > 5r = 400)
+  after 80 switches: full permutation with all 2p(i)-i distinct? true
+  undoing the switches from (full matching, list of 80 pairs) recovers the partial matching? true
