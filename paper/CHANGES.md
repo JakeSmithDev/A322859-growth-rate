@@ -2037,3 +2037,17 @@ I found nothing in the notes that I believe to be mathematically wrong. This was
 - Section 1.4 was revised after the two pull requests it cites were read directly: the statement about jatin6's pull request now gives its bound, the n = 4 counterexample is credited to both pull requests, the lower-inequality failures (n = 9 and 11 <= n <= 22) are stated, and references [9] and [10] were added. The sentence about Perarnau and Serra now says the reduction has not been checked in detail.
 - The acknowledgments now state which parts of the Lean formalization compile at the time of writing.
 - After the Lean formalization of Theorem 1.1 was completed (and rebuilt from scratch as a check), the abstract and the acknowledgments were updated to say that the limit statement is machine-checked and the numerical enclosure is not.
+
+## Addendum, 12 December 2026 (later): PDF edition and Remark 1.3
+
+Changes to `A322859-growth-rate.md`:
+
+- Added Remark 1.3 at the end of Section 1.3. It records, as commentary only, that the same statement is claimed for the scores u p(i) - v i, where that material is archived, and how far it has been checked. Nothing in the paper relies on it.
+- Acknowledgments: one sentence added naming the Zenodo archive and the repository.
+- Date line changed from "December 2026" to "12 December 2026".
+- References [4] and [5]: page ranges written with an en dash.
+
+New files:
+
+- `A322859-growth-rate.tex` and `A322859-growth-rate.pdf`, generated from the Markdown file by `tools/md2tex.js` (which calls pandoc) and compiled with Tectonic 0.17.0 (XeTeX). The script changes notation and layout only: equation numbers become `\tag`, `\cr` becomes `\`, hand-typed section numbers are left to LaTeX (the numbering is unchanged), quotation marks are typeset, and spacing is added before statements and proofs. It adds a subject classification line and a keyword line under the abstract. It changes no other wording.
+- The preamble also contains a branch for pdfLaTeX. That branch has not been compiled.

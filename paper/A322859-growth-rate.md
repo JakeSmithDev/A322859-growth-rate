@@ -2,7 +2,7 @@
 
 **Jacob Oakwood**
 
-December 2026
+12 December 2026
 
 ## Abstract
 
@@ -72,6 +72,14 @@ Theorem 1.1 gives only the limit $\rho=\lim_{n\to\infty}(a(n)/n!)^{1/n}$; equiva
 The exact values in Appendix B show a parity oscillation. The ratio $a(n)/(n\thinspace a(n-1))$ equals $0.77760$, $0.79259$, $0.77822$ and $0.79179$ for $n=19,20,21,22$, on alternating sides of $\rho=0.78469\ldots$. The data are also still far from the limit: $(1/n)\log P_n=-0.22197$ at $n=22$, while $V=-0.24247\ldots$.
 
 Finally, $V$ is identified as the value of a variational problem. No closed form for $V$ or $\rho$ is given.
+
+**Remark 1.3 (other scoring rules; not proved in this paper).** The argument is not specific to the score $2p(i)-i$. For coprime positive integers $u$ and $v$, let $P_n(u,v)$ be the fraction of permutations for which the numbers $up(i)-vi$ are pairwise distinct, and define $T_{u,v}$, $\Phi_{u,v}$ and $V_{u,v}$ as in Theorem 1.1, with the score interval $[-1,2]$ replaced by $[-v,u]$ and with
+
+$$
+(T_{u,v}g)(s)=\frac1u\int_0^1 g(x,(s+vx)/u)\thinspace dx,\qquad -v\le s\le u.
+$$
+
+A written account of the changes needed to prove $\lim_{n\to\infty}n^{-1}\log P_n(u,v)=V_{u,v}$ is part of the archive named in the Acknowledgments (folder `slopes/`). It has been read by two AI referees, but it is not included in this paper and nothing here relies on it. For $u=v=1$, the scores $p(i)-i$ of OEIS A099152 (non-attacking semi-queens on an ordinary board), the limit statement has also been formalized in Lean 4 (`main_theorem11` in the same archive), and an exact-arithmetic certificate similar to the one of Section 7 gives $e^{V_{1,1}}=0.655453185868347409\ldots$; that value is not formalized. In this case the first step of Section 4 has to be changed: mixing with the uniform density gives no slack, because the uniform density already fills the central score line, and a different interior profile is used.
 
 ### 1.4. Prior work and credit
 
@@ -709,15 +717,15 @@ The values $a(0),\ldots,a(18)$ are taken from the OEIS entry [1]. The values $a(
 
 ## Acknowledgments and AI disclosure
 
-The proof and the computations in this paper were produced with AI systems (OpenAI ChatGPT and Anthropic Claude). Two independent AI referee passes found no fatal error; the clarifications they asked for are incorporated in this version. The numerical certificate of Section 7 was re-run independently and reproduced the recorded output exactly. Theorem 1.1 has been formalized in Lean 4 with Mathlib (folder `lean/` of the repository that contains this paper): the statement `main_theorem` compiles with no `sorry` and depends only on the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. The formal proof follows Sections 3 to 6 with some reorganisation, listed in `lean/PROGRESS.md`. The numerical enclosure of Theorem 1.2 is not formalized; only $-1/4\le V\le-0.2376$ is. At the time of writing, no human specialist has refereed the argument or compared the Lean statement with the statement in this paper. Corrections are welcome.
+The proof and the computations in this paper were produced with AI systems (OpenAI ChatGPT and Anthropic Claude). Two independent AI referee passes found no fatal error; the clarifications they asked for are incorporated in this version. The numerical certificate of Section 7 was re-run independently and reproduced the recorded output exactly. Theorem 1.1 has been formalized in Lean 4 with Mathlib (folder `lean/` of the repository that contains this paper): the statement `main_theorem` compiles with no `sorry` and depends only on the three standard axioms `propext`, `Classical.choice` and `Quot.sound`. The formal proof follows Sections 3 to 6 with some reorganisation, listed in `lean/PROGRESS.md`. The numerical enclosure of Theorem 1.2 is not formalized; only $-1/4\le V\le-0.2376$ is. At the time of writing, no human specialist has refereed the argument or compared the Lean statement with the statement in this paper. The paper, the certificate, the referee reports and the Lean development are archived at Zenodo, doi:10.5281/zenodo.25126322, and maintained at https://github.com/JakeSmithDev/A322859-growth-rate. Corrections are welcome.
 
 ## References
 
 1. The On-Line Encyclopedia of Integer Sequences, sequence A322859, https://oeis.org/A322859.
 2. Simkin, "The number of $n$-queens configurations", arXiv:2107.13460.
 3. Luria, "New bounds on the number of $n$-queens configurations", arXiv:1705.05225.
-4. Eberhard, Manners, Mrazović, "Additive triples of bijections, or the toroidal semiqueens problem", J. Eur. Math. Soc. 21 (2019) 441-463, arXiv:1510.05987.
-5. Perarnau and Serra, "Rainbow perfect matchings in complete bipartite graphs: existence and counting", Combin. Probab. Comput. 22 (2013) 783-799, arXiv:1104.2702.
+4. Eberhard, Manners, Mrazović, "Additive triples of bijections, or the toroidal semiqueens problem", J. Eur. Math. Soc. 21 (2019) 441–463, arXiv:1510.05987.
+5. Perarnau and Serra, "Rainbow perfect matchings in complete bipartite graphs: existence and counting", Combin. Probab. Comput. 22 (2013) 783–799, arXiv:1104.2702.
 6. Bowtell and Keevash, "The $n$-queens problem", arXiv:2109.08083.
 7. Luria and Simkin, "A lower bound for the $n$-queens problem", arXiv:2105.11431.
 8. Nobel, Agrawal, Boyd, "Computing tighter bounds on the $n$-queens constant via Newton's method", arXiv:2112.03336.

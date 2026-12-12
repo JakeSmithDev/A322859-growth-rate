@@ -10,7 +10,7 @@ exists, a description of rho as the value of an explicit optimisation problem, a
 
     rho = 0.784690054561067457641304...
 
-The paper is [paper/A322859-growth-rate.md](paper/A322859-growth-rate.md).
+The paper is [paper/A322859-growth-rate.pdf](paper/A322859-growth-rate.pdf) (PDF), with the same text as Markdown in [paper/A322859-growth-rate.md](paper/A322859-growth-rate.md) and as LaTeX in [paper/A322859-growth-rate.tex](paper/A322859-growth-rate.tex).
 
 **Extension (12 December 2026).** The same theorem is claimed for every scoring rule u p(i) - v i, including p(i) - i ([OEIS A099152](https://oeis.org/A099152), semi-queens on an ordinary board), where the rate is 0.655453185868347409... Two AI referees found no error in this extension. The case p(i) - i is also formalized in Lean (`main_theorem11`); the statement for general u, v is not machine-checked. See [slopes/](slopes/README.md).
 
@@ -39,7 +39,8 @@ Not claimed:
 
 | Path | What it is |
 |---|---|
-| `paper/A322859-growth-rate.md` | The paper. |
+| `paper/A322859-growth-rate.md` | The paper (source text). |
+| `paper/A322859-growth-rate.pdf`, `.tex` | The paper typeset with LaTeX, generated from the Markdown file by `paper/tools/md2tex.js`. |
 | `paper/CHANGES.md` | Every edit made when the six original proof notes were consolidated into the paper. |
 | `notes/` | The six original proof notes, unedited, as the referees read them. |
 | `certificate/code/certify.py` | Exact rational-arithmetic verifier for the value of V (Python standard library only). |
