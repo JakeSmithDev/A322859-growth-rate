@@ -1,0 +1,5 @@
+Both tables agree for all n from 0 to 20.
+Direct enumeration matches the first ten terms.
+Product bound and the two finite counterexamples check out.
+Verified all row orders for every valid shuffle of sizes 3 to 6.
+Checked the mark count, extension and finite bound for six slopes through 8.

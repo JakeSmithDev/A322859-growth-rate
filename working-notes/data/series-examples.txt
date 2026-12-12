@@ -1,0 +1,42 @@
+order 4 for 1 1
+K 1 trial rejected by marginal repair
+order 8 for 1 1
+K 1 interval too wide
+order 16 for 1 1
+K 1 interval too wide
+order 32 for 1 1
+K 1 interval too wide
+order 64 for 1 1
+pair 1 1 order 64 K 1 pieces 1 1 2
+residuals <= 0.000000000000000043 0.000000000000000079 0.000000000000000050
+rho [0.65545318586834, 0.65545318586836]
+order 4 for 2 1
+K 1 interval too wide
+order 8 for 2 1
+K 1 interval too wide
+order 16 for 2 1
+K 1 interval too wide
+order 32 for 2 1
+pair 2 1 order 32 K 1 pieces 1 2 3
+residuals <= 0.000000000000015098 0.000000000000033895 0.000000000000011735
+rho [0.78469005456066, 0.78469005456148]
+order 4 for 3 2
+K 1 interval too wide
+order 8 for 3 2
+K 1 interval too wide
+order 16 for 3 2
+K 1 interval too wide
+order 32 for 3 2
+pair 3 2 order 32 K 1 pieces 2 3 5
+residuals <= 0.000000000000000001 0.000000000000000001 0.000000000000000001
+rho [0.86850075101116, 0.86850075101117]
+order 4 for 39 17
+K 1 interval too wide
+order 8 for 39 17
+pair 39 17 order 8 K 1 pieces 5 13 17
+residuals <= 0.000000000000000937 0.000000000000001598 0.000000000000000038
+rho [0.98902566346402, 0.98902566346406]
+order 4 for 1234567891234567 891234567891011
+pair 1234567891234567 891234567891011 order 4 K 1 pieces 5 5 9
+residuals <= 0.000000000000000001 0.000000000000000001 0.000000000000000001
+rho [0.99999999999999, 1.00000000000000]

@@ -1,0 +1,23 @@
+replacement example old and new scores [6, 3, 5, -2] [0, 3, 4, 5, -2]
+two crossed incidences with n 16 initial (8, 4) (8, 7) crossed (2, 4) (14, 7)
+Hexagon (row,column,score) [(0, 3, 6), (6, 3, 0), (2, 6, 10), (6, 6, 6), (16, 8, 0), (6, 8, 10)]
+Path V (row,column,score) [(0, 3, 6), (6, 6, 6), (6, 3, 0), (12, 6, 0), (12, 3, -6), (18, 6, -6)]
+Path W (row,column,score) [(0, 3, 6), (6, 3, 0), (6, 6, 6), (12, 6, 0), (12, 9, 6), (18, 9, 0)]
+Collision weight paths from data/weight-path.txt, 17 points each
+profile: x,y grid 601 by 601, score grid 1201
+g range 0.687745643846 1.274388523453, maximum f 0.480509135823
+selected scores and density
+-1.00 0.000000000000
+-0.75 0.151353577414
+-0.50 0.280355574642
+-0.25 0.382867615356
+0.00 0.460332833206
+0.25 0.475397848646
+0.50 0.480509135823
+0.75 0.475397848646
+1.00 0.460332833206
+1.25 0.382867615356
+1.50 0.280355574642
+1.75 0.151353577414
+2.00 0.000000000000
+counts used in chart from 9 to 36

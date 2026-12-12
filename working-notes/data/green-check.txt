@@ -1,0 +1,14 @@
+trial degree 26
+base sign 1 t<w degree 105 sup residual <= 0.000000000000000000002481115 seconds 1.958
+base sign 1 t>w degree 105 sup residual <= 0.000000000000000000002492947 seconds 2.684
+base sign -1 t<w degree 105 sup residual <= 0.000000000000000000002481114 seconds 2.122
+base sign -1 t>w degree 105 sup residual <= 0.000000000000000000002492936 seconds 2.892
+full sign 1 t<w degree 105 sup residual <= 0.000000000000000000006195550 seconds 4.817
+full sign 1 t>w degree 105 sup residual <= 0.000000000000000000006037573 seconds 7.791
+full sign -1 t<w degree 105 sup residual <= 0.000000000000000000005975479 seconds 4.869
+full sign -1 t>w degree 105 sup residual <= 0.000000000000000000005994694 seconds 7.872
+diff sign 1 t<w degree 105 sup residual <= 0.000000000000000000005984573 seconds 1.601
+diff sign 1 t>w degree 105 sup residual <= 0.000000000000000000005969906 seconds 2.845
+diff sign -1 t<w degree 105 sup residual <= 0.000000000000000000005973267 seconds 1.528
+diff sign -1 t>w degree 105 sup residual <= 0.000000000000000000005983931 seconds 2.743
+max residual <= 0.000000000000000000006195550

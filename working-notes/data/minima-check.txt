@@ -1,0 +1,16 @@
+k 4 consecutive 7 one outer shift 8
+k 5 consecutive 23 one outer shift 27
+k 6 consecutive 83 one outer shift 106
+k 7 consecutive 405 one outer shift 469
+k 8 consecutive 2113 one outer shift 2436
+k 9 consecutive 12657 one outer shift 14329
+k 10 consecutive 82297 one outer shift 93610
+k 11 consecutive 596483 one outer shift 668055
+k 12 consecutive 4698655 one outer shift 5211820
+k 13 consecutive 40071743 one outer shift 44219259
+k 14 consecutive 367854835 one outer shift 403819434
+k 15 consecutive 3622508685 one outer shift 3952130989
+k 16 consecutive 38027715185 one outer shift 41280067724
+k 17 consecutive 424060091065 one outer shift 458445150337
+k 18 consecutive 5006620130753 one outer shift 5391824268054
+Checked all 72 rows at n=8..36, including direct enumeration at n=8..11.

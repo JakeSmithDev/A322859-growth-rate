@@ -1,0 +1,6 @@
+k16-n33-a8-c16-16 expanded 12870 base 6435 chunks 1 jobs 1 right 5024 cells 64658880 maxprod 64789504 capacity 65536 device GiB 3.842
+fold digits 2 3 peak buffers GiB 4.554
+slot pairs 12870 left 6435 right 6790 original terms 21192457 folded 15329148 packs 241 preparation seconds 2.52
+k16-n33-T08-a08-c16 12870 5005 range 66184048500 1206911550964 sum64 8566650589485448228 identical
+k16-n33-a8-c16-16 retained digit columns 20615392 of 45998592 seconds 144.405
+kernel_seconds {'allowed': 0.0145, 'hist8': 23.4112, 'zeta': 19.1703, 'fold_right': 6.3316, 'upper1': 0.4915, 'upper2': 1.7259, 'upper3': 7.7237, 'upper4': 8.2286, 'fold_digits': 1.0715, 'packed8': 23.8881, 'expand': 5.4473, 'accumulate': 3.2433, 'skinny': 2.2125}

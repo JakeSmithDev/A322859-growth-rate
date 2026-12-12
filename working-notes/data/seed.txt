@@ -1,0 +1,6 @@
+A min and max coefficients x 10^10: 9388922478 10428304074
+B min and max coefficients x 10^10: 13573320330 19000287666
+L min and max coefficients x 10^10: 5396671668 10000000000
+M min and max coefficients x 10^10: 5176125695 5396671668
+outward ceilings of maxima x 10^12 (row, column, left, middle): 67 414 136 38
+All rational tests passed.

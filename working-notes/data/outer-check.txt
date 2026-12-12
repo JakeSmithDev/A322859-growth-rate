@@ -1,0 +1,3 @@
+N 64 max abs b_second <= 2.9228831691 min weighted margin >= 0.1730494196 index 5
+N 128 max abs b_second <= 2.9010433101 min weighted margin >= 0.2844779172 index 10
+N 256 max abs b_second <= 2.8904812779 min weighted margin >= 0.3396367039 index 20

@@ -1,0 +1,13 @@
+lift 104 precision 68 target 26 digits 40
+kernel base 1 lift max coefficient 0.1041 seconds 2.659
+  trial max coefficient 0.1041 total seconds 3.319
+kernel base -1 lift max coefficient 0.2968 seconds 2.707
+  trial max coefficient 0.2968 total seconds 2.890
+kernel full 1 lift max coefficient 0.9766 seconds 7.192
+  trial max coefficient 0.9766 total seconds 7.958
+kernel full -1 lift max coefficient 0.6372 seconds 7.335
+  trial max coefficient 0.6372 total seconds 8.242
+kernel diff 1 lift max coefficient 0.6779 seconds 2.562
+  trial max coefficient 0.6779 total seconds 2.826
+kernel diff -1 lift max coefficient 0.3186 seconds 2.472
+  trial max coefficient 0.3186 total seconds 2.760

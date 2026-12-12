@@ -1,0 +1,10 @@
+k12-n25-a4-c12-17 expanded 2380 base 560 chunks 5 jobs 26 right 896 cells 671936 maxprod 138240 capacity 65536 device GiB 0.263
+terms 59927 packs 1 preparation seconds 0.136
+k12-n25-T04-a04-c12 495 462 range 7319976 62417960 sum64 8314900023775 identical
+k12-n25-T04-a04-c13 715 210 range 6824982 57883847 sum64 5055821366054 identical
+k12-n25-T04-a04-c14 1001 84 range 6291068 51796600 sum64 2591552119149 identical
+k12-n25-T04-a04-c15 1365 28 range 5758035 45964870 sum64 1065865964049 identical
+k12-n25-T04-a04-c16 1820 7 range 5211820 40523642 sum64 317869393949 identical
+k12-n25-T04-a04-c17 2380 1 range 4698655 35506038 sum64 52556870240 identical
+k12-n25-a4-c12-17 seconds 1.219
+kernel_seconds {'allowed': 0.0146, 'hist8': 0.113, 'gather': 0.0509, 'zeta': 0.2525, 'packed4': 0.0978, 'expand': 0.0925, 'accumulate': 0.0911}

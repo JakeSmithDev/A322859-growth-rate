@@ -1,0 +1,2 @@
+degree 32 digits 28 parity even cycles 36 U(0) numerator 7262713959132967609030853535
+degree 32 digits 28 parity odd cycles 103 U(0) numerator 21800150089967106339525569151

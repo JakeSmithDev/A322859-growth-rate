@@ -1,0 +1,7 @@
+D uses two pieces of degree at most 157
+Dhat(0) [ 0.322736229093377710575006 , 0.322736229093377710575007 ]
+first quarter min (Dhat(t)-Dhat(0))/t >= 1.029072797938
+next quarter min Dhat(t)-Dhat(0)-0.6t >= 0.014844768306
+2D(0) [ 0.6454724581867534 , 0.6454724581867575 ]
+n 512 max |q| <= 1.981057782 min derivative A L >= 0.260940954 b_prime(0) <= 1.250425660
+one-change lower margin >= 0.00873120

@@ -71,3 +71,7 @@ Jacob Oakwood. See "Acknowledgments and AI disclosure" in the paper.
 ## Notes on the referee material
 
 The referee reports call the original notes `proof-snapshot/`; that folder is `notes/` here. The scripts the referees wrote for their own checks are in `reviews/review-fable-checks/` and `reviews/review-opus-scripts/`; a few of them expect to be run from a folder that also contains `counts/checks.js`.
+
+## Unchecked working notes
+
+The folder `working-notes/` is a dated snapshot of the raw, unverified output of the AI system that produced the original notes, including further claims (a unified growth-rate theorem for all scoring rules u p(i) - v i, a sharper asymptotic formula, and more exact values). It is published to record when those claims were made. None of it should be treated as established; see `working-notes/README.md` for what has and has not been checked.

@@ -1,0 +1,12 @@
+k14-n29-a5-c14-20 expanded 15504 base 3876 chunks 2 jobs 10 right 3136 cells 9608032 maxprod 3483648 capacity 65536 device GiB 1.655
+fold digits 1 3 peak buffers GiB 2.040
+slot pairs 2002 left 715 right 1297 original terms 784265 folded 461665 packs 8 preparation seconds 0.162
+k14-n29-T05-a05-c14 2002 1716 range 582347312 7508036140 sum64 14381255313885616 identical
+k14-n29-T05-a05-c15 3003 792 range 548917176 7114241932 sum64 9328629959908214 identical
+k14-n29-T05-a05-c16 4368 330 range 513361233 6537054280 sum64 5246543090753044 identical
+k14-n29-T05-a05-c17 6188 120 range 477118134 5916293242 sum64 2484491158203906 identical
+k14-n29-T05-a05-c18 8568 36 range 440120224 5333039822 sum64 939729878108648 identical
+k14-n29-T05-a05-c19 11628 8 range 403819434 4776105134 sum64 255745408351834 identical
+k14-n29-T05-a05-c20 15504 1 range 367854835 4261829326 sum64 38140410956720 identical
+k14-n29-a5-c14-20 retained digit columns 1877952 of 2770368 seconds 11.51
+kernel_seconds {'allowed': 0.0082, 'hist9': 7.9833, 'zeta': 0.6421, 'fold_right': 0.368, 'upper1': 0.1994, 'upper2': 0.2735, 'fold_digits': 0.0197, 'packed5': 0.2235, 'expand': 0.1945, 'accumulate': 0.0929, 'skinny': 0.0313}

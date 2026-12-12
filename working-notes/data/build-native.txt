@@ -1,0 +1,7 @@
+Building combine_fast.dll with zig.exe
+Building orbits.dll with zig.exe
+Building spot.dll with zig.exe
+Building moments.dll with zig.exe
+Building slope_count.dll with zig.exe
+Building correction.dll with zig.exe
+Building quadrature_int.dll with zig.exe

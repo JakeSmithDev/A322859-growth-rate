@@ -1,0 +1,8 @@
+N 32 margin 1/20 integer det >= 4.6311232 norm_squared <= 1.531306495
+N 32 margin 1/20 half det >= 6.1146443 norm_squared <= 1.736009721
+N 64 margin 1/20 integer det >= 5.1273856 norm_squared <= 0.984783976
+N 64 margin 1/20 half det >= 6.3575211 norm_squared <= 1.212312336
+N 128 margin 1/20 integer det >= 5.3805803 norm_squared <= 0.782295875
+N 128 margin 1/20 half det >= 6.4793771 norm_squared <= 0.995609471
+N 256 margin 1/20 integer det >= 5.5084959 norm_squared <= 0.693872696
+N 256 margin 1/20 half det >= 6.5403990 norm_squared <= 0.896829593

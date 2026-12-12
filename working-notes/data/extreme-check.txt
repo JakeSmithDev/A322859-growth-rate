@@ -1,0 +1,10 @@
+direct 2 max 1 witnesses (mask,F(S),F(T)) [(1, 1, 1), (2, 1, 1)]
+direct 3 max 2 witnesses (mask,F(S),F(T)) [(5, 2, 1)]
+direct 4 max 4 witnesses (mask,F(S),F(T)) [(5, 2, 2), (10, 2, 2)]
+direct 5 max 8 witnesses (mask,F(S),F(T)) [(21, 4, 2)]
+direct 6 max 16 witnesses (mask,F(S),F(T)) [(21, 4, 4), (25, 4, 4), (38, 4, 4), (42, 4, 4)]
+direct 7 max 60 witnesses (mask,F(S),F(T)) [(45, 12, 5), (54, 10, 6), (90, 12, 5)]
+direct 8 max 196 witnesses (mask,F(S),F(T)) [(85, 14, 14), (170, 14, 14)]
+direct 9 max 728 witnesses (mask,F(S),F(T)) [(341, 52, 14)]
+direct 10 max 2704 witnesses (mask,F(S),F(T)) [(341, 52, 52), (409, 52, 52), (614, 52, 52), (682, 52, 52)]
+All 29 rows passed. The extra maximizing pair at n=10 is the only extra tie in 8..36.

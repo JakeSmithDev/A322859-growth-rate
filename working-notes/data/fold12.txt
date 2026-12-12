@@ -1,0 +1,11 @@
+k12-n25-a4-c12-17 expanded 2380 base 560 chunks 3 jobs 15 right 896 cells 671936 maxprod 215040 capacity 36768 device GiB 0.256
+fold digits 1 3 peak buffers GiB 0.409
+slot pairs 495 left 165 right 330 original terms 59927 folded 33499 packs 1 preparation seconds 0.042
+k12-n25-T04-a04-c12 495 462 range 7319976 62417960 sum64 8314900023775 identical
+k12-n25-T04-a04-c13 715 210 range 6824982 57883847 sum64 5055821366054 identical
+k12-n25-T04-a04-c14 1001 84 range 6291068 51796600 sum64 2591552119149 identical
+k12-n25-T04-a04-c15 1365 28 range 5758035 45964870 sum64 1065865964049 identical
+k12-n25-T04-a04-c16 1820 7 range 5211820 40523642 sum64 317869393949 identical
+k12-n25-T04-a04-c17 2380 1 range 4698655 35506038 sum64 52556870240 identical
+k12-n25-a4-c12-17 retained digit columns 180000 of 301536 seconds 0.24
+kernel_seconds {'allowed': 0.0045, 'hist8': 0.0687, 'zeta': 0.0211, 'fold_right': 0.012, 'fold_digits': 0.0013, 'packed4': 0.0075, 'expand': 0.0079, 'skinny': 0.0083, 'accumulate': 0.009}

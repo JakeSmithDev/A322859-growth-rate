@@ -1,0 +1,3 @@
+k 14 sets 3432 1716 normalized 1716 slots 3432 terms 1796260 packs 76 device GiB 0.413
+contracted digit columns 7190400 of 7190400 bottom square symmetric 1716 elapsed 2.5
+k14-n28-T06-a07-c14 3432 1716 range 613550448 6887226260 sum64 26440996253100648 identical

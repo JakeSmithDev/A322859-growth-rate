@@ -1,0 +1,7 @@
+n permutations subsets availability-tests covariance-tests rank-identities
+4 14 448 896 672 4
+5 52 4160 6500 5200 5
+6 256 49152 55296 46080 6
+7 1396 625408 478828 410424 7
+8 9064 9281536 4640768 4060672 8
+All exact subset and rank comparisons agreed.

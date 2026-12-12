@@ -1,0 +1,75 @@
+No archive manifest in this working directory.
+checking given/verify.py
+checking edge.py
+  rho rounded to 120 places = 0.784690054561067457641304329790188236903110120498347833231343050943984127580479346530919564014079984340169529863312532739
+  log rho rounded to 120 places = -0.242466474121626914440942909243204089252070801691599318673351527460849696635921430917830627127759376595146111268098726169
+checking seed.py
+checking certify.py
+checking certify.py --deep
+  sup Phi [-0.24246647412162691444094290924320408925207774384305, -0.24246647412162691444094290924320408925207080075715]
+  exp(sup Phi) [0.78469005456106745764130432979018823690310467306115, 0.78469005456106745764130432979018823690311012123160]
+Both tight corner enclosures lie inside the independent dual enclosures.
+checking series_disk.py
+  All three disk tests at radius 3/4 passed.
+checking rational_series.py --order 64 --save series-coeff64.txt
+  rho using the disk bound [0.784690054525252193260, 0.784690054596882722023]
+Recomputed the disk bounds and the first 65 rational coefficients from scratch.
+checking check_counts.py --last 36 --save counts.txt
+  All product inequalities verified.
+  a(0..36), SHA-256 of LF-delimited table = 13e6e5c9db1aeea54b6f78ec279b595593a135888c16987da0b40370ff839e67
+checking four_check.py --counts counts.txt
+  Delta_4 [0.3114622629800190247953, 0.3114622629800190248086]
+checking prediction.py --counts counts.txt --end 34
+checking ratio_bounds.py --counts counts.txt
+checking thirds_counts.py --counts counts.txt
+checking entropy_bound.py --counts counts.txt
+checking powerfit.py --counts counts.txt
+checking rank_test.py
+  All exact subset and rank comparisons agreed.
+checking block_variance.py
+  variance in (273) [ 0.0051565480470536630280257044707165145502227879794401369862779156767637 , 0.0051565480470536630280257044707165145502227879794401369862779156767638 ]
+checking block_check.py
+  Exact product sums and the reported extremizers agree with all checks.
+checking extreme_check.py
+  All 29 rows passed. The extra maximizing pair at n=10 is the only extra tie in 8..36.
+checking outer_check.py
+  N 256 max abs b_second <= 2.8904812779 min weighted margin >= 0.3396367039 index 20
+checking odd_check.py
+  N 256 margin 1/20 integer det >= 5.5084959 norm_squared <= 0.693872696
+  N 256 margin 1/20 half det >= 6.5403990 norm_squared <= 0.896829593
+checking check_diagonal.py
+checking contour.py
+checking rate_check.py
+checking range_check.py
+checking shape_check.py
+checking parity_check.py
+  Delta [0.181717951635410734, 0.181717951635442735]
+checking quadrature_check.py
+  gamma [0.04276519951092, 0.04276519953773]
+  c_even [-0.18248217142938, -0.18248217140057]
+  c_odd [-0.36420012306480, -0.36420012303599]
+checking marked_check.py
+  second difference [0.001269475313160230, 0.001269475335061514]
+checking thirds.py
+  cos(pi n/3) [2.319421119558906159726, 2.319421119558906159985]
+  cos(2pi n/3) [0.956958871622372518849, 0.956958871622372518962]
+checking thirds_test.py
+checking period_test.py
+  Direct counts 3240 held-out counts 28800 linear comparisons 5760 all matched.
+checking pilot_checks.py
+checking series_check.py series-examples.json --digits 20
+checking series_check.py series56.json --digits 32
+checking series_check.py series-maps.json --digits 21
+Compared exact count tables and checked the arithmetic using the stored quadrature sums.
+checking series_disk.py --engine both
+  Every factor coefficient and every rate coefficient agrees for both recursions.
+checking fredholm.py --deep
+  C [1.582273095318854536089736, 1.582273095318854537039101]
+checking green_check.py
+  max residual <= 0.000000000000000000006195550
+checking degree_bound.py --save degree.json
+checking mixed_response.py
+checking marked_scalar.py
+checking marked_grid.py
+Recomputed the small determinants, inverse residuals, degree bounds and endpoint grids.
+All selected checks passed.

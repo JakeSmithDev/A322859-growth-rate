@@ -1,0 +1,6 @@
+1 orientation 1 equal 6 of 6 scaled value 0.014145288081987437
+1 orientation -1 equal 6 of 6 scaled value 0.010632936049083975
+2 orientation 1 equal 6 of 6 scaled value 0.008957783639585724
+2 orientation -1 equal 6 of 6 scaled value -0.000795119816240615
+3 orientation 1 equal 6 of 6 scaled value 0.006186739892508103
+3 orientation -1 equal 6 of 6 scaled value -0.001144281503032870

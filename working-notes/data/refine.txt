@@ -1,0 +1,1 @@
+degree 26 digits 31 cycles 126 last sup increment x 10^55 84875651

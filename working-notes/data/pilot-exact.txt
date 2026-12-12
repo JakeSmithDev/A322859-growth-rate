@@ -1,0 +1,7 @@
+L(0) with allowance [0.99999999999999999999, 1.00000000000000000001]
+L(1/10) with allowance [0.93734715872819116014, 0.93734715872819116016]
+L(1/5) with allowance [0.87738915491073542683, 0.87738915491073542684]
+M(2/5) with allowance [0.52031173879345662582, 0.52031173879345662584]
+log-convexity violation at least 0.00123054106507736658
+degree 144 rho agrees after rounding to 110, 120 True False
+degree 144 log rho agrees after rounding to 110, 120 True False

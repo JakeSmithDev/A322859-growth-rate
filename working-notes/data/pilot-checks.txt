@@ -1,0 +1,27 @@
+L(0) with allowance [0.99999999999999999999, 1.00000000000000000001]
+L(1/10) with allowance [0.93734715872819116014, 0.93734715872819116016]
+L(1/5) with allowance [0.87738915491073542683, 0.87738915491073542684]
+M(2/5) with allowance [0.52031173879345662582, 0.52031173879345662584]
+log-convexity violation at least 0.00123054106507736658
+degree 144 rho agrees after rounding to 110, 120 True False
+degree 144 log rho agrees after rounding to 110, 120 True False
+degree 52 digits 72 gauge False
+step 1 largest scaled change in coefficients 96928676657186178255666672813775593191050002487401
+step 40 largest scaled change in coefficients 42964993785864337972677779224413
+step 80 largest scaled change in coefficients 1282572482757076738687970
+step 120 largest scaled change in coefficients 1282572483428960533968264
+step 160 largest scaled change in coefficients 1282572483428960533968264
+step 200 largest scaled change in coefficients 1282572483428960533968264
+step 240 largest scaled change in coefficients 1282572483428960533968265
+did not stabilize in 240 cycles
+degree 52 digits 72 gauge True
+step 1 largest scaled change in coefficients 96928676657186178255666670885613188747110014563135
+step 40 largest scaled change in coefficients 72153219717910321810739273098284
+step 80 largest scaled change in coefficients 56986213738334697
+step 120 largest scaled change in coefficients 46
+degree 52 digits 72 cycles 122 last scaled change 9
+outer-panel endpoint corrections in input units -52253389114146049638949687 104786167286281659723923116
+n=8 original 0.0480834034984 half-projector -0.2482128927979 full projector 0.0480834034984
+difference minus 8/27 -4.4e-16
+m=4 pair terms -0.42503089198027 0.44282444742404 -2.35045978543404
+m=4 doubled pairs -2.30559181570694 correct 0.02707441428331

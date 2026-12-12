@@ -1,0 +1,8 @@
+radius 37/50 degree 40 absolute bound on eta 1269/250
+tail divided by sin^2(theta/2) <= 0.00000000000003
+degree 39 Bernstein min >= -0.170424586430 max <= -0.014288042534
+degree 64 Bernstein min >= -0.170424586430 max <= -0.014593524380
+degree 128 Bernstein min >= -0.170424586430 max <= -0.014806690704
+degree 256 Bernstein min >= -0.170424586430 max <= -0.014904800951
+variance Im eta 1337499/1000000 <= 1.3374990000
+All contour checks passed.

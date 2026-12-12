@@ -1,0 +1,5 @@
+k18-n36-a8-c18-18 expanded 43758 base 19448 chunks 1 jobs 1 right 12896 cells 564303168 maxprod 564535296 capacity 65536 device GiB 15.477
+fold digits 2 4 peak buffers GiB 17.649
+slot pairs 43758 left 19448 right 25158 original terms 217716106 folded 147317590 packs 2428 preparation seconds 40.129
+k18-n36-T08-a08-c18 43758 12870 range 8074361425652 216921396183304 sum64 6271563975596464122 saved
+k18-n36-a8-c18-18 retained digit columns 304921440 of 589421184 seconds 7677.566

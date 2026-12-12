@@ -1,0 +1,101 @@
+running meet.py --first 4 --last 4 --out C:\Users\USER\AppData\Local\Temp\A322859-work-1211\small --device 0
+profiles k=4 t=2 slots=6 terms=18
+k04-n09-T02-a02-c04 6 1 range 12 16 sum64 88 seconds 0.005
+k04-n09-T02-a02-c05 10 1 range 11 17 sum64 144 seconds 0.001
+k04-n09-T02-a02-c06 15 1 range 8 18 sum64 204 seconds 0.002
+k04-n09-T02-a02-c07 21 1 range 7 17 sum64 265 seconds 0.001
+k 4 entries 52 hashes match
+running meet.py --first 5 --last 5 --out C:\Users\USER\AppData\Local\Temp\A322859-work-1211\small --device 0
+profiles k=5 t=2 slots=10 terms=44
+k05-n11-T02-a02-c05 10 4 range 37 70 sum64 2291 seconds 0.005
+k05-n11-T02-a02-c06 15 3 range 33 66 sum64 2449 seconds 0.002
+k05-n11-T02-a02-c07 21 2 range 27 62 sum64 2116 seconds 0.002
+k05-n11-T02-a02-c08 28 1 range 23 60 sum64 1264 seconds 0.001
+k 5 entries 155 hashes match
+running meet.py --first 6 --last 6 --out C:\Users\USER\AppData\Local\Temp\A322859-work-1211\small --device 0
+profiles k=6 t=2 slots=15 terms=95
+k06-n13-T02-a02-c06 15 10 range 142 348 sum64 38671 seconds 0.008
+k06-n13-T02-a02-c07 21 6 range 120 319 sum64 30008 seconds 0.002
+k06-n13-T02-a02-c08 28 3 range 106 288 sum64 17865 seconds 0.002
+k06-n13-T02-a02-c09 36 1 range 83 250 sum64 6810 seconds 0.002
+profiles k=6 t=3 slots=20 terms=146
+k06-n13-T02-a03-c06 20 15 range 153 348 sum64 83618 seconds 0.002
+k 6 entries 696 hashes match
+running meet.py --first 7 --last 7 --out C:\Users\USER\AppData\Local\Temp\A322859-work-1211\small --device 0
+profiles k=7 t=2 slots=21 terms=183
+k07-n15-T02-a02-c07 21 20 range 622 1818 sum64 548136 seconds 0.007
+k07-n15-T02-a02-c08 28 10 range 542 1612 sum64 330006 seconds 0.002
+k07-n15-T02-a02-c09 36 4 range 469 1386 sum64 149538 seconds 0.002
+k07-n15-T02-a02-c10 45 1 range 405 1192 sum64 40385 seconds 0.002
+profiles k=7 t=3 slots=35 terms=403
+k07-n15-T02-a03-c07 35 35 range 677 1916 sum64 1844795 seconds 0.002
+k 7 entries 2114 hashes match
+running meet.py --first 8 --last 8 --out C:\Users\USER\AppData\Local\Temp\A322859-work-1211\small --device 0
+profiles k=8 t=2 slots=28 terms=324
+k08-n17-T02-a02-c08 28 35 range 3116 10942 sum64 7242262 seconds 0.016
+k08-n17-T02-a02-c09 36 15 range 2805 9411 sum64 3537403 seconds 0.003
+k08-n17-T02-a02-c10 45 5 range 2436 7840 sum64 1281051 seconds 0.002
+k08-n17-T02-a02-c11 55 1 range 2113 6446 sum64 266003 seconds 0.002
+profiles k=8 t=3 slots=56 terms=985
+k08-n17-T02-a03-c08 56 70 range 3453 12470 sum64 35261296 seconds 0.002
+profiles k=8 t=4 slots=70 terms=1382
+k08-n17-T02-a04-c08 70 56 range 3696 12470 sum64 38010132 seconds 0.003
+k 8 entries 9640 hashes match
+running meet.py --first 9 --last 9 --out C:\Users\USER\AppData\Local\Temp\A322859-work-1211\small --device 0
+profiles k=9 t=3 slots=84 terms=2192
+k09-n19-T03-a03-c09 84 70 range 19717 90476 sum64 351757309 seconds 0.008
+k09-n19-T03-a03-c10 120 35 range 18039 83453 sum64 232447379 seconds 0.003
+k09-n19-T03-a03-c11 165 15 range 16147 74016 sum64 124692910 seconds 0.003
+k09-n19-T03-a03-c12 220 5 range 14329 65192 sum64 49660884 seconds 0.003
+k09-n19-T03-a03-c13 286 1 range 12657 57312 sum64 11406752 seconds 0.005
+profiles k=9 t=4 slots=126 terms=4082
+k09-n19-T03-a04-c09 126 126 range 21253 92836 sum64 1073281582 seconds 0.015
+k 9 entries 29817 hashes match
+running meet.py --first 10 --last 10 --out C:\Users\USER\AppData\Local\Temp\A322859-work-1211\small --device 0
+profiles k=10 t=3 slots=120 terms=4505
+k10-n21-T03-a03-c10 120 126 range 126088 686900 sum64 6523785325 seconds 0.021
+k10-n21-T03-a03-c11 165 56 range 115810 618699 sum64 3630301411 seconds 0.008
+k10-n21-T03-a03-c12 220 21 range 104374 537946 sum64 1628906193 seconds 0.006
+k10-n21-T03-a03-c13 286 6 range 93610 463542 sum64 534715066 seconds 0.004
+k10-n21-T03-a03-c14 364 1 range 82297 396800 sum64 98879034 seconds 0.004
+profiles k=10 t=4 slots=210 terms=10837
+k10-n21-T03-a04-c10 210 252 range 136106 741198 sum64 26952770825 seconds 0.006
+profiles k=10 t=5 slots=252 terms=14293
+k10-n21-T03-a05-c10 252 210 range 144306 741198 sum64 28648495372 seconds 0.006
+k 10 entries 136900 hashes match
+running combine_fast.py --out C:\Users\USER\AppData\Local\Temp\A322859-work-1211\small --lib C:\Users\USER\AppData\Local\Temp\A322859-work-1211\fresh\combine_fast.dll --last 10 --first 4 --threads 12
+8 9064
+9 62420
+10 500000
+11 4250180
+12 40738880
+13 410140060
+14 4572668112
+15 53214384548
+16 676739353112
+17 8936781587252
+18 127651008968880
+19 1885965043925824
+20 29896026106422368
+running orbits.py --out C:\Users\USER\AppData\Local\Temp\A322859-work-1211\small --lib C:\Users\USER\AppData\Local\Temp\A322859-work-1211\fresh\orbits.dll --last 10 --first 4 --threads 12
+k=4 stored=52 reflected=48 fixed=12 orbits=34 represented=56 odd=0 even=70
+8 9064
+k=5 stored=155 reflected=100 fixed=10 orbits=110 represented=210 odd=126 even=252
+9 62420
+10 500000
+k=6 stored=696 reflected=600 fixed=40 orbits=416 represented=792 odd=462 even=924
+11 4250180
+12 40738880
+k=7 stored=2114 reflected=1225 fixed=35 orbits=1519 represented=3003 odd=1716 even=3432
+13 410140060
+14 4572668112
+k=8 stored=9640 reflected=7840 fixed=140 orbits=5790 represented=11440 odd=6435 even=12870
+15 53214384548
+16 676739353112
+k=9 stored=29817 reflected=15876 fixed=126 orbits=21942 represented=43758 odd=24310 even=48620
+17 8936781587252
+18 127651008968880
+k=10 stored=136900 reflected=105840 fixed=504 orbits=84232 represented=167960 odd=92378 even=184756
+19 1885965043925824
+20 29896026106422368
+Both CPU recombinations agree with the reported counts through 20

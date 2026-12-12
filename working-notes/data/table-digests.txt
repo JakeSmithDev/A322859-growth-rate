@@ -1,0 +1,15 @@
+k 4 entries 52 hashes computed
+k 5 entries 155 hashes computed
+k 6 entries 696 hashes computed
+k 7 entries 2114 hashes computed
+k 8 entries 9640 hashes computed
+k 9 entries 29817 hashes computed
+k 10 entries 136900 hashes computed
+k 11 entries 430045 hashes computed
+k 12 entries 1979880 hashes computed
+k 13 entries 6301178 hashes computed
+k 14 entries 29027376 hashes computed
+k 15 entries 93415950 hashes computed
+k 16 entries 430094160 hashes computed
+k 17 entries 1397468765 hashes computed
+k 18 entries 3155247975 hashes computed

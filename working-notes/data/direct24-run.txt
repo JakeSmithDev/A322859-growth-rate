@@ -1,0 +1,13 @@
+k=1 prefix=1 masks=1 seconds=0.001
+k=2 prefix=2 masks=4 seconds=0.000
+k=3 prefix=3 masks=9 seconds=0.000
+k=4 prefix=4 masks=34 seconds=0.000
+k=5 prefix=5 masks=110 seconds=0.000
+k=6 prefix=6 masks=416 seconds=0.000
+k=7 prefix=7 masks=1519 seconds=0.000
+k=8 prefix=8 masks=5790 seconds=0.001
+k=9 prefix=72 masks=21942 seconds=0.004
+k=10 prefix=720 masks=84232 seconds=0.105
+k=11 prefix=7920 masks=323554 seconds=3.973
+progress 12 361758 676732 45.1
+k=12 prefix=95040 masks=676732 seconds=87.436
