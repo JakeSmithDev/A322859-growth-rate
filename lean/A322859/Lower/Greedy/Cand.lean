@@ -18,7 +18,7 @@ namespace Greedy
 
 open Finset
 
-variable {n : ℕ}
+variable {n : ℕ} [LabelRule n]
 
 /-! ### Candidates after one step -/
 
@@ -44,9 +44,9 @@ theorem cand_isCand_new {e : Cell n} {h : List (Cell n)} {i j : Fin n}
   rw [cand_isCand_cons]
   refine ⟨⟨h1, h2, h3, h4, h5⟩, ?_, ?_⟩
   · intro heq
-    exact h1 (@lbl_injective_left n e.2 e.1 i heq)
+    exact h1 (@lbl_injective_left n _ e.2 e.1 i heq)
   · intro heq
-    exact h2 (@lbl_injective_right n e.1 e.2 j heq)
+    exact h2 (@lbl_injective_right n _ e.1 e.2 j heq)
 
 open Classical in
 /-- The count after a step: the surviving old candidates, plus possibly the new cell. -/
@@ -100,13 +100,13 @@ theorem cand_lost_le_two {h : List (Cell n)} (hm : IsMatching h) (e : Cell n) (i
     rw [Finset.card_le_one]
     intro f hf f' hf'
     simp only [Finset.mem_filter, List.mem_toFinset] at hf hf'
-    have h2 : f.2 = f'.2 := @lbl_injective_right n i f.2 f'.2 (hf.2.trans hf'.2.symm)
+    have h2 : f.2 = f'.2 := @lbl_injective_right n _ i f.2 f'.2 (hf.2.trans hf'.2.symm)
     exact List.inj_on_of_nodup_map hm.2.1 hf.1 hf'.1 h2
   have hc2 : (h.toFinset.filter fun f => lbl (f.1, j) = lbl e).card ≤ 1 := by
     rw [Finset.card_le_one]
     intro f hf f' hf'
     simp only [Finset.mem_filter, List.mem_toFinset] at hf hf'
-    have h2 : f.1 = f'.1 := @lbl_injective_left n j f.1 f'.1 (hf.2.trans hf'.2.symm)
+    have h2 : f.1 = f'.1 := @lbl_injective_left n _ j f.1 f'.1 (hf.2.trans hf'.2.symm)
     exact List.inj_on_of_nodup_map hm.1 hf.1 hf'.1 h2
   have h1 := Finset.card_le_card hsub
   have h2 := Finset.card_union_le (h.toFinset.filter fun f => lbl (i, f.2) = lbl e)
@@ -187,7 +187,7 @@ theorem cand_prob_lbl_le {w : Fin n → Fin n → ℝ} {b B γ : ℝ} (hw : Weig
   have hql := ql_ge hw s hk'.le
   have hγ := hw.γ_pos
   have hD := (abs_le.mp (hg.2.2 s)).2
-  have hl := hw.labelWeight_le_one s
+  have hl := hw.lblWeight_le_one s
   rw [sum_greedyP_lbl hr]
   have hnum : ind (lblFree h s) * Dlbl w h s ≤ 3 / 2 := by
     by_cases hs : lblFree h s
@@ -255,6 +255,7 @@ theorem cand_mem_cells {h : List (Cell n)} {i j : Fin n} {e : Cell n} :
   classical
   simp only [cand_cells, Finset.mem_filter, Finset.mem_univ, true_and]
 
+omit [LabelRule n] in
 /-- A set of cells on which `g : Cell n → Fin n` is injective has at most `n` elements. -/
 theorem cand_card_filter_le (P : Cell n → Prop) [DecidablePred P] (g : Cell n → Fin n)
     (hinj : ∀ e e' : Cell n, P e → P e' → g e = g e' → e = e') :
@@ -266,10 +267,12 @@ theorem cand_card_filter_le (P : Cell n → Prop) [DecidablePred P] (g : Cell n 
       (Finset.mem_filter.mp (Finset.mem_coe.mp he')).2 heq
   simpa using h1
 
+omit [LabelRule n] in
 theorem cand_fibre_fst (a : Fin n) :
     (Finset.univ.filter fun e : Cell n => e.1 = a).card ≤ n :=
   cand_card_filter_le _ Prod.snd fun _ _ he he' heq => Prod.ext (he.trans he'.symm) heq
 
+omit [LabelRule n] in
 theorem cand_fibre_snd (a : Fin n) :
     (Finset.univ.filter fun e : Cell n => e.2 = a).card ≤ n :=
   cand_card_filter_le _ Prod.fst fun _ _ he he' heq => Prod.ext heq (he.trans he'.symm)
@@ -279,21 +282,21 @@ theorem cand_fibre_lbl (s : ℤ) :
   cand_card_filter_le _ Prod.fst fun ⟨a, c⟩ ⟨a', c'⟩ he he' heq => by
     have h1 : a = a' := heq
     subst h1
-    have h2 : c = c' := @lbl_injective_right n a c c' (he.trans he'.symm)
+    have h2 : c = c' := @lbl_injective_right n _ a c c' (he.trans he'.symm)
     rw [h2]
 
 theorem cand_fibre_lbl_row (i : Fin n) (s : ℤ) :
     (Finset.univ.filter fun e : Cell n => lbl (i, e.2) = s).card ≤ n :=
   cand_card_filter_le _ Prod.fst fun ⟨a, c⟩ ⟨a', c'⟩ he he' heq => by
     have h1 : a = a' := heq
-    have h2 : c = c' := @lbl_injective_right n i c c' (he.trans he'.symm)
+    have h2 : c = c' := @lbl_injective_right n _ i c c' (he.trans he'.symm)
     rw [h1, h2]
 
 theorem cand_fibre_lbl_col (j : Fin n) (s : ℤ) :
     (Finset.univ.filter fun e : Cell n => lbl (e.1, j) = s).card ≤ n :=
   cand_card_filter_le _ Prod.snd fun ⟨a, c⟩ ⟨a', c'⟩ he he' heq => by
     have h1 : c = c' := heq
-    have h2 : a = a' := @lbl_injective_left n j a a' (he.trans he'.symm)
+    have h2 : a = a' := @lbl_injective_left n _ j a a' (he.trans he'.symm)
     rw [h1, h2]
 
 theorem cand_fibre_eq (i j : Fin n) :
@@ -301,15 +304,17 @@ theorem cand_fibre_eq (i j : Fin n) :
   cand_card_filter_le _ Prod.snd fun ⟨a, c⟩ ⟨a', c'⟩ he he' heq => by
     have h1 : c = c' := heq
     subst h1
-    have h2 : a = a' := @lbl_injective_left n j a a' (he.symm.trans he')
+    have h2 : a = a' := @lbl_injective_left n _ j a a' (he.symm.trans he')
     rw [h2]
 
+omit [LabelRule n] in
 /-- A used value is the value of some cell of the history. -/
 theorem cand_not_free {α : Type*} {h : List (Cell n)} {ψ : Cell n → α} {a : α}
     (hne : ¬∀ f ∈ h, ψ f ≠ a) : ∃ f ∈ h, ψ f = a := by
   by_contra hcon
   exact hne fun f hf heq => hcon ⟨f, hf, heq⟩
 
+omit [LabelRule n] in
 /-- If every cell of `P` has its `φ`-value among the `ψ`-values of the history, and the fibres
 of `φ` have at most `n` elements, then `P` has at most `|h| n` elements. -/
 theorem cand_card_used_le {α : Type*} [DecidableEq α] (h : List (Cell n)) (ψ : Cell n → α)
@@ -481,7 +486,7 @@ theorem cand_drift_main {w : Fin n → Fin n → ℝ} {b B γ : ℝ} (hw : Weigh
   linarith
 
 theorem cand_drift (b B γ : ℝ) :
-    ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ C₁ : ℝ, 0 ≤ C₁ ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+    ∃ c₀ : ℝ, 0 < c₀ ∧ ∃ C₁ : ℝ, 0 ≤ C₁ ∧ ∃ N : ℕ, ∀ (n : ℕ) [LabelRule n], N ≤ n →
       ∀ w : Fin n → Fin n → ℝ, WeightHyp n w b B γ →
       ∀ h : List (Cell n), IsMatching h → h.length + 2 ≤ n → Good w h (1 / 2) →
       ∀ i j : Fin n,
@@ -496,7 +501,7 @@ theorem cand_drift (b B γ : ℝ) :
   · split_ifs with hγ
     · exact (div_pos (by norm_num) hγ).le
     · exact le_rfl
-  intro n hn w hw h hm hk hg i j
+  intro n _ hn w hw h hm hk hg i j
   have hb := hw.b_pos
   have hγ := hw.γ_pos
   have hk' : h.length < n := by omega

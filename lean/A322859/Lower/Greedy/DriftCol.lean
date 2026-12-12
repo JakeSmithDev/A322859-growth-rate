@@ -21,7 +21,7 @@ open Finset
 
 section Helpers
 
-variable {n : ℕ} {w : Fin n → Fin n → ℝ} {b B γ : ℝ}
+variable {n : ℕ} [LabelRule n] {w : Fin n → Fin n → ℝ} {b B γ : ℝ}
 
 /-! ### Indicators after one more step -/
 
@@ -32,6 +32,7 @@ theorem dcol_ind_and (p q : Prop) : ind (p ∧ q) = ind p * ind q := by
     · rw [ind_of_not hq, ind_of_not (fun h => hq h.2), mul_zero]
   · rw [ind_of_not hp, ind_of_not (fun h => hp h.1), zero_mul]
 
+omit [LabelRule n] in
 theorem dcol_ind_rowFree_cons (e : Cell n) (h : List (Cell n)) (i : Fin n) :
     ind (rowFree (e :: h) i) = ind (e.1 ≠ i) * ind (rowFree h i) := by
   rw [← dcol_ind_and]
@@ -44,6 +45,7 @@ theorem dcol_ind_lblFree_cons (e : Cell n) (h : List (Cell n)) (s : ℤ) :
 
 /-! ### `q` and `q_s` after one more step -/
 
+omit [LabelRule n] in
 theorem dcol_q_succ {k : ℕ} (hk : k < n) :
     q n (k + 1) = q n k * (1 - 1 / ((n : ℝ) - k)) := by
   have hn : (n : ℝ) ≠ 0 := by
@@ -58,9 +60,9 @@ theorem dcol_q_succ {k : ℕ} (hk : k < n) :
 
 theorem dcol_ql_succ (hn : 0 < n) (w : Fin n → Fin n → ℝ) (s : ℤ) (k : ℕ)
     (hq : ql w s k ≠ 0) :
-    ql w s (k + 1) = ql w s k * (1 - labelWeight w s / ((n : ℝ) * ql w s k)) := by
+    ql w s (k + 1) = ql w s k * (1 - lblWeight w s / ((n : ℝ) * ql w s k)) := by
   have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
-  have h1 : ql w s (k + 1) = ql w s k - labelWeight w s / n := by
+  have h1 : ql w s (k + 1) = ql w s k - lblWeight w s / n := by
     unfold ql
     push_cast
     ring
@@ -78,6 +80,7 @@ theorem dcol_N_le (hw : WeightHyp n w b B γ) {k : ℕ} (hk : k < n) (s : ℤ) :
   rw [← hqn]
   exact mul_le_mul_of_nonneg_left (q_le_ql hw s k) hn'.le
 
+omit [LabelRule n] in
 theorem dcol_two_le {k : ℕ} (hk : k + 2 ≤ n) : (2 : ℝ) ≤ (n : ℝ) - k := by
   have h1 : ((k + 2 : ℕ) : ℝ) ≤ n := by exact_mod_cast hk
   push_cast at h1
@@ -97,7 +100,7 @@ theorem dcol_sum_T (w : Fin n → Fin n → ℝ) (h : List (Cell n)) (j : Fin n)
 /-- The factor `1 / ((1 - β) (1 - β_s))` by which a surviving term of `Dcol` grows in one
 step, where `β = 1/(n-k)` and `β_s = λ_s / (n q_s)`. -/
 noncomputable def dcol_kap (w : Fin n → Fin n → ℝ) (k : ℕ) (s : ℤ) : ℝ :=
-  1 / ((1 - 1 / ((n : ℝ) - k)) * (1 - labelWeight w s / ((n : ℝ) * ql w s k)))
+  1 / ((1 - 1 / ((n : ℝ) - k)) * (1 - lblWeight w s / ((n : ℝ) * ql w s k)))
 
 theorem dcol_T_cons (hw : WeightHyp n w b B γ) {h : List (Cell n)} (hk : h.length + 2 ≤ n)
     (e : Cell n) (j i : Fin n) :
@@ -171,8 +174,8 @@ theorem dcol_T_free {h : List (Cell n)} {j i : Fin n} (hT : dcol_T w h j i ≠ 0
 
 theorem dcol_xy (hw : WeightHyp n w b B γ) {k : ℕ} (hk : k + 2 ≤ n) (s : ℤ) :
     0 ≤ 1 / ((n : ℝ) - k) ∧ 1 / ((n : ℝ) - k) ≤ 1 / 2 ∧
-      0 ≤ labelWeight w s / ((n : ℝ) * ql w s k) ∧
-      labelWeight w s / ((n : ℝ) * ql w s k) ≤ 1 / ((n : ℝ) - k) := by
+      0 ≤ lblWeight w s / ((n : ℝ) * ql w s k) ∧
+      lblWeight w s / ((n : ℝ) * ql w s k) ≤ 1 / ((n : ℝ) - k) := by
   have hk' : k < n := by omega
   have hn : 0 < n := by omega
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
@@ -181,8 +184,8 @@ theorem dcol_xy (hw : WeightHyp n w b B γ) {k : ℕ} (hk : k + 2 ≤ n) (s : �
   have hql := basic_ql_pos hw s hk'.le
   refine ⟨one_div_nonneg.mpr hN0.le, ?_, ?_, ?_⟩
   · exact one_div_le_one_div_of_le (by norm_num) hN
-  · exact div_nonneg (hw.labelWeight_nonneg s) (mul_pos hn' hql).le
-  · exact div_le_div₀ zero_le_one (hw.labelWeight_le_one s) hN0 (dcol_N_le hw hk' s)
+  · exact div_nonneg (hw.lblWeight_nonneg s) (mul_pos hn' hql).le
+  · exact div_le_div₀ zero_le_one (hw.lblWeight_le_one s) hN0 (dcol_N_le hw hk' s)
 
 theorem dcol_kap_arith {x y : ℝ} (hx0 : 0 ≤ x) (hx : x ≤ 1 / 2) (hy0 : 0 ≤ y) (hy : y ≤ x) :
     1 / 4 ≤ (1 - x) * (1 - y) ∧ (1 - x) * (1 - y) ≤ 1 ∧
@@ -201,13 +204,13 @@ theorem dcol_kap_bounds (hw : WeightHyp n w b B γ) {k : ℕ} (hk : k + 2 ≤ n)
     1 ≤ dcol_kap w k s ∧ dcol_kap w k s ≤ 4 ∧ dcol_kap w k s - 1 ≤ 8 / ((n : ℝ) - k) := by
   obtain ⟨hx0, hx, hy0, hy⟩ := dcol_xy hw hk s
   obtain ⟨h1, h2, h3⟩ := dcol_kap_arith hx0 hx hy0 hy
-  have hpos : 0 < (1 - 1 / ((n : ℝ) - k)) * (1 - labelWeight w s / ((n : ℝ) * ql w s k)) := by
+  have hpos : 0 < (1 - 1 / ((n : ℝ) - k)) * (1 - lblWeight w s / ((n : ℝ) * ql w s k)) := by
     linarith
   unfold dcol_kap
   refine ⟨one_le_one_div hpos h2, ?_, ?_⟩
   · rw [div_le_iff₀ hpos]
     linarith
-  · calc 1 / ((1 - 1 / ((n : ℝ) - k)) * (1 - labelWeight w s / ((n : ℝ) * ql w s k))) - 1
+  · calc 1 / ((1 - 1 / ((n : ℝ) - k)) * (1 - lblWeight w s / ((n : ℝ) * ql w s k))) - 1
         ≤ 8 * (1 / ((n : ℝ) - k)) := h3
       _ = 8 / ((n : ℝ) - k) := by ring
 
@@ -337,7 +340,7 @@ theorem dcol_term_bound (hw : WeightHyp n w b B γ) {h : List (Cell n)} (hm : Is
   have ha := taken_row hw hm hk hθ hg i hr
   have ha' := taken_lbl hw hm hk hθ hg (lbl (i, j)) hl
   have ha'' : |∑ e : Cell n, (if lbl e = lbl (i, j) then greedyP w h e else 0)
-      - labelWeight w (lbl (i, j)) / ((n : ℝ) * ql w (lbl (i, j)) h.length)| ≤
+      - lblWeight w (lbl (i, j)) / ((n : ℝ) * ql w (lbl (i, j)) h.length)| ≤
       4 * θ / ((n : ℝ) - h.length) :=
     ha'.trans (div_le_div_of_nonneg_left (by linarith) hN0 (dcol_N_le hw hk' (lbl (i, j))))
   exact dcol_drift_arith hN rfl hy0 hy ha ha'' (greedyP_nonneg w h (i, j))
@@ -529,7 +532,7 @@ theorem dcol_increment (hw : WeightHyp n w b B γ) {h : List (Cell n)}
 end Helpers
 
 theorem drift_Dcol (b B γ : ℝ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) (w : Fin n → Fin n → ℝ), WeightHyp n w b B γ →
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) [LabelRule n] (w : Fin n → Fin n → ℝ), WeightHyp n w b B γ →
       ∀ h : List (Cell n), IsMatching h → h.length + 2 ≤ n →
       ∀ θ : ℝ, θ ≤ 1 / 2 → Good w h θ → ∀ j : Fin n,
         |∑ e : Cell n, greedyP w h e * (Dcol w (e :: h) j - Dcol w h j)| ≤
@@ -537,7 +540,7 @@ theorem drift_Dcol (b B γ : ℝ) :
           ∀ e : Cell n, 0 < greedyP w h e →
             |Dcol w (e :: h) j - Dcol w h j| ≤ C * n / ((n : ℝ) - h.length) ^ 2 := by
   refine ⟨60 + 12 * |B|, by positivity, ?_⟩
-  intro n w hw h hm hk θ hθ hg j
+  intro n _ w hw h hm hk θ hθ hg j
   have hn : 0 < n := by omega
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hN : (2 : ℝ) ≤ (n : ℝ) - h.length := dcol_two_le hk

@@ -16,7 +16,7 @@ namespace Greedy
 
 open Finset
 
-variable {n : ℕ} {w : Fin n → Fin n → ℝ} {b B γ : ℝ}
+variable {n : ℕ} [LabelRule n] {w : Fin n → Fin n → ℝ} {b B γ : ℝ}
 
 /-! ### The probability of a path -/
 
@@ -77,6 +77,7 @@ theorem pp_step (hw : WeightHyp n w b B γ) {h : List (Cell n)} (hm : IsMatching
   rw [hlog, hc, hnk]
   linarith
 
+omit [LabelRule n] in
 /-- `log (n-k)! = log (n-k) + log (n-k-1)!` for `k < n`. -/
 theorem pp_log_factorial_sub {k : ℕ} (hk : k < n) :
     Real.log ((n - k).factorial : ℝ) =
@@ -186,6 +187,7 @@ theorem pp_integral {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam < 1) :
   simp only [xlogx, one_mul, zero_mul, sub_zero, Real.log_one, mul_zero, add_zero]
   ring
 
+omit [LabelRule n] in
 /-- The left Riemann sum of the increasing function `-λ log (1 - tλ)` is at most its
 integral. -/
 theorem pp_riemann (hn : 0 < n) {m : ℕ} (hm : m ≤ n) {lam : ℝ} (h0 : 0 ≤ lam) (h1 : lam < 1) :
@@ -273,10 +275,10 @@ theorem pp_abs_sum_le (hn : 0 < n) (hw : WeightHyp n w b B γ) :
 theorem pp_sum_by_label (w : Fin n → Fin n → ℝ) (k : ℕ) :
     ∑ e : Cell n, w e.1 e.2 * Real.log (ql w (lbl e) k) =
       ∑ s ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1),
-        labelWeight w s * Real.log (ql w s k) := by
+        lblWeight w s * Real.log (ql w s k) := by
   rw [sum_cells_by_label (fun e => w e.1 e.2 * Real.log (ql w (lbl e) k))]
   refine Finset.sum_congr rfl fun s _ => ?_
-  rw [basic_labelWeight_eq, Fintype.sum_prod_type, Finset.sum_mul]
+  rw [basic_lblWeight_eq, Fintype.sum_prod_type, Finset.sum_mul]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Finset.sum_mul]
   refine Finset.sum_congr rfl fun j _ => ?_
@@ -289,11 +291,11 @@ theorem pp_refC_eq (w : Fin n → Fin n → ℝ) (m : ℕ) :
     refC w m = (m : ℝ) / n * (∑ i, ∑ j, w i j * Real.log ((n : ℝ) * w i j))
       + (1 / (n : ℝ)) * ∑ s ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1),
           ∑ k ∈ Finset.range m,
-            -(labelWeight w s * Real.log (1 - (k : ℝ) * labelWeight w s / n)) := by
+            -(lblWeight w s * Real.log (1 - (k : ℝ) * lblWeight w s / n)) := by
   have hinner : ∀ k : ℕ, ∑ e : Cell n, w e.1 e.2 * cfun w k e =
       (∑ i, ∑ j, w i j * Real.log ((n : ℝ) * w i j))
         - ∑ s ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1),
-            labelWeight w s * Real.log (ql w s k) := by
+            lblWeight w s * Real.log (ql w s k) := by
     intro k
     have h1 : ∑ e : Cell n, w e.1 e.2 * cfun w k e =
         ∑ e : Cell n, w e.1 e.2 * Real.log ((n : ℝ) * w e.1 e.2)
@@ -307,7 +309,7 @@ theorem pp_refC_eq (w : Fin n → Fin n → ℝ) (m : ℕ) :
       = ∑ k ∈ Finset.range m,
           ((1 / (n : ℝ)) * (∑ i, ∑ j, w i j * Real.log ((n : ℝ) * w i j))
             + (1 / (n : ℝ)) * ∑ s ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1),
-                -(labelWeight w s * Real.log (1 - (k : ℝ) * labelWeight w s / n))) := by
+                -(lblWeight w s * Real.log (1 - (k : ℝ) * lblWeight w s / n))) := by
         unfold refC
         refine Finset.sum_congr rfl fun k _ => ?_
         rw [hinner k, Finset.sum_neg_distrib]
@@ -316,7 +318,7 @@ theorem pp_refC_eq (w : Fin n → Fin n → ℝ) (m : ℕ) :
     _ = (m : ℝ) / n * (∑ i, ∑ j, w i j * Real.log ((n : ℝ) * w i j))
           + (1 / (n : ℝ)) * ∑ s ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1),
               ∑ k ∈ Finset.range m,
-                -(labelWeight w s * Real.log (1 - (k : ℝ) * labelWeight w s / n)) := by
+                -(lblWeight w s * Real.log (1 - (k : ℝ) * lblWeight w s / n)) := by
         rw [Finset.sum_add_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul,
           ← Finset.mul_sum, Finset.sum_comm (s := Finset.range m)]
         ring
@@ -324,7 +326,7 @@ theorem pp_refC_eq (w : Fin n → Fin n → ℝ) (m : ℕ) :
 theorem refC_le (hn : 0 < n) (hw : WeightHyp n w b B γ) {m : ℕ} (hm : m ≤ n) :
     refC w m ≤
       ∑ i, ∑ j, w i j * Real.log ((n : ℝ) * w i j)
-        + ∑ s ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1), xlogx (1 - labelWeight w s)
+        + ∑ s ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1), xlogx (1 - lblWeight w s)
         + n + ((n : ℝ) - m) * (|Real.log b| + |Real.log B|) := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hnne : (n : ℝ) ≠ 0 := hn'.ne'
@@ -332,17 +334,17 @@ theorem refC_le (hn : 0 < n) (hw : WeightHyp n w b B γ) {m : ℕ} (hm : m ≤ n
   have hS := pp_abs_sum_le hn hw
   have hlab : ∀ s ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1),
       ∑ k ∈ Finset.range m,
-          -(labelWeight w s * Real.log (1 - (k : ℝ) * labelWeight w s / n)) ≤
-        (n : ℝ) * (labelWeight w s + xlogx (1 - labelWeight w s)) := fun s _ =>
-    pp_riemann hn hm (hw.labelWeight_nonneg s) (by linarith [hw.cap s, hw.γ_pos])
+          -(lblWeight w s * Real.log (1 - (k : ℝ) * lblWeight w s / n)) ≤
+        (n : ℝ) * (lblWeight w s + xlogx (1 - lblWeight w s)) := fun s _ =>
+    pp_riemann hn hm (hw.lblWeight_nonneg s) (by linarith [hw.cap s, hw.γ_pos])
   have hsum := Finset.sum_le_sum hlab
-  rw [← Finset.mul_sum, Finset.sum_add_distrib, sum_labelWeight hw] at hsum
+  rw [← Finset.mul_sum, Finset.sum_add_distrib, sum_lblWeight hw] at hsum
   rw [pp_refC_eq]
   have h2 : (1 / (n : ℝ)) * ∑ s ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1),
       ∑ k ∈ Finset.range m,
-        -(labelWeight w s * Real.log (1 - (k : ℝ) * labelWeight w s / n)) ≤
+        -(lblWeight w s * Real.log (1 - (k : ℝ) * lblWeight w s / n)) ≤
       (n : ℝ) + ∑ s ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1),
-        xlogx (1 - labelWeight w s) := by
+        xlogx (1 - lblWeight w s) := by
     have h3 := mul_le_mul_of_nonneg_left hsum (one_div_pos.mpr hn').le
     rw [← mul_assoc, one_div, inv_mul_cancel₀ hnne, one_mul] at h3
     rw [one_div]

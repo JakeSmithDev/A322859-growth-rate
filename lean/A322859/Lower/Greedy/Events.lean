@@ -13,7 +13,7 @@ namespace A322859
 
 namespace Greedy
 
-variable {n : ℕ}
+variable {n : ℕ} [LabelRule n]
 
 /-- The tracking event (14) for a path `l` of `m` steps. -/
 def TrackOK (w : Fin n → Fin n → ℝ) (m : ℕ) (θ ε' : ℝ) (l : List (Cell n)) : Prop :=

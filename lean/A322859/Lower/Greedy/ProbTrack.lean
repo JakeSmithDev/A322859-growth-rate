@@ -36,19 +36,19 @@ abbrev pt_V (n : ℕ) : Type := Fin n ⊕ Fin n ⊕ pt_Lab n
 abbrev pt_ι (n m : ℕ) : Type := pt_V n ⊕ Fin m
 
 /-- The tracked degrees. -/
-noncomputable def pt_XD {n : ℕ} (w : Fin n → Fin n → ℝ) : pt_V n → List (Cell n) → ℝ
+noncomputable def pt_XD {n : ℕ} [LabelRule n] (w : Fin n → Fin n → ℝ) : pt_V n → List (Cell n) → ℝ
   | Sum.inl i, h => Drow w h i
   | Sum.inr (Sum.inl j), h => Dcol w h j
   | Sum.inr (Sum.inr s), h => Dlbl w h s.1
 
 /-- The tracked variables. -/
-noncomputable def pt_X {n : ℕ} (w : Fin n → Fin n → ℝ) (m : ℕ) :
+noncomputable def pt_X {n : ℕ} [LabelRule n] (w : Fin n → Fin n → ℝ) (m : ℕ) :
     pt_ι n m → List (Cell n) → ℝ
   | Sum.inl v, h => pt_XD w v h
   | Sum.inr k, h => Wc w (cfun w k) h
 
 /-- The largest deviation of a tracked degree from its initial value (`E_k` in the notes). -/
-noncomputable def pt_e {n : ℕ} (w : Fin n → Fin n → ℝ) (h : List (Cell n)) : ℝ :=
+noncomputable def pt_e {n : ℕ} [LabelRule n] (w : Fin n → Fin n → ℝ) (h : List (Cell n)) : ℝ :=
   ⨆ v : pt_V n, |pt_XD w v h - pt_XD w v []|
 
 /-- The drift coefficient `C / (n - k)`. -/
@@ -71,7 +71,7 @@ theorem pt_card (n m : ℕ) (hm : m ≤ n) : (Fintype.card (pt_ι n m) : ℝ) �
 
 section
 
-variable {n : ℕ} {w : Fin n → Fin n → ℝ} {b B γ : ℝ}
+variable {n : ℕ} [LabelRule n] {w : Fin n → Fin n → ℝ} {b B γ : ℝ}
 
 theorem pt_good_of_le (hw : WeightHyp n w b B γ) (h : List (Cell n)) {θ : ℝ} (hθ : 0 ≤ θ)
     (hb : ∀ v : pt_V n, |pt_XD w v h - pt_XD w v []| ≤ θ) : Good w h θ := by
@@ -83,7 +83,7 @@ theorem pt_good_of_le (hw : WeightHyp n w b B γ) (h : List (Cell n)) {θ : ℝ}
   · by_cases hs : s ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1)
     · have h1 : |Dlbl w h s - Dlbl w [] s| ≤ θ := hb (Sum.inr (Sum.inr ⟨s, hs⟩))
       rwa [Dlbl_nil] at h1
-    · rw [Dlbl_eq_zero w h hs, labelWeight_eq_zero w hs, sub_zero, abs_zero]
+    · rw [Dlbl_eq_zero w h hs, lblWeight_eq_zero w hs, sub_zero, abs_zero]
       exact hθ
 
 theorem pt_le_of_good (hw : WeightHyp n w b B γ) (h : List (Cell n)) {θ : ℝ}
@@ -145,7 +145,7 @@ end
 
 /-- The drift and increment bounds for the whole tracked family, with a common constant. -/
 theorem pt_drift (b B γ : ℝ) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ (n : ℕ) (w : Fin n → Fin n → ℝ), WeightHyp n w b B γ →
+    ∃ C : ℝ, 1 ≤ C ∧ ∀ (n : ℕ) [LabelRule n] (w : Fin n → Fin n → ℝ), WeightHyp n w b B γ →
       ∀ m : ℕ, m ≤ n → ∀ h : List (Cell n), IsMatching h → h.length + 2 ≤ n →
       ∀ θ : ℝ, 0 ≤ θ → θ ≤ 1 / 2 → Good w h θ → ∀ i : pt_ι n m,
         |∑ e : Cell n, greedyP w h e * (pt_X w m i (e :: h) - pt_X w m i h)| ≤
@@ -163,7 +163,7 @@ theorem pt_drift (b B γ : ℝ) :
   have hCC := mul_nonneg hC₄ hC₀pos
   obtain ⟨C, hCdef⟩ : ∃ C : ℝ, C = 1 + C₁ + C₂ + C₃ + C₄ * C₀ := ⟨_, rfl⟩
   refine ⟨C, by linarith, ?_⟩
-  intro n w hw m hmn h hm hk θ hθ0 hθ hg i
+  intro n _ w hw m hmn h hm hk θ hθ0 hθ hg i
   have hn : 0 < n := by omega
   have hD : (0 : ℝ) < (n : ℝ) - h.length := by
     have h1 : ((h.length + 2 : ℕ) : ℝ) ≤ n := by exact_mod_cast hk
@@ -197,7 +197,7 @@ theorem pt_drift (b B γ : ℝ) :
 
 /-- The tracking lemma applied to the greedy process, with the smallness conditions as
 hypotheses. -/
-theorem pt_apply {b B γ : ℝ} {n : ℕ} (hn : 0 < n) {w : Fin n → Fin n → ℝ}
+theorem pt_apply {b B γ : ℝ} {n : ℕ} [LabelRule n] (hn : 0 < n) {w : Fin n → Fin n → ℝ}
     (hw : WeightHyp n w b B γ) (C : ℝ) (hC : 0 ≤ C)
     (hdr : ∀ h : List (Cell n), IsMatching h → h.length + 2 ≤ n →
       ∀ θ : ℝ, 0 ≤ θ → θ ≤ 1 / 2 → Good w h θ → ∀ i : pt_ι n (mm n),
@@ -591,12 +591,12 @@ theorem pt_eventually (C ε' : ℝ) (hε' : 0 < ε') :
 /-! ### The theorem -/
 
 theorem prob_track (b B γ ε' : ℝ) (hε' : 0 < ε') :
-    ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ (hn : 0 < n) (w : Fin n → Fin n → ℝ), WeightHyp n w b B γ →
+    ∃ N : ℕ, ∀ (n : ℕ) [LabelRule n], N ≤ n → ∀ (hn : 0 < n) (w : Fin n → Fin n → ℝ), WeightHyp n w b B γ →
       (greedy hn w).prob (mm n) []
         {l | ¬TrackOK w (mm n) ((n : ℝ) ^ (-(1 / 4 : ℝ))) ε' l} ≤ 1 / 6 := by
   obtain ⟨C, hC1, hdr⟩ := pt_drift b B γ
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.1 (pt_eventually C ε' hε')
-  refine ⟨N, fun n hNn hn w hw => ?_⟩
+  refine ⟨N, fun n _ hNn hn w hw => ?_⟩
   obtain ⟨ha, hb, hc, hd, he1, he2, hf, hg⟩ := hN n hNn
   obtain ⟨hr, hAΓ, hexp⟩ := pt_numeric hC1 ha hb hc hd hf hg
   have hx : (0 : ℝ) < n := by exact_mod_cast hn

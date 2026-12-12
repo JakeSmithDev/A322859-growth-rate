@@ -2,11 +2,19 @@ import A322859.Lower.Basic
 import A322859.Lower.Process
 
 /-!
-Definitions for the weighted random greedy process (notes, Section 4.1) on the A322859 board.
+Definitions for the weighted random greedy process (notes, Section 4.1).
 
-A *cell* is a pair `(i, j)` (row, column); its *label* is the score `2j - i`.  A history is a
+The process and the whole counting lemma are independent of the particular scoring rule: they
+only use the properties collected in the class `LabelRule n` (an integer label for every cell,
+distinct along every row and along every column, with at most `3n` labels on the `n × n`
+board).  The rules `2 p(i) - i` (A322859) and `p(i) - i` (A099152) are the instances `rule21`
+(`Lower/Counting.lean`) and `rule11` (`Slope1/Lower/Counting.lean`).
+
+A *cell* is a pair `(i, j)` (row, column); its *label* is `lbl (i, j)`.  A history is a
 list of chosen cells, most recent first; `k = h.length` is the number of steps taken.
 
+* `lblWeight w s`: the weight `λ_s = ∑_{lbl (i,j) = s} w_ij` of the label `s`.
+* `lblPerms n`: the permutations `p` whose cells `(i, p i)` have pairwise distinct labels.
 * `rowFree h i`, `colFree h j`, `lblFree h s`: the row / column / label has not been used.
 * `q n k = 1 - k/n` and `ql w s k = 1 - k λ_s / n` (the `q(k)` and `q_s(k)` of the notes).
 * `Y w h e = I_row I_col I_label / (q² q_s)`: the normalised availability of the cell `e`.
@@ -20,36 +28,26 @@ list of chosen cells, most recent first; `k = h.length` is the number of steps t
 
 namespace A322859
 
+/-- A *label rule* on the `n × n` board: an integer label (score) for every cell, such that
+the cells of a row have pairwise distinct labels, the cells of a column have pairwise distinct
+labels, and all labels lie in `[-n, 2n - 1]` (so there are at most `3n`
+of them).  These are the only properties of the scores used by the counting lemma. -/
+class LabelRule (n : ℕ) where
+  /-- The label of the cell `e = (i, j)`. -/
+  lab : Fin n × Fin n → ℤ
+  /-- The labels of the cells of a row are pairwise distinct. -/
+  inj_right : ∀ i : Fin n, Function.Injective fun j : Fin n => lab (i, j)
+  /-- The labels of the cells of a column are pairwise distinct. -/
+  inj_left : ∀ j : Fin n, Function.Injective fun i : Fin n => lab (i, j)
+  /-- All labels lie in `[-n, 2n - 1]`. -/
+  mem_Icc : ∀ e : Fin n × Fin n, lab e ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1)
+
 namespace Greedy
 
 open Finset
 
-/-- The hypotheses of the counting lemma (8) on the weights `w`. -/
-structure WeightHyp (n : ℕ) (w : Fin n → Fin n → ℝ) (b B γ : ℝ) : Prop where
-  b_pos : 0 < b
-  γ_pos : 0 < γ
-  lower : ∀ i j, b / n ≤ w i j
-  upper : ∀ i j, w i j ≤ B / n
-  row : ∀ i, ∑ j, w i j = 1
-  col : ∀ j, ∑ i, w i j = 1
-  cap : ∀ k : ℤ, labelWeight w k ≤ 1 - γ
-
 /-- A cell of the `n × n` board: (row, column). -/
 abbrev Cell (n : ℕ) : Type := Fin n × Fin n
-
-variable {n : ℕ}
-
-/-- The label (score) `2j - i` of the cell `(i, j)`. -/
-def lbl (e : Cell n) : ℤ := 2 * ((e.2 : ℕ) : ℤ) - ((e.1 : ℕ) : ℤ)
-
-/-- The row `i` is not used by the history `h`. -/
-def rowFree (h : List (Cell n)) (i : Fin n) : Prop := ∀ e ∈ h, e.1 ≠ i
-
-/-- The column `j` is not used by the history `h`. -/
-def colFree (h : List (Cell n)) (j : Fin n) : Prop := ∀ e ∈ h, e.2 ≠ j
-
-/-- The label `s` is not used by the history `h`. -/
-def lblFree (h : List (Cell n)) (s : ℤ) : Prop := ∀ e ∈ h, lbl e ≠ s
 
 /-- The indicator of a proposition, as a real number. -/
 noncomputable def ind (p : Prop) : ℝ := by
@@ -66,9 +64,56 @@ theorem ind_of_not {p : Prop} (hp : ¬p) : ind p = 0 := by
 /-- `q(k) = 1 - k/n`. -/
 noncomputable def q (n k : ℕ) : ℝ := 1 - (k : ℝ) / n
 
+/-- The number of cells left unmatched by the greedy phase: `r = ⌈n / log² n⌉`. -/
+noncomputable def rr (n : ℕ) : ℕ := ⌈(n : ℝ) / Real.log n ^ 2⌉₊
+
+/-- The number of greedy steps: `m = n - r`. -/
+noncomputable def mm (n : ℕ) : ℕ := n - rr n
+
+variable {n : ℕ}
+
+/-- The row `i` is not used by the history `h`. -/
+def rowFree (h : List (Cell n)) (i : Fin n) : Prop := ∀ e ∈ h, e.1 ≠ i
+
+/-- The column `j` is not used by the history `h`. -/
+def colFree (h : List (Cell n)) (j : Fin n) : Prop := ∀ e ∈ h, e.2 ≠ j
+
+variable [LabelRule n]
+
+/-- The label (score) of the cell `e`, given by the label rule. -/
+def lbl (e : Cell n) : ℤ := LabelRule.lab e
+
+/-- The weight of the label `k` under a matrix `p`: the sum of `p i j` over the cells with
+label `k`. -/
+noncomputable def lblWeight (p : Fin n → Fin n → ℝ) (k : ℤ) : ℝ :=
+  ∑ i : Fin n, ∑ j : Fin n, if lbl (i, j) = k then p i j else 0
+
+/-- The finite set of permutations `p` of `Fin n` whose cells `(i, p i)` have pairwise distinct
+labels. -/
+noncomputable def lblPerms (n : ℕ) [LabelRule n] : Finset (Equiv.Perm (Fin n)) :=
+  open Classical in Finset.univ.filter fun p => Function.Injective fun i : Fin n => lbl (i, p i)
+
+theorem mem_lblPerms {p : Equiv.Perm (Fin n)} :
+    p ∈ lblPerms n ↔ Function.Injective fun i : Fin n => lbl (i, p i) := by
+  classical
+  simp [lblPerms]
+
+/-- The hypotheses of the counting lemma (8) on the weights `w`. -/
+structure WeightHyp (n : ℕ) [LabelRule n] (w : Fin n → Fin n → ℝ) (b B γ : ℝ) : Prop where
+  b_pos : 0 < b
+  γ_pos : 0 < γ
+  lower : ∀ i j, b / n ≤ w i j
+  upper : ∀ i j, w i j ≤ B / n
+  row : ∀ i, ∑ j, w i j = 1
+  col : ∀ j, ∑ i, w i j = 1
+  cap : ∀ k : ℤ, lblWeight w k ≤ 1 - γ
+
+/-- The label `s` is not used by the history `h`. -/
+def lblFree (h : List (Cell n)) (s : ℤ) : Prop := ∀ e ∈ h, lbl e ≠ s
+
 /-- `q_s(k) = 1 - k λ_s / n`, where `λ_s` is the weight of the label `s`. -/
 noncomputable def ql (w : Fin n → Fin n → ℝ) (s : ℤ) (k : ℕ) : ℝ :=
-  1 - (k : ℝ) * labelWeight w s / n
+  1 - (k : ℝ) * lblWeight w s / n
 
 /-- `Y_e(h)`: the availability indicator of the cell `e`, divided by `q(k)² q_s(k)`. -/
 noncomputable def Y (w : Fin n → Fin n → ℝ) (h : List (Cell n)) (e : Cell n) : ℝ :=
@@ -103,7 +148,7 @@ noncomputable def Wc (w : Fin n → Fin n → ℝ) (c : Cell n → ℝ) (h : Lis
 for labels). -/
 def Good (w : Fin n → Fin n → ℝ) (h : List (Cell n)) (θ : ℝ) : Prop :=
   (∀ i, |Drow w h i - 1| ≤ θ) ∧ (∀ j, |Dcol w h j - 1| ≤ θ) ∧
-    ∀ s : ℤ, |Dlbl w h s - labelWeight w s| ≤ θ
+    ∀ s : ℤ, |Dlbl w h s - lblWeight w s| ≤ θ
 
 /-- The history is a partial matching: its cells use pairwise distinct rows, columns and
 labels. -/
@@ -167,12 +212,6 @@ def IsCand (h : List (Cell n)) (i j : Fin n) (e : Cell n) : Prop :=
 /-- The number of candidates for the pair `(i, j)` among the cells of `h`. -/
 noncomputable def candCount (h : List (Cell n)) (i j : Fin n) : ℕ := by
   classical exact (h.toFinset.filter fun e => IsCand h i j e).card
-
-/-- The number of cells left unmatched by the greedy phase: `r = ⌈n / log² n⌉`. -/
-noncomputable def rr (n : ℕ) : ℕ := ⌈(n : ℝ) / Real.log n ^ 2⌉₊
-
-/-- The number of greedy steps: `m = n - r`. -/
-noncomputable def mm (n : ℕ) : ℕ := n - rr n
 
 /-- The array `c^{(k)}_e = log (n w_e) - log q_{σ(e)}(k)` of Section 5.2. -/
 noncomputable def cfun (w : Fin n → Fin n → ℝ) (k : ℕ) (e : Cell n) : ℝ :=

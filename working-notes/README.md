@@ -13,7 +13,7 @@ This folder is a snapshot, taken on 12 December 2026 at about 08:27 EST, of the 
 ## What has been checked, and where
 
 - An earlier version of notes `01` to `06` (the exponential growth rate for the scoring rule 2p(i) - i) was reviewed by two independent AI referees and formalized in Lean. The checked versions, the paper built from them, the referee reports and the Lean proof are in the top-level folders of this repository (`paper/`, `notes/`, `reviews/`, `lean/`). The copies of `01` to `06` in this folder are later revisions and have not been re-checked.
-- Section 13.1 of `research/13-slopes.md` (the growth rate for general scoring rules u p(i) - v i, including the semi-queens case p(i) - i, OEIS A099152) was under independent review at the time of the snapshot. Update, later on 12 December 2026: two AI referees reported no mathematical error; the reviewed material and their reports are in the top-level folder `slopes/`. It is not machine-checked.
+- Section 13.1 of `research/13-slopes.md` (the growth rate for general scoring rules u p(i) - v i, including the semi-queens case p(i) - i, OEIS A099152) was under independent review at the time of the snapshot. Update, later on 12 December 2026: two AI referees reported no mathematical error; the reviewed material and their reports are in the top-level folder `slopes/`. The case p(i) - i has since been formalized in Lean (`lean/`); the statement for general u, v is not machine-checked.
 - Everything else is unreviewed.
 
 ## Main claims made in the notes (all unverified unless listed above)

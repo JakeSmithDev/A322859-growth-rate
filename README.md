@@ -12,7 +12,7 @@ exists, a description of rho as the value of an explicit optimisation problem, a
 
 The paper is [paper/A322859-growth-rate.md](paper/A322859-growth-rate.md).
 
-**Extension (12 December 2026).** The same theorem is claimed for every scoring rule u p(i) - v i, including p(i) - i ([OEIS A099152](https://oeis.org/A099152), semi-queens on an ordinary board), where the rate is 0.655453185868347409... Two AI referees found no error in this extension, but it is not machine-checked and has a weaker status than the main result. See [slopes/](slopes/README.md).
+**Extension (12 December 2026).** The same theorem is claimed for every scoring rule u p(i) - v i, including p(i) - i ([OEIS A099152](https://oeis.org/A099152), semi-queens on an ordinary board), where the rate is 0.655453185868347409... Two AI referees found no error in this extension. The case p(i) - i is also formalized in Lean (`main_theorem11`); the statement for general u, v is not machine-checked. See [slopes/](slopes/README.md).
 
 **Archived copies.** Each tagged release of this repository is archived at Zenodo. All versions: [doi:10.5281/zenodo.25126322](https://doi.org/10.5281/zenodo.25126322). Release v1.0.0 (12 December 2026): [doi:10.5281/zenodo.25126323](https://doi.org/10.5281/zenodo.25126323).
 
@@ -49,9 +49,9 @@ Not claimed:
 | `certificate/data/rerun-output.txt` | Output of an independent re-run of the verifier. |
 | `certificate/data/spectral.txt` | Output of the floating-point solver. |
 | `reviews/` | The two AI referee reports. |
-| `lean/` | The Lean 4 formalization of the main theorem (about 15,000 lines). Start with `lean/STATEMENT.md`. Build with `lake build` inside `lean/` (Lean 4.36.0, Mathlib v4.36.0). |
+| `lean/` | The Lean 4 formalization of the main theorem and of the same theorem for p(i) - i (about 21,000 lines). Start with `lean/STATEMENT.md`. Build with `lake build` inside `lean/` (Lean 4.36.0, Mathlib v4.36.0). |
 | `counts/recount.js` | An independently written program that recomputes a(0), ..., a(22) (Node.js). |
-| `slopes/` | Extension to general scoring rules u p(i) - v i, including OEIS A099152: statement, proof notes, certificate and two AI referee reports. Not machine-checked. Start with `slopes/README.md`. |
+| `slopes/` | Extension to general scoring rules u p(i) - v i, including OEIS A099152: statement, proof notes, certificate and two AI referee reports. Only the case p(i) - i is machine-checked. Start with `slopes/README.md`. |
 | `working-notes/` | Dated snapshot of raw, unverified AI output with further claims. See the last section below. |
 
 ## Checking the certificate yourself

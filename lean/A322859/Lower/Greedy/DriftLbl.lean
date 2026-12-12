@@ -19,7 +19,7 @@ namespace Greedy
 
 open Finset
 
-variable {n : ℕ}
+variable {n : ℕ} [LabelRule n]
 
 /-! ### Indicators -/
 
@@ -35,6 +35,7 @@ theorem dlbl_ind_ne {α : Type*} (a i : α) : ind (a ≠ i) = 1 - ind (a = i) :=
   · rw [ind_of hai, ind_of_not (fun h => h hai), sub_self]
   · rw [ind_of_not hai, ind_of hai, sub_zero]
 
+omit [LabelRule n] in
 theorem dlbl_sum_mul_ind_right (a : Fin n) (f : Fin n → ℝ) :
     ∑ i : Fin n, f i * ind (a = i) = f a := by
   rw [Finset.sum_eq_single a]
@@ -44,6 +45,7 @@ theorem dlbl_sum_mul_ind_right (a : Fin n) (f : Fin n → ℝ) :
   · intro ha
     exact absurd (Finset.mem_univ a) ha
 
+omit [LabelRule n] in
 theorem dlbl_sum_mul_ind_left (a : Fin n) (f : Fin n → ℝ) :
     ∑ i : Fin n, f i * ind (i = a) = f a := by
   rw [Finset.sum_eq_single a]
@@ -57,11 +59,13 @@ theorem dlbl_ind_mul_le_one (p r : Prop) : ind p * ind r ≤ 1 := by
   have h := mul_le_mul (basic_ind_le_one p) (basic_ind_le_one r) (basic_ind_nonneg r) zero_le_one
   rwa [one_mul] at h
 
+omit [LabelRule n] in
 theorem dlbl_ind_rowFree_cons (e : Cell n) (h : List (Cell n)) (i : Fin n) :
     ind (rowFree (e :: h) i) = ind (e.1 ≠ i) * ind (rowFree h i) := by
   rw [← dlbl_ind_and]
   exact congrArg ind (propext (rowFree_cons e h i))
 
+omit [LabelRule n] in
 theorem dlbl_ind_colFree_cons (e : Cell n) (h : List (Cell n)) (j : Fin n) :
     ind (colFree (e :: h) j) = ind (e.2 ≠ j) * ind (colFree h j) := by
   rw [← dlbl_ind_and]
@@ -186,6 +190,7 @@ theorem dlbl_Dlbl_cons (w : Fin n → Fin n → ℝ) {h : List (Cell n)} (hk : h
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun j _ => dlbl_T_cons w hk s e i j
 
+omit [LabelRule n] in
 /-- The factor `κ = (q(k)/q(k+1))² = N²/(N-1)²` with `N = n - k`. -/
 theorem dlbl_kappa_eq {h : List (Cell n)} (hk : h.length + 2 ≤ n) :
     (q n h.length / q n (h.length + 1)) ^ 2 * ((n : ℝ) - h.length - 1) ^ 2 =
@@ -225,6 +230,7 @@ theorem dlbl_kappa {N κ : ℝ} (hN : 2 ≤ N) (hκ : κ * (N - 1) ^ 2 = N ^ 2) 
 
 /-! ### Sums over the next cell -/
 
+omit [LabelRule n] in
 /-- The probability that the next cell avoids both the row `i` and the column `j`. -/
 theorem dlbl_prob_avoid (p : Cell n → ℝ) (hp : ∑ e : Cell n, p e = 1) (i j : Fin n) :
     ∑ e : Cell n, p e * (ind (e.1 ≠ i) * ind (e.2 ≠ j)) =
@@ -257,6 +263,7 @@ theorem dlbl_prob_avoid (p : Cell n → ℝ) (hp : ∑ e : Cell n, p e = 1) (i j
         rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_sub_distrib, hp, h1, h2,
           h3]
 
+omit [LabelRule n] in
 /-- Exchanging the sum over the next cell with the sum over the terms of `Dlbl`. -/
 theorem dlbl_exchange (p : Cell n → ℝ) (hp : ∑ e : Cell n, p e = 1) (T : Fin n → Fin n → ℝ)
     (κ : ℝ) :
@@ -297,6 +304,7 @@ theorem dlbl_exchange (p : Cell n → ℝ) (hp : ∑ e : Cell n, p e = 1) (T : F
 
 /-! ### The increment -/
 
+omit [LabelRule n] in
 theorem dlbl_incr_aux (T : Fin n → Fin n → ℝ) (M κ : ℝ) (hT0 : ∀ i j, 0 ≤ T i j) (hκ : 1 ≤ κ)
     (hrow : ∀ i, ∑ j : Fin n, T i j ≤ M) (hcol : ∀ j, ∑ i : Fin n, T i j ≤ M) (a c : Fin n) :
     |κ * (∑ i : Fin n, ∑ j : Fin n, T i j * (ind (a ≠ i) * ind (c ≠ j)))
@@ -410,7 +418,7 @@ theorem dlbl_final_incr {N nn B κ D : ℝ} (hN : 2 ≤ N) (hNn : N ≤ nn) (hB 
 /-! ### The theorem -/
 
 theorem drift_Dlbl (b B γ : ℝ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) (w : Fin n → Fin n → ℝ), WeightHyp n w b B γ →
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) [LabelRule n] (w : Fin n → Fin n → ℝ), WeightHyp n w b B γ →
       ∀ h : List (Cell n), IsMatching h → h.length + 2 ≤ n →
       ∀ θ : ℝ, θ ≤ 1 / 2 → Good w h θ → ∀ s : ℤ,
         |∑ e : Cell n, greedyP w h e * (Dlbl w (e :: h) s - Dlbl w h s)| ≤
@@ -418,7 +426,7 @@ theorem drift_Dlbl (b B γ : ℝ) :
           ∀ e : Cell n, 0 < greedyP w h e →
             |Dlbl w (e :: h) s - Dlbl w h s| ≤ C * n / ((n : ℝ) - h.length) ^ 2 := by
   refine ⟨60 + 12 * |B|, by positivity, ?_⟩
-  intro n w hw h hm hk θ hθ hg s
+  intro n _ w hw h hm hk θ hθ hg s
   have hn : 0 < n := by omega
   have hk' : h.length < n := by omega
   have hk1 : h.length + 1 < n := by omega
@@ -440,7 +448,7 @@ theorem drift_Dlbl (b B γ : ℝ) :
     Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ => dlbl_T_nonneg hw h s i j
   have hD1 : Dlbl w h s ≤ 3 / 2 := by
     have h1 := (abs_le.mp (hg.2.2 s)).2
-    have h2 := hw.labelWeight_le_one s
+    have h2 := hw.lblWeight_le_one s
     linarith
   constructor
   · have hp := greedyP_sum_one hn w h

@@ -20,7 +20,7 @@ namespace Greedy
 
 open Finset
 
-variable {n : ℕ} {w : Fin n → Fin n → ℝ} {b B γ : ℝ}
+variable {n : ℕ} [LabelRule n] {w : Fin n → Fin n → ℝ} {b B γ : ℝ}
 
 /-! ### Indicators -/
 
@@ -46,6 +46,7 @@ theorem dw_ind_comm {α : Type*} (a a' : α) : ind (a = a') = ind (a' = a) := by
   · rw [ind_of h, ind_of h.symm]
   · rw [ind_of_not h, ind_of_not (fun h' => h h'.symm)]
 
+omit [LabelRule n] in
 /-- A sum against the indicator of a row is the sum over the row. -/
 theorem dw_sum_ind_row (F : Cell n → ℝ) (i : Fin n) :
     ∑ f : Cell n, F f * ind (f.1 = i) = ∑ j : Fin n, F (i, j) := by
@@ -61,6 +62,7 @@ theorem dw_sum_ind_row (F : Cell n → ℝ) (i : Fin n) :
   · intro hi
     exact absurd (Finset.mem_univ i) hi
 
+omit [LabelRule n] in
 /-- A sum against the indicator of a column is the sum over the column. -/
 theorem dw_sum_ind_col (F : Cell n → ℝ) (j : Fin n) :
     ∑ f : Cell n, F f * ind (f.2 = j) = ∑ i : Fin n, F (i, j) := by
@@ -85,6 +87,7 @@ theorem dw_sum_ind_lbl (F : Cell n → ℝ) (s : ℤ) :
   · rw [ind_of_not hs, mul_zero]
     simp only [hs, ↓reduceIte]
 
+omit [LabelRule n] in
 theorem dw_sum_ind_eq (F : Cell n → ℝ) (f₀ : Cell n) :
     ∑ f : Cell n, F f * ind (f = f₀) = F f₀ := by
   rw [Finset.sum_eq_single f₀]
@@ -216,10 +219,10 @@ theorem dw_Y_cons (hw : WeightHyp n w b B γ) {h : List (Cell n)} (hk : h.length
 /-- The parameter `β_s = λ_s / (n q_s)` lies in `[0, 1/(n-k)]`, and
 `κ = 1 / ((1 - 1/(n-k))² (1 - β_s))`. -/
 theorem dw_kap_spec (hw : WeightHyp n w b B γ) {k : ℕ} (hk : k + 2 ≤ n) (s : ℤ) :
-    0 ≤ labelWeight w s / ((n : ℝ) * ql w s k) ∧
-      labelWeight w s / ((n : ℝ) * ql w s k) ≤ 1 / ((n : ℝ) - k) ∧
+    0 ≤ lblWeight w s / ((n : ℝ) * ql w s k) ∧
+      lblWeight w s / ((n : ℝ) * ql w s k) ≤ 1 / ((n : ℝ) - k) ∧
       dw_kap w k s *
-        ((1 - 1 / ((n : ℝ) - k)) ^ 2 * (1 - labelWeight w s / ((n : ℝ) * ql w s k))) = 1 := by
+        ((1 - 1 / ((n : ℝ) - k)) ^ 2 * (1 - lblWeight w s / ((n : ℝ) * ql w s k))) = 1 := by
   have hn : 0 < n := by omega
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hn0 : (n : ℝ) ≠ 0 := hn'.ne'
@@ -238,8 +241,8 @@ theorem dw_kap_spec (hw : WeightHyp n w b B γ) {k : ℕ} (hk : k + 2 ≤ n) (s 
   have hqn : (n : ℝ) * q n k = (n : ℝ) - k := by
     rw [q_eq hn]
     field_simp
-  have hl0 := hw.labelWeight_nonneg s
-  have hl1 := hw.labelWeight_le_one s
+  have hl0 := hw.lblWeight_nonneg s
+  have hl1 := hw.lblWeight_le_one s
   refine ⟨div_nonneg hl0 (mul_pos hn' hs).le, ?_, ?_⟩
   · rw [div_le_div_iff₀ (mul_pos hn' hs) hN0]
     have h1 : (n : ℝ) * q n k ≤ (n : ℝ) * ql w s k := mul_le_mul_of_nonneg_left hqs hn'.le
@@ -249,8 +252,8 @@ theorem dw_kap_spec (hw : WeightHyp n w b B γ) {k : ℕ} (hk : k + 2 ≤ n) (s 
       push_cast
       field_simp
       ring
-    have e2 : 1 - labelWeight w s / ((n : ℝ) * ql w s k) = ql w s (k + 1) / ql w s k := by
-      have h1 : ql w s (k + 1) = ql w s k - labelWeight w s / n := by
+    have e2 : 1 - lblWeight w s / ((n : ℝ) * ql w s k) = ql w s (k + 1) / ql w s k := by
+      have h1 : ql w s (k + 1) = ql w s k - lblWeight w s / n := by
         unfold ql
         push_cast
         ring
@@ -391,7 +394,7 @@ theorem dw_incr (hw : WeightHyp n w b B γ) (c : Cell n → ℝ) (C₀ : ℝ) (h
     dw_real_mass (dw_ind_cases _) (hg.2.1 e.2) hθ le_rfl hq le_rfl
   have hLm : ind (lblFree h (lbl e)) * Dlbl w h (lbl e) / ql w (lbl e) h.length ≤
       3 / 2 / q n h.length :=
-    dw_real_mass (dw_ind_cases _) (hg.2.2 (lbl e)) hθ (hw.labelWeight_le_one _) hq
+    dw_real_mass (dw_ind_cases _) (hg.2.2 (lbl e)) hθ (hw.lblWeight_le_one _) hq
       (q_le_ql hw _ _)
   have hsumeq : ∑ f : Cell n, C₀ * (24 * (1 / ((n : ℝ) - h.length)) * (w f.1 f.2 * Y w h f)
           + w f.1 f.2 * Y w h f * ind (f.1 = e.1) + w f.1 f.2 * Y w h f * ind (f.2 = e.2)
@@ -517,7 +520,7 @@ theorem dw_drift (hw : WeightHyp n w b B γ) (c : Cell n → ℝ) (C₀ : ℝ) (
       have hL := taken_lbl hw hm hk hθ hg (lbl f) hf.2.2
       have hqs : q n h.length ≤ ql w (lbl f) h.length := q_le_ql hw _ _
       have hL' : |∑ e : Cell n, (if lbl e = lbl f then greedyP w h e else 0)
-          - labelWeight w (lbl f) / ((n : ℝ) * ql w (lbl f) h.length)| ≤
+          - lblWeight w (lbl f) / ((n : ℝ) * ql w (lbl f) h.length)| ≤
           4 * θ / ((n : ℝ) - h.length) := by
         refine hL.trans (div_le_div_of_nonneg_left (by linarith) hN0 ?_)
         rw [← hqn]
@@ -563,7 +566,7 @@ theorem dw_drift (hw : WeightHyp n w b B γ) (c : Cell n → ℝ) (C₀ : ℝ) (
 /-! ### The theorem -/
 
 theorem drift_Wc (b B γ : ℝ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) (w : Fin n → Fin n → ℝ), WeightHyp n w b B γ →
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) [LabelRule n] (w : Fin n → Fin n → ℝ), WeightHyp n w b B γ →
       ∀ (c : Cell n → ℝ) (C₀ : ℝ), (∀ e, |c e| ≤ C₀) →
       ∀ h : List (Cell n), IsMatching h → h.length + 2 ≤ n →
       ∀ θ : ℝ, θ ≤ 1 / 2 → Good w h θ →
@@ -572,7 +575,7 @@ theorem drift_Wc (b B γ : ℝ) :
           ∀ e : Cell n, 0 < greedyP w h e →
             |Wc w c (e :: h) - Wc w c h| ≤ C * C₀ * n / ((n : ℝ) - h.length) ^ 2 := by
   refine ⟨200 + 50 * |B|, by positivity, ?_⟩
-  intro n w hw c C₀ hc h hm hk θ hθ hg
+  intro n _ w hw c C₀ hc h hm hk θ hθ hg
   have hn : 0 < n := by omega
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hkR : (h.length : ℝ) + 2 ≤ n := by exact_mod_cast hk

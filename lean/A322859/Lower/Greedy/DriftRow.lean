@@ -21,7 +21,7 @@ open Finset
 
 section DrowHelpers
 
-variable {n : ℕ} {w : Fin n → Fin n → ℝ} {b B γ : ℝ}
+variable {n : ℕ} [LabelRule n] {w : Fin n → Fin n → ℝ} {b B γ : ℝ}
 
 /-! ### Indicators -/
 
@@ -34,6 +34,7 @@ theorem drow_ind_and (p q : Prop) : ind (p ∧ q) = ind p * ind q := by
 
 /-! ### One more step: `q` and `q_s` -/
 
+omit [LabelRule n] in
 theorem drow_q_succ {k : ℕ} (hk : k < n) :
     q n (k + 1) = q n k * (1 - 1 / ((n : ℝ) - k)) := by
   have hk' : (k : ℝ) < n := by exact_mod_cast hk
@@ -48,15 +49,16 @@ theorem drow_q_succ {k : ℕ} (hk : k < n) :
 
 theorem drow_ql_succ (w : Fin n → Fin n → ℝ) (s : ℤ) (k : ℕ) (hn : 0 < n)
     (hql : ql w s k ≠ 0) :
-    ql w s (k + 1) = ql w s k * (1 - labelWeight w s / ((n : ℝ) * ql w s k)) := by
+    ql w s (k + 1) = ql w s k * (1 - lblWeight w s / ((n : ℝ) * ql w s k)) := by
   have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
-  have h1 : ql w s (k + 1) = ql w s k - labelWeight w s / n := by
+  have h1 : ql w s (k + 1) = ql w s k - lblWeight w s / n := by
     unfold ql
     push_cast
     ring
   rw [h1]
   field_simp
 
+omit [LabelRule n] in
 /-- `n q = n - k`. -/
 theorem drow_n_mul_q (hn : 0 < n) (k : ℕ) : (n : ℝ) * q n k = (n : ℝ) - k := by
   have hn' : (n : ℝ) ≠ 0 := by exact_mod_cast hn.ne'
@@ -71,15 +73,15 @@ theorem drow_n_mul_ql_ge (hw : WeightHyp n w b B γ) (hn : 0 < n) (s : ℤ) (k :
 
 /-- `β_s = λ_s / (n q_s) ∈ [0, 1/(n-k)]`. -/
 theorem drow_beta_bounds (hw : WeightHyp n w b B γ) {k : ℕ} (hk : k < n) (s : ℤ) :
-    0 ≤ labelWeight w s / ((n : ℝ) * ql w s k) ∧
-      labelWeight w s / ((n : ℝ) * ql w s k) ≤ 1 / ((n : ℝ) - k) := by
+    0 ≤ lblWeight w s / ((n : ℝ) * ql w s k) ∧
+      lblWeight w s / ((n : ℝ) * ql w s k) ≤ 1 / ((n : ℝ) - k) := by
   have hn : 0 < n := by omega
   have hk' : (k : ℝ) < n := by exact_mod_cast hk
   have hN : (0 : ℝ) < (n : ℝ) - k := by linarith
   have h1 := drow_n_mul_ql_ge hw hn s k
   have h2 : (0 : ℝ) < (n : ℝ) * ql w s k := lt_of_lt_of_le hN h1
-  exact ⟨div_nonneg (hw.labelWeight_nonneg s) h2.le,
-    div_le_div₀ zero_le_one (hw.labelWeight_le_one s) hN h1⟩
+  exact ⟨div_nonneg (hw.lblWeight_nonneg s) h2.le,
+    div_le_div₀ zero_le_one (hw.lblWeight_le_one s) hN h1⟩
 
 /-! ### The terms of `Drow` and their change in one step -/
 
@@ -90,7 +92,7 @@ noncomputable def drow_T (w : Fin n → Fin n → ℝ) (h : List (Cell n)) (i j 
 
 /-- The factor `κ = 1 / ((1 - β)(1 - β_s))` by which a surviving term grows. -/
 noncomputable def drow_kap (w : Fin n → Fin n → ℝ) (k : ℕ) (s : ℤ) : ℝ :=
-  1 / ((1 - 1 / ((n : ℝ) - k)) * (1 - labelWeight w s / ((n : ℝ) * ql w s k)))
+  1 / ((1 - 1 / ((n : ℝ) - k)) * (1 - lblWeight w s / ((n : ℝ) * ql w s k)))
 
 theorem drow_Drow_eq (w : Fin n → Fin n → ℝ) (h : List (Cell n)) (i : Fin n) :
     Drow w h i = ∑ j : Fin n, drow_T w h i j :=
@@ -162,7 +164,7 @@ theorem drow_step (hw : WeightHyp n w b B γ) {h : List (Cell n)} (hk : h.length
   have hden : q n (h.length + 1) * ql w (lbl (i, j)) (h.length + 1) =
       q n h.length * ql w (lbl (i, j)) h.length *
         ((1 - 1 / ((n : ℝ) - h.length)) *
-          (1 - labelWeight w (lbl (i, j)) / ((n : ℝ) * ql w (lbl (i, j)) h.length))) := by
+          (1 - lblWeight w (lbl (i, j)) / ((n : ℝ) * ql w (lbl (i, j)) h.length))) := by
     rw [drow_q_succ hk', drow_ql_succ w _ _ hn hqs.ne']
     ring
   have gen : ∀ x I1 I2 I3 I4 A D : ℝ,
@@ -212,7 +214,7 @@ theorem drow_kap_aux {N βs : ℝ} (hN : 2 ≤ N) (h0 : 0 ≤ βs) (h1 : βs ≤
 /-- `κ (1-β)(1-β_s) = 1`, `1 ≤ κ ≤ 4` and `κ - 1 ≤ 8/(n-k)`. -/
 theorem drow_kap_bounds (hw : WeightHyp n w b B γ) {k : ℕ} (hk : k + 2 ≤ n) (s : ℤ) :
     drow_kap w k s *
-        ((1 - 1 / ((n : ℝ) - k)) * (1 - labelWeight w s / ((n : ℝ) * ql w s k))) = 1 ∧
+        ((1 - 1 / ((n : ℝ) - k)) * (1 - lblWeight w s / ((n : ℝ) * ql w s k))) = 1 ∧
       1 ≤ drow_kap w k s ∧ drow_kap w k s ≤ 4 ∧ drow_kap w k s - 1 ≤ 8 / ((n : ℝ) - k) := by
   have hk' : k < n := by omega
   have hkn : ((k + 2 : ℕ) : ℝ) ≤ n := by exact_mod_cast hk
@@ -279,6 +281,7 @@ theorem drow_incr_term {T κ N : ℝ} (hT : 0 ≤ T) (hκ1 : 1 ≤ κ) (hκ8 : �
         linarith
       · exact mul_le_mul_of_nonneg_left hκ8 hT
 
+omit [LabelRule n] in
 /-- A sum in which at most one term survives is bounded by a bound for the single terms. -/
 theorem drow_sum_single_le {f : Fin n → ℝ} {M : ℝ} (hM : 0 ≤ M) (hf : ∀ j, f j ≤ M)
     (p : Fin n → Prop) (hp : ∀ j j', p j → p j' → j = j') :
@@ -473,7 +476,7 @@ theorem drow_drift_bound (hw : WeightHyp n w b B γ) {h : List (Cell n)} (hm : I
       have hnql := drow_n_mul_ql_ge hw hn (lbl (i, j)) h.length
       have ha := taken_col hw hm hk hθ hg j hf.1
       have ha' : |∑ e : Cell n, (if lbl e = lbl (i, j) then greedyP w h e else 0)
-          - labelWeight w (lbl (i, j)) / ((n : ℝ) * ql w (lbl (i, j)) h.length)| ≤
+          - lblWeight w (lbl (i, j)) / ((n : ℝ) * ql w (lbl (i, j)) h.length)| ≤
           4 * θ / ((n : ℝ) - h.length) :=
         (taken_lbl hw hm hk hθ hg (lbl (i, j)) hf.2).trans
           (div_le_div_of_nonneg_left (by positivity) hNpos hnql)
@@ -503,7 +506,7 @@ theorem drow_drift_bound (hw : WeightHyp n w b B γ) {h : List (Cell n)} (hm : I
 end DrowHelpers
 
 theorem drift_Drow (b B γ : ℝ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) (w : Fin n → Fin n → ℝ), WeightHyp n w b B γ →
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ (n : ℕ) [LabelRule n] (w : Fin n → Fin n → ℝ), WeightHyp n w b B γ →
       ∀ h : List (Cell n), IsMatching h → h.length + 2 ≤ n →
       ∀ θ : ℝ, θ ≤ 1 / 2 → Good w h θ → ∀ i : Fin n,
         |∑ e : Cell n, greedyP w h e * (Drow w (e :: h) i - Drow w h i)| ≤
@@ -511,7 +514,7 @@ theorem drift_Drow (b B γ : ℝ) :
           ∀ e : Cell n, 0 < greedyP w h e →
             |Drow w (e :: h) i - Drow w h i| ≤ C * n / ((n : ℝ) - h.length) ^ 2 := by
   refine ⟨60 + 12 * |B|, by positivity, ?_⟩
-  intro n w hw h hm hk θ hθ hg i
+  intro n _ w hw h hm hk θ hθ hg i
   have hn : 0 < n := by omega
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hkn : ((h.length + 2 : ℕ) : ℝ) ≤ n := by exact_mod_cast hk

@@ -9,7 +9,7 @@ This folder extends the result of the main paper from the scoring rule 2p(i) - i
 - **The proof and the computations were produced with AI systems** (OpenAI ChatGPT and Anthropic Claude), working for Jacob Oakwood.
 - **No human specialist has read the argument.** Treat it as an unrefereed announcement with supporting material, not as a paper.
 - **Two independent AI referees, each instructed to look for errors, reported no mathematical error** in the theorem, in the special step needed for p(i) - i, or in the numerical interval for that case. Both verdicts are "pass with fixes". Their reports are in [reviews/](reviews/). The fixes are listed under "Known gaps" below.
-- **This extension is not machine-checked.** The Lean formalization in this repository covers only the rule 2p(i) - i. A Lean extension to p(i) - i is in progress and nothing about it is claimed here.
+- **The case p(i) - i is formalized in Lean 4 with Mathlib** (added later on 12 December 2026): `main_theorem11` in [../lean/](../lean/) compiles with no `sorry` and depends only on the three standard axioms. The formalization was written by AI systems; a human should compare the Lean statement with the one below ([../lean/STATEMENT.md](../lean/STATEMENT.md), section "Slope 1"). What Lean does not cover: the statement for general (u, v), and the numerical values, which for this case are formalized only as far as -1/2 <= V_{1,1} <= -0.4085.
 - **Novelty has not been established.** A short web search found no published value of the constant for A099152, and the OEIS entry states no asymptotic. That is not a literature review.
 - Corrections are welcome: please open an issue.
 
@@ -99,7 +99,7 @@ With P_n = a(n)/n! from the 23 published terms, the two-step ratio sqrt(P_n / P_
 
 1. **Presentation.** Section 13.1 is a list of changes to another proof. Several routine restatements are left to the reader (the constants after mixing with g_0, the existence of a valid permutation, a lower-order error term for the auxiliary rows). The referees checked each one and list them. A self-contained write-up of the p(i) - i case has not been written.
 2. **Material given to the referees.** The copy handed to the referees left out two helper modules of the checker (`certify.py`, `edge.py`) and the note containing an identity the error bound relies on (`notes/06b-corner.md`, equation (21a)). That was an omission in the hand-off, not in the original material, and the files are included here. Both referees worked around it independently: each re-derived the identity and proved it, and each wrote a separate checker. `certificate/data/rerun-output.txt` is the output of a later re-run with the complete file set; it equals the recorded output.
-3. **No machine check** of anything specific to this extension, and no human referee.
+3. **No machine check** of the statement for general (u, v) or of any numerical value beyond the coarse bounds above, and no human referee. Only the limit statement for p(i) - i (and for 2p(i) - i) is formalized.
 
 ## Contents
 

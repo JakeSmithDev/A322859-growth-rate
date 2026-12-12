@@ -6,4 +6,12 @@ import A322859.Value.Dual
 import A322859.UpperBound
 import A322859.LowerBound
 import A322859.Statement
+import A322859.Slope1.Defs
+import A322859.Slope1.Values
+import A322859.Slope1.WellPosed
+import A322859.Slope1.Value.Uniform
+import A322859.Slope1.Value.Dual
+import A322859.Slope1.UpperBound
+import A322859.Slope1.LowerBound
+import A322859.Slope1.Statement
 import A322859.Audit

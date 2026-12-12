@@ -21,7 +21,7 @@ open Finset
 
 section
 
-variable {n : ℕ} {w : Fin n → Fin n → ℝ} {b B γ : ℝ}
+variable {n : ℕ} [LabelRule n] {w : Fin n → Fin n → ℝ} {b B γ : ℝ}
 
 /-! ### Bounds on `cfun` -/
 
@@ -367,7 +367,7 @@ end
 /-! ### Assembly -/
 
 theorem prob_pathsum (b B γ ε : ℝ) (hε : 0 < ε) :
-    ∃ ε' : ℝ, 0 < ε' ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+    ∃ ε' : ℝ, 0 < ε' ∧ ∃ N : ℕ, ∀ (n : ℕ) [LabelRule n], N ≤ n →
       ∀ (hn : 0 < n) (w : Fin n → Fin n → ℝ), WeightHyp n w b B γ →
       (greedy hn w).prob (mm n) []
         {l | TrackOK w (mm n) ((n : ℝ) ^ (-(1 / 4 : ℝ))) ε' l ∧
@@ -382,7 +382,7 @@ theorem prob_pathsum (b B γ ε : ℝ) (hε : 0 < ε) :
     positivity
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp
     ((ps_eventually_theta hδ).and (ps_eventually_exp hc))
-  refine ⟨N, fun n hNn hn w hw => ?_⟩
+  refine ⟨N, fun n _ hNn hn w hw => ?_⟩
   obtain ⟨h1, h2⟩ := hN n hNn
   have hθ0 : 0 ≤ (n : ℝ) ^ (-(1 / 4 : ℝ)) := Real.rpow_nonneg (Nat.cast_nonneg n) _
   have h3 := h1.trans (min_le_right _ _)

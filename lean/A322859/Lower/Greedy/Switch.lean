@@ -28,17 +28,15 @@ namespace Greedy
 
 open Finset
 
-variable {n : ℕ}
+variable {n : ℕ} [LabelRule n]
 
 /-! ### Labels -/
 
-theorem sw_lbl_col_inj {i x y : Fin n} (h : lbl (i, x) = lbl (i, y)) : x = y := by
-  simp only [lbl] at h
-  exact Fin.ext (by omega)
+theorem sw_lbl_col_inj {i x y : Fin n} (h : lbl (i, x) = lbl (i, y)) : x = y :=
+  LabelRule.inj_right i h
 
-theorem sw_lbl_row_inj {j x y : Fin n} (h : lbl (x, j) = lbl (y, j)) : x = y := by
-  simp only [lbl] at h
-  exact Fin.ext (by omega)
+theorem sw_lbl_row_inj {j x y : Fin n} (h : lbl (x, j) = lbl (y, j)) : x = y :=
+  LabelRule.inj_left j h
 
 /-! ### Matchings as finite sets of cells -/
 
@@ -282,7 +280,7 @@ theorem sw_undo {M₁ M₂ : Finset (Cell n)} {i j : Fin n} {e₁ e₂ : Cell n}
 /-! ### Counting matchings -/
 
 /-- The matchings with `n - r` cells in which every pair has at least `5r` candidates. -/
-noncomputable def sw_S (n r : ℕ) : Finset (Finset (Cell n)) := by
+noncomputable def sw_S (n r : ℕ) [LabelRule n] : Finset (Finset (Cell n)) := by
   classical
   exact Finset.univ.filter fun M =>
     sw_IsM M ∧ M.card + r = n ∧ ∀ i j, 5 * r ≤ sw_N M i j
@@ -364,9 +362,8 @@ theorem sw_perm_sub {M₁ M₂ : Finset (Cell n)} (h₁ : sw_IsM M₁) {p : Fin 
   exact hp₂ e.1
 
 /-- Perfect matchings inject into valid permutations. -/
-theorem sw_card_S_zero : (sw_S n 0).card ≤ a n := by
+theorem sw_card_S_zero : (sw_S n 0).card ≤ (lblPerms n).card := by
   classical
-  rw [← card_validPerms]
   apply Finset.card_le_card_of_forall_subsingleton
     (fun (M : Finset (Cell n)) (p : Equiv.Perm (Fin n)) => ∀ i, (i, p i) ∈ M)
   · intro M hM
@@ -395,7 +392,7 @@ theorem sw_card_S_zero : (sw_S n 0).card ≤ a n := by
       intro i
       exact Prod.ext (hg1 i).symm rfl
     refine ⟨p, ?_, ?_⟩
-    · rw [mem_validPerms]
+    · rw [mem_lblPerms]
       intro i i' h
       have h' : lbl (g i) = lbl (g i') := by
         rw [← hp i, ← hp i']
@@ -409,13 +406,13 @@ theorem sw_card_S_zero : (sw_S n 0).card ≤ a n := by
     rw [sw_mem_S] at hM₁ hM₂
     exact Finset.Subset.antisymm (sw_perm_sub hM₁.1 hp₁ hp₂) (sw_perm_sub hM₂.1 hp₂ hp₁)
 
-theorem sw_card_S (r : ℕ) : (sw_S n r).card ≤ n ^ (2 * r) * a n := by
+theorem sw_card_S (r : ℕ) : (sw_S n r).card ≤ n ^ (2 * r) * (lblPerms n).card := by
   induction r with
   | zero => simpa using sw_card_S_zero (n := n)
   | succ r ih =>
     calc (sw_S n (r + 1)).card ≤ n ^ 2 * (sw_S n r).card := sw_card_S_succ r
-      _ ≤ n ^ 2 * (n ^ (2 * r) * a n) := Nat.mul_le_mul_left _ ih
-      _ = n ^ (2 * (r + 1)) * a n := by ring
+      _ ≤ n ^ 2 * (n ^ (2 * r) * (lblPerms n).card) := Nat.mul_le_mul_left _ ih
+      _ = n ^ (2 * (r + 1)) * (lblPerms n).card := by ring
 
 /-! ### From lists to sets -/
 
@@ -442,6 +439,7 @@ theorem sw_candCount_eq (l : List (Cell n)) (i j : Fin n) :
   ext e
   simp only [Finset.mem_filter, sw_cand_toFinset]
 
+omit [LabelRule n] in
 /-- The number of orderings of a given set of cells. -/
 theorem sw_fibre (𝒢 : Finset (List (Cell n))) (h𝒢 : ∀ l ∈ 𝒢, l.Nodup) (M : Finset (Cell n)) :
     (𝒢.filter fun l => l.toFinset = M).card ≤ M.card.factorial := by
@@ -461,7 +459,7 @@ theorem sw_fibre (𝒢 : Finset (List (Cell n))) (h𝒢 : ∀ l ∈ 𝒢, l.Nodu
 every pair is at most `(n - r)! * n^(2r) * a(n)`. -/
 theorem switch_count (r : ℕ) (hr : r ≤ n) (𝒢 : Finset (List (Cell n)))
     (h𝒢 : ∀ l ∈ 𝒢, l.length = n - r ∧ IsMatching l ∧ ∀ i j, 5 * r ≤ candCount l i j) :
-    𝒢.card ≤ (n - r).factorial * n ^ (2 * r) * a n := by
+    𝒢.card ≤ (n - r).factorial * n ^ (2 * r) * (lblPerms n).card := by
   classical
   have hnd : ∀ l ∈ 𝒢, l.Nodup := fun l hl => List.Nodup.of_map _ (h𝒢 l hl).2.1.1
   have hmap : ∀ l ∈ 𝒢, l.toFinset ∈ sw_S n r := by
@@ -482,8 +480,8 @@ theorem switch_count (r : ℕ) (hr : r ≤ n) (𝒢 : Finset (List (Cell n)))
     exact sw_fibre 𝒢 hnd M
   calc 𝒢.card ≤ (n - r).factorial * (sw_S n r).card :=
         Finset.card_le_mul_card_image_of_maps_to hmap _ hfib
-    _ ≤ (n - r).factorial * (n ^ (2 * r) * a n) := Nat.mul_le_mul_left _ (sw_card_S r)
-    _ = (n - r).factorial * n ^ (2 * r) * a n := by ring
+    _ ≤ (n - r).factorial * (n ^ (2 * r) * (lblPerms n).card) := Nat.mul_le_mul_left _ (sw_card_S r)
+    _ = (n - r).factorial * n ^ (2 * r) * (lblPerms n).card := by ring
 
 end Greedy
 

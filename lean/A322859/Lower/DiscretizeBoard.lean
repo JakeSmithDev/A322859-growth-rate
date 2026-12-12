@@ -10,7 +10,7 @@ namespace A322859
 
 open MeasureTheory Set Filter Topology
 
-variable {g : ℝ × ℝ → ℝ} {b B η L : ℝ}
+variable {g : ℝ × ℝ → ℝ} {b B L : ℝ}
 
 /-! ### The cells of the grid -/
 
@@ -87,9 +87,9 @@ theorem board_integrableOn_unitSquare {f : ℝ × ℝ → ℝ} (hf : Measurable 
     rw [Real.norm_eq_abs]
     exact hC p hp
 
-theorem board_integrableOn (hg : GoodTarget g b B η L) : IntegrableOn g unitSquare :=
-  board_integrableOn_unitSquare hg.feasible.measurable (C := B) fun p hp => by
-    rw [abs_of_nonneg (hg.feasible.nonneg p)]
+theorem board_integrableOn (hg : BoardTarget g b B L) : IntegrableOn g unitSquare :=
+  board_integrableOn_unitSquare hg.measurable (C := B) fun p hp => by
+    rw [abs_of_nonneg (hg.nonneg p)]
     exact hg.upper p hp
 
 theorem board_abs_log_le {b B x : ℝ} (hb : 0 < b) (hx : x ∈ Icc b B) :
@@ -104,23 +104,23 @@ theorem board_abs_log_le {b B x : ℝ} (hb : 0 < b) (hx : x ∈ Icc b B) :
   rw [abs_le]
   constructor <;> linarith
 
-theorem board_integrableOn_xlogx (hg : GoodTarget g b B η L) :
+theorem board_integrableOn_xlogx (hg : BoardTarget g b B L) :
     IntegrableOn (fun p => xlogx (g p)) unitSquare := by
   have hmeas : Measurable fun p => xlogx (g p) :=
-    hg.feasible.measurable.mul (Real.measurable_log.comp hg.feasible.measurable)
+    hg.measurable.mul (Real.measurable_log.comp hg.measurable)
   refine board_integrableOn_unitSquare hmeas (C := B * (|Real.log b| + |Real.log B|))
     fun p hp => ?_
   have h1 := hg.lower p hp
   have h2 := hg.upper p hp
   have h3 := board_abs_log_le hg.b_pos (x := g p) ⟨h1, h2⟩
-  have h0 : 0 ≤ g p := hg.feasible.nonneg p
+  have h0 : 0 ≤ g p := hg.nonneg p
   show |g p * Real.log (g p)| ≤ _
   rw [abs_mul, abs_of_nonneg h0]
   exact mul_le_mul h2 h3 (abs_nonneg _) (h0.trans h2)
 
 /-! ### Bounds on the weights -/
 
-theorem board_avg_mem (hg : GoodTarget g b B η L) {n : ℕ} (hn : 0 < n) (i j : Fin n) :
+theorem board_avg_mem (hg : BoardTarget g b B L) {n : ℕ} (hn : 0 < n) (i j : Fin n) :
     (n : ℝ) * cellWeight g n i j ∈ Icc b B := by
   have hsub := board_cell_subset hn i.isLt j.isLt
   have h := board_cell_avg_bounds hn i j ((board_integrableOn hg).mono_set hsub)
@@ -131,13 +131,13 @@ theorem board_avg_mem (hg : GoodTarget g b B η L) {n : ℕ} (hn : 0 < n) (i j :
   rw [e]
   exact h
 
-theorem cellWeight_lower (hg : GoodTarget g b B η L) {n : ℕ} (hn : 0 < n) (i j : Fin n) :
+theorem cellWeight_lower (hg : BoardTarget g b B L) {n : ℕ} (hn : 0 < n) (i j : Fin n) :
     b / n ≤ cellWeight g n i j := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   rw [div_le_iff₀ hn', mul_comm]
   exact (board_avg_mem hg hn i j).1
 
-theorem cellWeight_upper (hg : GoodTarget g b B η L) {n : ℕ} (hn : 0 < n) (i j : Fin n) :
+theorem cellWeight_upper (hg : BoardTarget g b B L) {n : ℕ} (hn : 0 < n) (i j : Fin n) :
     cellWeight g n i j ≤ B / n := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   rw [le_div_iff₀ hn', mul_comm]
@@ -250,7 +250,7 @@ theorem board_grid_sum {f : ℝ × ℝ → ℝ} (hf : IntegrableOn f unitSquare)
 
 /-! ### Row and column sums -/
 
-theorem board_strip_fst (hg : GoodTarget g b B η L) {s : Set ℝ} (hs : MeasurableSet s)
+theorem board_strip_fst (hg : BoardTarget g b B L) {s : Set ℝ} (hs : MeasurableSet s)
     (hsub : s ⊆ Icc (0 : ℝ) 1) : ∫ p in s ×ˢ Icc (0 : ℝ) 1, g p = volume.real s := by
   have hint : IntegrableOn g (s ×ˢ Icc (0 : ℝ) 1) :=
     (board_integrableOn hg).mono_set (prod_mono hsub subset_rfl)
@@ -258,12 +258,12 @@ theorem board_strip_fst (hg : GoodTarget g b B η L) {s : Set ℝ} (hs : Measura
     setIntegral_prod g hint
   have h2 : ∫ x in s, ∫ y in Icc (0 : ℝ) 1, g (x, y) = ∫ _x in s, (1 : ℝ) := by
     refine setIntegral_congr_ae hs ?_
-    filter_upwards [hg.feasible.marginal_fst] with x hx hxs
+    filter_upwards [hg.marginal_fst] with x hx hxs
     rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le zero_le_one]
     exact hx (hsub hxs)
   rw [h1, h2, setIntegral_const, smul_eq_mul, mul_one]
 
-theorem board_strip_snd (hg : GoodTarget g b B η L) {s : Set ℝ} (hs : MeasurableSet s)
+theorem board_strip_snd (hg : BoardTarget g b B L) {s : Set ℝ} (hs : MeasurableSet s)
     (hsub : s ⊆ Icc (0 : ℝ) 1) : ∫ p in Icc (0 : ℝ) 1 ×ˢ s, g p = volume.real s := by
   have hint : IntegrableOn g (Icc (0 : ℝ) 1 ×ˢ s) :=
     (board_integrableOn hg).mono_set (prod_mono subset_rfl hsub)
@@ -273,12 +273,12 @@ theorem board_strip_snd (hg : GoodTarget g b B η L) {s : Set ℝ} (hs : Measura
     setIntegral_prod (fun z : ℝ × ℝ => g z.swap) hint.swap
   have h2 : ∫ y in s, ∫ x in Icc (0 : ℝ) 1, g (x, y) = ∫ _y in s, (1 : ℝ) := by
     refine setIntegral_congr_ae hs ?_
-    filter_upwards [hg.feasible.marginal_snd] with y hy hys
+    filter_upwards [hg.marginal_snd] with y hy hys
     rw [integral_Icc_eq_integral_Ioc, ← intervalIntegral.integral_of_le zero_le_one]
     exact hy (hsub hys)
   rw [h0, h1, h2, setIntegral_const, smul_eq_mul, mul_one]
 
-theorem cellWeight_row_sum (hg : GoodTarget g b B η L) {n : ℕ} (hn : 0 < n) (i : Fin n) :
+theorem cellWeight_row_sum (hg : BoardTarget g b B L) {n : ℕ} (hn : 0 < n) (i : Fin n) :
     ∑ j, cellWeight g n i j = 1 := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hsub := board_Icc_subset hn i.isLt
@@ -290,7 +290,7 @@ theorem cellWeight_row_sum (hg : GoodTarget g b B η L) {n : ℕ} (hn : 0 < n) (
     board_strip_fst hg measurableSet_Icc hsub, board_volume_real_Icc]
   exact mul_one_div_cancel hn'.ne'
 
-theorem cellWeight_col_sum (hg : GoodTarget g b B η L) {n : ℕ} (hn : 0 < n) (j : Fin n) :
+theorem cellWeight_col_sum (hg : BoardTarget g b B L) {n : ℕ} (hn : 0 < n) (j : Fin n) :
     ∑ i, cellWeight g n i j = 1 := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
   have hsub := board_Icc_subset hn j.isLt
@@ -319,13 +319,13 @@ theorem board_xlogx_lipschitz {b B : ℝ} (hb : 0 < b) {u v : ℝ} (hu : u ∈ I
     hbound (convex_Icc b B) hv hu
   rwa [Real.norm_eq_abs, Real.norm_eq_abs] at key
 
-theorem board_L_nonneg (hg : GoodTarget g b B η L) : 0 ≤ L := by
+theorem board_L_nonneg (hg : BoardTarget g b B L) : 0 ≤ L := by
   have h := hg.lipschitz (0, 0) (by simp [unitSquare]) (1, 0) (by simp [unitSquare])
   have h0 := abs_nonneg (g (0, 0) - g (1, 0))
   norm_num at h
   linarith
 
-theorem board_cell_osc (hg : GoodTarget g b B η L) {n : ℕ} (hn : 0 < n) {i j : ℕ} (hi : i < n)
+theorem board_cell_osc (hg : BoardTarget g b B L) {n : ℕ} (hn : 0 < n) {i j : ℕ} (hi : i < n)
     (hj : j < n) {p q : ℝ × ℝ} (hp : p ∈ board_cell n i j) (hq : q ∈ board_cell n i j) :
     |g p - g q| ≤ 2 * L / n := by
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
@@ -345,7 +345,7 @@ theorem board_cell_osc (hg : GoodTarget g b B η L) {n : ℕ} (hn : 0 < n) {i j 
     _ ≤ L * (1 / n + 1 / n) := by gcongr
     _ = 2 * L / n := by ring
 
-theorem board_cell_bound (hg : GoodTarget g b B η L) {n : ℕ} (hn : 0 < n) (i j : Fin n) :
+theorem board_cell_bound (hg : BoardTarget g b B L) {n : ℕ} (hn : 0 < n) (i j : Fin n) :
     |1 / (n : ℝ) ^ 2 * xlogx ((n : ℝ) * cellWeight g n i j) -
         ∫ p in board_cell n i j, xlogx (g p)| ≤
       2 * (1 + |Real.log b| + |Real.log B|) * L / (n : ℝ) ^ 3 := by
@@ -402,7 +402,7 @@ theorem board_cell_bound (hg : GoodTarget g b B η L) {n : ℕ} (hn : 0 < n) (i 
   rw [abs_le]
   constructor <;> linarith [h.1, h.2]
 
-theorem board_main_bound (hg : GoodTarget g b B η L) {n : ℕ} (hn : 0 < n) :
+theorem board_main_bound (hg : BoardTarget g b B L) {n : ℕ} (hn : 0 < n) :
     |(1 / (n : ℝ)) * ∑ i : Fin n, ∑ j : Fin n,
         cellWeight g n i j * Real.log ((n : ℝ) * cellWeight g n i j) -
       ∫ p in unitSquare, xlogx (g p)| ≤ 2 * (1 + |Real.log b| + |Real.log B|) * L / n := by
@@ -436,7 +436,7 @@ theorem board_main_bound (hg : GoodTarget g b B η L) {n : ℕ} (hn : 0 < n) :
         field_simp
 
 /-- First half of (7): `(1/n) ∑_e w_e log (n w_e) → ∫∫ g log g`. -/
-theorem tendsto_board (hg : GoodTarget g b B η L) :
+theorem tendsto_board (hg : BoardTarget g b B L) :
     Tendsto (fun n : ℕ => (1 / (n : ℝ)) *
         ∑ i : Fin n, ∑ j : Fin n, cellWeight g n i j * Real.log ((n : ℝ) * cellWeight g n i j))
       atTop (𝓝 (∫ p in unitSquare, xlogx (g p))) := by

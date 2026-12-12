@@ -157,13 +157,14 @@ theorem pc_final (c₂ : ℝ) (hc₂ : 0 < c₂) (n m : ℕ) (hm0 : 0 < m) (hmn 
 
 /-! ### The probabilistic part -/
 
-theorem pc_candCount_nil {n : ℕ} (i j : Fin n) : candCount ([] : List (Cell n)) i j = 0 := by
+theorem pc_candCount_nil {n : ℕ} [LabelRule n] (i j : Fin n) :
+    candCount ([] : List (Cell n)) i j = 0 := by
   classical
   simp [candCount]
 
 /-- The probabilistic part: `linear_recursion` for every pair and the union bound, with the
 numerical conditions on `n` as hypotheses. -/
-theorem pc_main (n : ℕ) (hn : 0 < n) (w : Fin n → Fin n → ℝ) (c₀ C₁ c₂ : ℝ)
+theorem pc_main (n : ℕ) [LabelRule n] (hn : 0 < n) (w : Fin n → Fin n → ℝ) (c₀ C₁ c₂ : ℝ)
     (hc₀ : 0 < c₀) (hC₁ : 0 ≤ C₁) (hc₂ : 0 < c₂) (hC₁n : 2 * C₁ ≤ n)
     (hr : 1 ≤ rr n) (hm : n ≤ 10 * mm n)
     (hc : 20 * c₂ ≤ c₀ * Real.exp (-(2 * C₁)))
@@ -251,7 +252,7 @@ theorem pc_main (n : ℕ) (hn : 0 < n) (w : Fin n → Fin n → ℝ) (c₀ C₁ 
 /-! ### Assembly -/
 
 theorem prob_cand (b B γ : ℝ) :
-    ∃ c₂ : ℝ, 0 < c₂ ∧ ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
+    ∃ c₂ : ℝ, 0 < c₂ ∧ ∃ N : ℕ, ∀ (n : ℕ) [LabelRule n], N ≤ n →
       ∀ (hn : 0 < n) (w : Fin n → Fin n → ℝ), WeightHyp n w b B γ →
       (greedy hn w).prob (mm n) []
         {l | (∀ j ≤ mm n, IsMatching (l.drop j) ∧ Good w (l.drop j) (1 / 2)) ∧
@@ -263,7 +264,7 @@ theorem prob_cand (b B γ : ℝ) :
     exact div_pos (mul_pos hc₀ (Real.exp_pos _)) (by norm_num)
   have ha : 0 < (c₂ ^ 2 / 32) ^ 3 := by positivity
   refine ⟨c₂, hc₂, max (max N₀ 8) (max ⌈2 * C₁⌉₊ ⌈72 / (c₂ ^ 2 / 32) ^ 3⌉₊), ?_⟩
-  intro n hN hn w hw
+  intro n _ hN hn w hw
   simp only [max_le_iff] at hN
   obtain ⟨⟨h1, h2⟩, h3, h4⟩ := hN
   have h3' : 2 * C₁ ≤ n := Nat.ceil_le.1 h3

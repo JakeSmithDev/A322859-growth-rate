@@ -62,7 +62,7 @@ theorem lower_bound : ∀ ε > 0, ∀ᶠ n : ℕ in atTop, V - ε ≤ Real.log (
   have hη := hg.η_pos
   obtain ⟨N, hN⟩ := counting_lemma b B (η / 2) hg.b_pos hbB (by positivity) (ε / 4)
     (by positivity)
-  have h1 := (tendsto_board hg).eventually
+  have h1 := (tendsto_board hg.board).eventually
     (eventually_lt_nhds (show (∫ p in unitSquare, xlogx (g p)) <
       (∫ p in unitSquare, xlogx (g p)) + ε / 8 by linarith))
   have h2 := (tendsto_score hg).eventually
@@ -75,9 +75,9 @@ theorem lower_bound : ∀ ε > 0, ∀ᶠ n : ℕ in atTop, V - ε ≤ Real.log (
     with n hboard hscore hlab hlog hnN hn1
   have hn0 : 0 < n := hn1
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn0
-  have hc := hN n hnN (cellWeight g n) (fun i j => cellWeight_lower hg hn0 i j)
-    (fun i j => cellWeight_upper hg hn0 i j) (fun i => cellWeight_row_sum hg hn0 i)
-    (fun j => cellWeight_col_sum hg hn0 j) hlab
+  have hc := hN n hnN (cellWeight g n) (fun i j => cellWeight_lower hg.board hn0 i j)
+    (fun i j => cellWeight_upper hg.board hn0 i j) (fun i => cellWeight_row_sum hg.board hn0 i)
+    (fun j => cellWeight_col_sum hg.board hn0 j) hlab
   have hfac := log_factorial_le n hn1
   set Dn : ℝ := (1 / (n : ℝ)) * ∑ i : Fin n, ∑ j : Fin n,
     cellWeight g n i j * Real.log ((n : ℝ) * cellWeight g n i j) with hDn

@@ -6,14 +6,17 @@ import A322859.Lower.Greedy.ProbCand
 import A322859.Lower.Greedy.ProbPathsum
 
 /-!
-The counting lemma (notes, Sections 4 and 5, inequality (8)), specialised to the A322859 board.
+The counting lemma (notes, Sections 4 and 5, inequality (8)).
 
-For weights `w` on the `n × n` board with `b/n ≤ w ≤ B/n`, all row and column sums `1` and all
-label weights at most `1 - γ`,
+The lemma is proved for an arbitrary *label rule* (`LabelRule n`, see
+`Lower/Greedy/Defs.lean`): an integer label for every cell of the `n × n` board, distinct along
+every row and along every column, with all labels in `[-n, 2n - 1]`.  For weights `w` on the
+board with `b/n ≤ w ≤ B/n`, all row and column sums `1` and all label weights at most `1 - γ`,
 
-    log a(n) ≥ n log n - 2n - ∑_e w_e log (n w_e) - ∑_s φ(1 - λ_s) - o(n),
+    log #{p : labels of the cells (i, p i) pairwise distinct}
+        ≥ n log n - 2n - ∑_e w_e log (n w_e) - ∑_s φ(1 - λ_s) - o(n),
 
-where the `o(n)` depends only on `b, B, γ`.
+where the `o(n)` depends only on `b, B, γ` (in particular not on the rule).
 
 The proof in the notes runs a weighted random greedy process for `n - ⌈n / log² n⌉` steps
 (Section 4), completes the partial matching by switches (Section 5.1), and counts typical
@@ -25,7 +28,8 @@ This file is the final assembly:
   (`Greedy.prob_track`, `Greedy.prob_cand`, `Greedy.prob_pathsum`) and the numerical conditions
   on `n` as hypotheses;
 * `cnt_eventually`: the numerical conditions hold for all large `n`;
-* `counting_lemma`: the assembly.
+* `counting_lemma_rule`: the assembly, for an arbitrary label rule;
+* `rule21`, `counting_lemma`: the rule `2j - i` of A322859 and the counting lemma for `a n`.
 -/
 
 namespace A322859
@@ -35,14 +39,14 @@ open Finset
 open scoped Topology
 
 /-- `Good` is monotone in the tolerance. -/
-theorem cnt_good_mono {n : ℕ} {w : Fin n → Fin n → ℝ} {h : List (Greedy.Cell n)} {θ θ' : ℝ}
+theorem cnt_good_mono {n : ℕ} [LabelRule n] {w : Fin n → Fin n → ℝ} {h : List (Greedy.Cell n)} {θ θ' : ℝ}
     (hg : Greedy.Good w h θ) (hθ : θ ≤ θ') : Greedy.Good w h θ' :=
   ⟨fun i => (hg.1 i).trans hθ, fun j => (hg.2.1 j).trans hθ, fun s => (hg.2.2 s).trans hθ⟩
 
 /-- The counting argument for a fixed `n` (notes, Section 5.2, "From paths to permutations"):
 the good event has probability at least `1/2`, each of its paths has probability at most
 `exp Λ`, and the number of its paths is at most `(n - r)! n^(2r) a(n)`. -/
-theorem cnt_core {n : ℕ} (hn : 0 < n) {w : Fin n → Fin n → ℝ} {b B γ : ℝ}
+theorem cnt_core {n : ℕ} [LabelRule n] (hn : 0 < n) {w : Fin n → Fin n → ℝ} {b B γ : ℝ}
     (hw : Greedy.WeightHyp n w b B γ) {δ ε' c₂ : ℝ}
     (hr1 : 1 ≤ Greedy.rr n) (hrn : Greedy.rr n ≤ n)
     (hθ : (n : ℝ) ^ (-(1 / 4 : ℝ)) ≤ 1 / 2)
@@ -57,10 +61,10 @@ theorem cnt_core {n : ℕ} (hn : 0 < n) {w : Fin n → Fin n → ℝ} {b B γ : 
         {l | Greedy.TrackOK w (Greedy.mm n) ((n : ℝ) ^ (-(1 / 4 : ℝ))) ε' l ∧
           Greedy.refC w (Greedy.mm n) + δ * n < Greedy.pathC w l} ≤ 1 / 6) :
     (n : ℝ) * Real.log n - 2 * n - ∑ i, ∑ j, w i j * Real.log ((n : ℝ) * w i j)
-        - ∑ k ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1), xlogx (1 - labelWeight w k)
+        - ∑ k ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1), xlogx (1 - Greedy.lblWeight w k)
         - (Real.log 2 + 4 * (Greedy.rr n : ℝ) * Real.log n
             + (Greedy.rr n : ℝ) * (|Real.log b| + |Real.log B|) + δ * n
-            + 2 * (n : ℝ) ^ (-(1 / 4 : ℝ)) * n) ≤ Real.log (a n : ℝ) := by
+            + 2 * (n : ℝ) ^ (-(1 / 4 : ℝ)) * n) ≤ Real.log ((Greedy.lblPerms n).card : ℝ) := by
   classical
   -- abbreviations
   obtain ⟨r, hr⟩ : ∃ r : ℕ, r = Greedy.rr n := ⟨_, rfl⟩
@@ -120,7 +124,7 @@ theorem cnt_core {n : ℕ} (hn : 0 < n) {w : Fin n → Fin n → ℝ} {b B γ : 
     linarith
   -- the probability of a path of the good event
   obtain ⟨Λ, hΛ⟩ : ∃ Λ : ℝ, Λ = ∑ i, ∑ j, w i j * Real.log ((n : ℝ) * w i j)
-      + ∑ k ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1), xlogx (1 - labelWeight w k)
+      + ∑ k ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1), xlogx (1 - Greedy.lblWeight w k)
       + n + (r : ℝ) * (|Real.log b| + |Real.log B|) + δ * n + 2 * θ * n
       - 2 * Real.log (n.factorial : ℝ) + 2 * Real.log (r.factorial : ℝ) := ⟨_, rfl⟩
   have hpath : ∀ l : List (Greedy.Cell n), l.length = m → l ∈ G →
@@ -152,7 +156,7 @@ theorem cnt_core {n : ℕ} (hn : 0 < n) {w : Fin n → Fin n → ℝ} {b B γ : 
   have hcard := P.prob_le_card_mul m G 𝒢 (fun l hlen _ hl => (h𝒢 l).mpr ⟨hlen, hl⟩)
     (Real.exp Λ) (Real.exp_pos _).le
     (fun l hl => hpath l ((h𝒢 l).mp hl).1 ((h𝒢 l).mp hl).2)
-  have hsw : 𝒢.card ≤ (n - r).factorial * n ^ (2 * r) * a n := by
+  have hsw : 𝒢.card ≤ (n - r).factorial * n ^ (2 * r) * (Greedy.lblPerms n).card := by
     apply Greedy.switch_count r hrn 𝒢
     intro l hl
     obtain ⟨hlen, hlG⟩ := (h𝒢 l).mp hl
@@ -166,15 +170,15 @@ theorem cnt_core {n : ℕ} (hn : 0 < n) {w : Fin n → Fin n → ℝ} {b B γ : 
         exact hc.trans (hcand i j)
       exact_mod_cast h5
   rw [← hmr] at hsw
-  have hsw' : (𝒢.card : ℝ) ≤ (m.factorial : ℝ) * (n : ℝ) ^ (2 * r) * (a n : ℝ) := by
+  have hsw' : (𝒢.card : ℝ) ≤ (m.factorial : ℝ) * (n : ℝ) ^ (2 * r) * ((Greedy.lblPerms n).card : ℝ) := by
     exact_mod_cast hsw
-  have hmain : 1 / 2 ≤ (m.factorial : ℝ) * (n : ℝ) ^ (2 * r) * (a n : ℝ) * Real.exp Λ :=
+  have hmain : 1 / 2 ≤ (m.factorial : ℝ) * (n : ℝ) ^ (2 * r) * ((Greedy.lblPerms n).card : ℝ) * Real.exp Λ :=
     calc (1 : ℝ) / 2 ≤ P.prob m [] G := hGprob
       _ ≤ (𝒢.card : ℝ) * Real.exp Λ := hcard
-      _ ≤ (m.factorial : ℝ) * (n : ℝ) ^ (2 * r) * (a n : ℝ) * Real.exp Λ :=
+      _ ≤ (m.factorial : ℝ) * (n : ℝ) ^ (2 * r) * ((Greedy.lblPerms n).card : ℝ) * Real.exp Λ :=
         mul_le_mul_of_nonneg_right hsw' (Real.exp_pos _).le
-  have han : 0 < (a n : ℝ) := by
-    rcases Nat.eq_zero_or_pos (a n) with h0 | hpos
+  have han : 0 < ((Greedy.lblPerms n).card : ℝ) := by
+    rcases Nat.eq_zero_or_pos (Greedy.lblPerms n).card with h0 | hpos
     · rw [h0] at hmain
       norm_num at hmain
     · exact_mod_cast hpos
@@ -183,7 +187,7 @@ theorem cnt_core {n : ℕ} (hn : 0 < n) {w : Fin n → Fin n → ℝ} {b B γ : 
   have hrf : 0 < (r.factorial : ℝ) := by exact_mod_cast Nat.factorial_pos r
   have hpow : 0 < (n : ℝ) ^ (2 * r) := pow_pos hn' _
   have hlog : Real.log (1 / 2) ≤ Real.log (m.factorial : ℝ) + ((2 * r : ℕ) : ℝ) * Real.log n
-      + Real.log (a n : ℝ) + Λ := by
+      + Real.log ((Greedy.lblPerms n).card : ℝ) + Λ := by
     have h := Real.log_le_log (by norm_num : (0 : ℝ) < 1 / 2) hmain
     rw [Real.log_mul (by positivity) (Real.exp_pos _).ne', Real.log_mul (by positivity) han.ne',
       Real.log_mul hmf.ne' hpow.ne', Real.log_exp, Real.log_pow] at h
@@ -311,7 +315,56 @@ theorem cnt_eventually (C₀ c₂ ε : ℝ) (hC₀ : 0 ≤ C₀) (hc₂ : 0 < c�
     rw [e4, hxi] at e3
     linarith
 
-/-- **Counting lemma (8).** -/
+/-- **Counting lemma (8)** for an arbitrary label rule.  The threshold `N` depends only on
+`b, B, γ, ε`. -/
+theorem counting_lemma_rule (b B γ : ℝ) (hb : 0 < b) (hB : b ≤ B) (hγ : 0 < γ) (ε : ℝ) (hε : 0 < ε) :
+    ∃ N : ℕ, ∀ (n : ℕ) [LabelRule n], N ≤ n → ∀ w : Fin n → Fin n → ℝ,
+      (∀ i j, b / n ≤ w i j) → (∀ i j, w i j ≤ B / n) →
+      (∀ i, ∑ j, w i j = 1) → (∀ j, ∑ i, w i j = 1) →
+      (∀ k : ℤ, Greedy.lblWeight w k ≤ 1 - γ) →
+      (n : ℝ) * Real.log n - 2 * n - ∑ i, ∑ j, w i j * Real.log ((n : ℝ) * w i j)
+          - ∑ k ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1), xlogx (1 - Greedy.lblWeight w k)
+          - ε * n ≤ Real.log ((Greedy.lblPerms n).card : ℝ) := by
+  obtain ⟨ε', hε', N₁, h₁⟩ := Greedy.prob_pathsum b B γ (ε / 4) (by linarith)
+  obtain ⟨N₂, h₂⟩ := Greedy.prob_track b B γ ε' hε'
+  obtain ⟨c₂, hc₂, N₃, h₃⟩ := Greedy.prob_cand b B γ
+  obtain ⟨N₄, h₄⟩ := Filter.eventually_atTop.mp
+    (cnt_eventually (|Real.log b| + |Real.log B|) c₂ (3 * ε / 4) (by positivity) hc₂
+      (by linarith))
+  have _hB := hB
+  refine ⟨N₁ + N₂ + N₃ + N₄, fun n _ hn w hlo hup hrow hcol hcap => ?_⟩
+  have hw : Greedy.WeightHyp n w b B γ := ⟨hb, hγ, hlo, hup, hrow, hcol, hcap⟩
+  obtain ⟨hn0, hr1, hrn, hθ, hc, hE⟩ := h₄ n (by omega)
+  have key := cnt_core hn0 hw hr1 hrn hθ hc (h₂ n (by omega) hn0 w hw)
+    (h₃ n (by omega) hn0 w hw) (h₁ n (by omega) hn0 w hw)
+  linarith
+
+/-! ### The rule `2 p(i) - i` (A322859) -/
+
+/-- The label rule of A322859: the cell `(i, j)` has the label `2j - i`. -/
+@[reducible] def rule21 (n : ℕ) : LabelRule n where
+  lab e := 2 * ((e.2 : ℕ) : ℤ) - ((e.1 : ℕ) : ℤ)
+  inj_right i j j' h := by
+    simp only at h
+    exact Fin.ext (by omega)
+  inj_left j i i' h := by
+    simp only at h
+    exact Fin.ext (by omega)
+  mem_Icc e := by
+    have h1 := e.1.isLt
+    have h2 := e.2.isLt
+    simp only [Finset.mem_Icc]
+    omega
+
+theorem lblWeight_rule21 {n : ℕ} (w : Fin n → Fin n → ℝ) (k : ℤ) :
+    @Greedy.lblWeight n (rule21 n) w k = labelWeight w k :=
+  rfl
+
+theorem lblPerms_rule21 (n : ℕ) : @Greedy.lblPerms n (rule21 n) = validPerms n :=
+  rfl
+
+/-- **Counting lemma (8)** for the rule `2 p(i) - i`: the instance `rule21` of
+`counting_lemma_rule`. -/
 theorem counting_lemma (b B γ : ℝ) (hb : 0 < b) (hB : b ≤ B) (hγ : 0 < γ) (ε : ℝ) (hε : 0 < ε) :
     ∃ N : ℕ, ∀ n : ℕ, N ≤ n → ∀ w : Fin n → Fin n → ℝ,
       (∀ i j, b / n ≤ w i j) → (∀ i j, w i j ≤ B / n) →
@@ -320,18 +373,10 @@ theorem counting_lemma (b B γ : ℝ) (hb : 0 < b) (hB : b ≤ B) (hγ : 0 < γ)
       (n : ℝ) * Real.log n - 2 * n - ∑ i, ∑ j, w i j * Real.log ((n : ℝ) * w i j)
           - ∑ k ∈ Finset.Icc (-(n : ℤ)) (2 * (n : ℤ) - 1), xlogx (1 - labelWeight w k)
           - ε * n ≤ Real.log (a n : ℝ) := by
-  obtain ⟨ε', hε', N₁, h₁⟩ := Greedy.prob_pathsum b B γ (ε / 4) (by linarith)
-  obtain ⟨N₂, h₂⟩ := Greedy.prob_track b B γ ε' hε'
-  obtain ⟨c₂, hc₂, N₃, h₃⟩ := Greedy.prob_cand b B γ
-  obtain ⟨N₄, h₄⟩ := Filter.eventually_atTop.mp
-    (cnt_eventually (|Real.log b| + |Real.log B|) c₂ (3 * ε / 4) (by positivity) hc₂
-      (by linarith))
-  have _hB := hB
-  refine ⟨N₁ + N₂ + N₃ + N₄, fun n hn w hlo hup hrow hcol hcap => ?_⟩
-  have hw : Greedy.WeightHyp n w b B γ := ⟨hb, hγ, hlo, hup, hrow, hcol, hcap⟩
-  obtain ⟨hn0, hr1, hrn, hθ, hc, hE⟩ := h₄ n (by omega)
-  have key := cnt_core hn0 hw hr1 hrn hθ hc (h₂ n (by omega) hn0 w hw)
-    (h₃ n (by omega) hn0 w hw) (h₁ n (by omega) hn0 w hw)
-  linarith
+  obtain ⟨N, hN⟩ := counting_lemma_rule b B γ hb hB hγ ε hε
+  refine ⟨N, fun n hn w hlo hup hrow hcol hcap => ?_⟩
+  have h := @hN n (rule21 n) hn w hlo hup hrow hcol hcap
+  simp only [lblWeight_rule21, lblPerms_rule21, card_validPerms] at h
+  exact h
 
 end A322859
