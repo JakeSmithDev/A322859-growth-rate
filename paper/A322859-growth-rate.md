@@ -29,7 +29,7 @@ $$
 \lim_{n\to\infty}\frac{\log P_n}{n}
  = V := \sup_g \left\lbrace-\int_{[0,1]^2}g\log g-1
                        -\int_{-1}^2 (1-Tg)\log(1-Tg)\right\rbrace.
-\tag{1}
+\qquad (1)
 $$
 
 Here and below logs are natural, $0\log 0=0$, and the supremum is over nonnegative densities with both coordinate marginals equal to 1 and $Tg\leq 1$ almost everywhere. Extend a density by zero outside the unit square and set
@@ -146,7 +146,7 @@ $$
 
 $$
 H(q)\leq \log\sum_{z\in E}w_z-\sum_z q_z\log w_z .
-\tag{2}
+\qquad (2)
 $$
 
 *Proof.* Indeed, apply concavity of $\log$ to $w_z/q_z$ with weights $q_z$ on the support. The average of these ratios is at most $\sum_Ew_z$. Zero-probability terms are omitted throughout. $\square$
@@ -163,7 +163,7 @@ The binary entropy is at most $\log 2$ and the conditional entropy of the other 
 
 $$
 \frac1n\sum_i m_i\leq\frac{2+\log 2}{\log n}.
-\tag{3}
+\qquad (3)
 $$
 
 ### 3.2. Independent clocks, including the auxiliary rows
@@ -192,7 +192,7 @@ Subtracting both factorial logs gives
 
 $$
 \frac1n\log P_n\leq -D_n-1-\frac1n\sum_{k\in S_n}\varphi(h_k)+o(1).
-\tag{4}
+\qquad (4)
 $$
 
 ### 3.3. An exact comparison with the continuum
@@ -221,7 +221,7 @@ The left integrand extended to the line vanishes off the score interval, and the
 
 $$
  b\le g\le B,\qquad Tg\le 1-\eta.
-\tag{5}
+\qquad (5)
 $$
 
 No prior regularity, existence or numerical location of a maximizer is needed.
@@ -266,7 +266,7 @@ The weights sum to 1 at each row and each column, and $b/n\le w_e\le B/n$. We cl
 
 $$
  \lambda_s=(Tg)(s/n)+O_g(1/n).
-\tag{6}
+\qquad (6)
 $$
 
 The Lipschitz property gives $w_{ij}=g(i/n,j/n)/n+O_g(n^{-2})$. On $2j-i=s$, the allowed $i$ lie in one parity class, and $i/n$ is in $[0,1)\cap[-s/n,2-s/n)$. Conversely every such $i$ supplies one legal $j$. These sample points are spaced $2/n$ apart. Multiply their function values by $2/n$ and compare to the integral of $g(x,(s/n+x)/2)$ over that interval. Each full mesh interval has error bounded by a Lipschitz constant times $(2/n)^2$, and at most two endpoint pieces have length at most $2/n$ each. Halving gives (6), including intervals with no sample. The function $Tg$ is Lipschitz because both clipping endpoints move by at most the score increment and the second argument moves by half that increment on the common interval. Thus for all sufficiently large $n$, $\lambda_s\le1-\eta/2$. Finally,
@@ -276,7 +276,7 @@ $$
  \qquad
  \frac1n\sum_{s\in S_n}\varphi(h_s)\longrightarrow
                   \int_{-1}^2\varphi(1-Tg).
-\tag{7}
+\qquad (7)
 $$
 
 For the first limit $nw_e$ is the cell average and differs from every cell value by $O_g(1/n)$. For the second use (6) and intervals of length $1/n$. In both cases $\varphi$ has bounded derivative on the compact positive range being used.
@@ -288,7 +288,7 @@ For the first limit $nw_e$ is the cell average and differs from every cell value
 $$
  \log A_n\ \ge\ n\log n-2n-\sum_e w_e\log(nw_e)
           -\sum_s(1-\lambda_s)\log(1-\lambda_s)-o(n).
-\tag{8}
+\qquad (8)
 $$
 
 We give the process and concentration estimates here, and finish the proof in Section 6. The error constants may depend on $b,B,\gamma$ and the bound on the number of labels divided by $n$.
@@ -319,7 +319,7 @@ Let $E_k=\max_v|D_v(k)-\lambda_v|$ and stop at the first $k$ with $E_k>1/2$, or 
 $$
  Z(k)=q(k)^{-1}\sum_{i\text{ free row}}D_i(k)
      =n(1+\theta_k),\qquad |\theta_k|\le E_k.
-\tag{9}
+\qquad (9)
 $$
 
 In particular there is an available triple at every required step before stopping.
@@ -332,7 +332,7 @@ $$
  a_v=\frac{D_v(k)}{q_v Z(k)},\qquad
  \left|a_v-\beta_v\right|\le\frac{4 E_k}{n q_v},
  \qquad \beta_v=\frac{\lambda_v}{n q_v}.
-\tag{10}
+\qquad (10)
 $$
 
 Indeed the numerator of the error after multiplying by $n q_v$ is $D_v-\lambda_v-\lambda_v\theta_k$ divided by $1+\theta_k$, with absolute value at most $4E_k$. The probability that two specified different vertices are both taken is at most $2B/(n^2 q^3)$, by the one-triple property, (9), and $q_v\ge q$.
@@ -342,7 +342,7 @@ For $|U|\le3$ we now obtain
 $$
  \left|\mathbb E[\Delta Y_U\mid\mathcal F_k]\right|
  \le C Y_U(k)\left(\frac{E_k}{nq}+\frac{1}{n^2q^3}\right),
-\tag{11}
+\qquad (11)
 $$
 
 where $\Delta$ means the next value minus the current one, and $C$ denotes constants independent of $n,k$. If a vertex of $U$ is used, both values vanish. Otherwise the expected next value divided by the current one is the probability that all vertices of $U$ escape divided by $\prod_{v\in U}(1-\beta_v)$. This uses $q_v(k+1)=q_v(1-\beta_v)$. The escape probability differs from $1-\sum_{v\in U}a_v$ by at most the sum of the three or fewer pair probabilities. Indeed if $j$ vertices are hit, the excess of $j$ over the indicator of a hit is between 0 and $\binom j2$. The denominator differs from $1-\sum\beta_v$ by at most $4/(nq)^2$ by expansion and is at least $1/8$ since $nq\ge r\to\infty$. Applying (10) proves (11).
@@ -359,7 +359,7 @@ $$
  \left|\mathbb E[\Delta U_k\mid\mathcal F_k]\right|
  \le C\left(\frac{E_k}{nq}+\frac{1}{n^2q^3}\right),
  \qquad |\Delta U_k|\le\frac{C}{nq^2}.
-\tag{12}
+\qquad (12)
 $$
 
 For the first estimate sum (11) with absolute coefficients. These sums of current absolute terms are at most $D_v\le3/2$ and $C_0Z/n\le3C_0/2$, respectively. For the second estimate the change in reciprocal factors for surviving terms is at most a relative $(1-1/(nq))^{-3}-1\le 48/(nq)$, by integrating the derivative on $[0,1/2]$. For $D_v$ each of the three newly used vertices other than $v$ itself kills at most one term, each at most $B/(nq^2)$. For $W_c$ the total absolute weight removed is at most $(C_0/n)\sum_{u\text{ taken}}D_u/q_u\le 9C_0/(2nq)$. These bounds also cover the step entering the stop. Later all increments are zero.
@@ -371,7 +371,7 @@ For the first estimate sum (11) with absolute coefficients. These sums of curren
 $$
  \Pr\left(\left|\sum_jX_j\right|\ge z\right)
        \le 2\exp\left(-\frac{z^2}{2\sum_j d_j^2}\right).
-\tag{13}
+\qquad (13)
 $$
 
 *Proof.* If every $d_j$ vanishes the sum is zero. Otherwise bound $\exp(tX_j)$ by the chord joining its values at $\pm d_j$. Conditional expectation is at most $\cosh(td_j)\le\exp(t^2d_j^2/2)$, where the series comparison uses $(2k)!\ge2^k k!$. Iterating conditional expectation bounds the exponential moment of the sum by $\exp(t^2\sum d_j^2/2)$. On the upper tail the exponential is at least $\exp(tz)$ for $t>0$. Taking $t=z/\sum d_j^2$ and repeating for the negative sum proves (13). $\square$
@@ -390,7 +390,7 @@ The $L^6/n$ term bounds the sum of $1/(n^2q^3)$ over all steps. Induction gives 
 $$
  \max_{k\le m} E_k\le n^{-1/4},\qquad
  \max_{k\le m,c}|W_c(k)-W_c(0)|=o(1)
-\tag{14}
+\qquad (14)
 $$
 
 with probability tending to 1. For the second assertion the error is at most $a+C n^{-1/4}\log(n/r)$. These are uniform deterministic error bounds on the displayed event. Here and below $o(1)$ refers to $n\to\infty$ with the target bounds fixed.
@@ -416,14 +416,14 @@ Set $C_1=6/\gamma$ and $N=N_{ij}$. We have proved
 $$
  \mathbb E[\Delta N\mid\mathcal F_k]\ge
  c_0\thinspace{\bf1} _ {k<k_0}-(C_1/n)N(k) \quad (k<\tau).
-\tag{15}
+\qquad (15)
 $$
 
 Let $\xi_k$ be the actual increment of the stopped process minus its conditional expectation. It has absolute value at most 3. For $n>2C_1$ put $d=1-C_1/n$. Without conditioning on a good run, apply (13) to $\sum_{k<m}d^{m-1-k}\xi_k$. Its absolute value is at most $n^{2/3}$ except with probability at most $2\exp(-n^{1/3}/18)$. Summing over $n^2$ pairs still gives a probability tending to zero. Intersect with (14). On this intersection we can iterate (15) through step $m$, obtaining simultaneously
 
 $$
  N_{ij}(m)\ge c_0 k_0 d^m-n^{2/3}\ge c_2 n
-\tag{16}
+\qquad (16)
 $$
 
 for some $c_2>0$ and all large $n$. Indeed $m\ge k_0$ and $\log(1-z)\ge-2z$ for $0\le z\le1/2$ by integration, giving $d^m\ge e^{-2C_1}$.
@@ -450,7 +450,7 @@ $$
 \sum_{k<m}c_{e_k}^{(k)}
  =\sum_e w_e\log(nw_e)
    -\sum_s\int_0^1\lambda_s\log(1-t\lambda_s)\thinspace dt+o(n).
-\tag{17}
+\qquad (17)
 $$
 
 For clarity, the first term before replacing $m/n$ by 1 has factor $m/n$, costing $O(r)$. For the score term the sum over cells sharing a label has weight $\lambda_s$. Each integrand has derivative bounded by $1/\gamma$ and absolute value at most $|\log\gamma|$, so the normalized left sum has error $O(1/n+r/n)$ per label. There are $O(n)$ labels. Substitution $u=1-t\lambda_s$ gives the integral $-\lambda_s-(1-\lambda_s)\log(1-\lambda_s)$, also valid for $\lambda_s=0$. The sum of all $\lambda_s$ is $n$.
@@ -491,7 +491,7 @@ The programs and data are shipped with this paper in the folder `certificate/`. 
 $$
  G(x,y)=A(x)B(y)H(2y-x),\quad
  D=-1-\int\log A-\int\log B-\int\log H+\int G+\int H-3.
-\tag{18}
+\qquad (18)
 $$
 
 All one-dimensional row and column integrals are over $[0,1]$, score integrals over $[-1,2]$. For $u\ge0,v>0$ put $d(u,v)=u\log(u/v)-u+v$. Then
@@ -499,7 +499,7 @@ All one-dimensional row and column integrals are over $[0,1]$, score integrals o
 $$
  0\le d(u,v)\le (u-v)^2/v,\qquad
  D-\Phi(g)=\int d(g,G)+\int d(1-Tg,H).
-\tag{19}
+\qquad (19)
 $$
 
 *Proof.* The first inequality uses $w\log w\ge w-1$, the second uses $\log w\le w-1$ for $w>0$ and continuity at zero. For the identity expand the two $d$ terms. The marginal integrals of $g$ are 1, the coefficient of $\log H$ combines to $Tg+1-Tg=1$, and the two masses total 3. $\square$
@@ -510,7 +510,7 @@ For fixed $A,B$, write $c=T(AB)$. The part of (18) involving $H$ has integrand $
 
 $$
  D(a,b)=-1-\int a-\int b+\int\log(1+T(e^{a+b})).
-\tag{20}
+\qquad (20)
 $$
 
 ### 7.2. Galerkin calculation
@@ -560,7 +560,7 @@ If $G\ge g_0>3\epsilon$ and $H\ge h_0>5\epsilon/2$, this $g$ is feasible. The sc
 
 $$
  D-\left(9/g_0+75/(4h_0)\right)\epsilon^2\le V\le D.
-\tag{21}
+\qquad (21)
 $$
 
 The **square** of the residual is why a modest-degree polynomial suffices. The lower estimate uses an exactly feasible density despite having found the proposed weights with floating point.
